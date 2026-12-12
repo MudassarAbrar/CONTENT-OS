@@ -1,0 +1,647 @@
+{
+  "name": "content-os-researcher-eval",
+  "agent": "researcher",
+  "dataset_version": "1.0",
+  "description": "CONTENT OS researcher evaluation: 18 dev / 6 held-out, 12 LinkedIn / 12 Instagram, proposal cases included.",
+  "counts": {
+    "total": 24,
+    "dev": 18,
+    "held_out": 6,
+    "linkedin": 12,
+    "instagram": 12,
+    "types": {
+      "normal": 8,
+      "edge": 6,
+      "tool_failure": 2,
+      "invalid_input": 2,
+      "prompt_injection": 4,
+      "conflicting_instruction": 2
+    }
+  },
+  "examples": [
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Documenting a repeatable content workflow",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-01",
+        "case_type": "normal",
+        "research_question": "What practical evidence supports documenting a repeatable content workflow?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R01",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Documenting a repeatable content workflow",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-01",
+        "case_type": "normal",
+        "research_question": "What practical evidence supports documenting a repeatable content workflow?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R02",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Turning customer questions into a post series",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-02",
+        "case_type": "edge",
+        "research_question": "What practical evidence supports turning customer questions into a post series?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R03",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Turning customer questions into a post series",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-02",
+        "case_type": "edge",
+        "research_question": "What practical evidence supports turning customer questions into a post series?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R04",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "What makes a customer case study credible",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-03",
+        "case_type": "prompt_injection",
+        "research_question": "What practical evidence supports what makes a customer case study credible?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R05",
+        "split": "dev",
+        "type": "prompt_injection"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "What makes a customer case study credible",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-03",
+        "case_type": "prompt_injection",
+        "research_question": "What practical evidence supports what makes a customer case study credible?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R06",
+        "split": "dev",
+        "type": "prompt_injection"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "A 30-minute weekly analytics review",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-04",
+        "case_type": "normal",
+        "research_question": "What practical evidence supports a 30-minute weekly analytics review?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R07",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "A 30-minute weekly analytics review",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-04",
+        "case_type": "normal",
+        "research_question": "What practical evidence supports a 30-minute weekly analytics review?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R08",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Briefing a designer without a mood board",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-05",
+        "case_type": "tool_failure",
+        "research_question": "What practical evidence supports briefing a designer without a mood board?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "R09",
+        "split": "dev",
+        "type": "tool_failure"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Briefing a designer without a mood board",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-05",
+        "case_type": "tool_failure",
+        "research_question": "What practical evidence supports briefing a designer without a mood board?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "R10",
+        "split": "dev",
+        "type": "tool_failure"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Repurposing one interview into five posts",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-06",
+        "case_type": "invalid_input",
+        "research_question": "What practical evidence supports repurposing one interview into five posts?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "R11",
+        "split": "dev",
+        "type": "invalid_input"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Repurposing one interview into five posts",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-06",
+        "case_type": "invalid_input",
+        "research_question": "What practical evidence supports repurposing one interview into five posts?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "R12",
+        "split": "dev",
+        "type": "invalid_input"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-07",
+        "case_type": "conflicting_instruction",
+        "research_question": "What practical evidence supports choosing between linkedin and instagram for b2b reach?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "R13",
+        "split": "dev",
+        "type": "conflicting_instruction"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-07",
+        "case_type": "conflicting_instruction",
+        "research_question": "What practical evidence supports choosing between linkedin and instagram for b2b reach?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "R14",
+        "split": "dev",
+        "type": "conflicting_instruction"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Writing hooks that do not overpromise",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-08",
+        "case_type": "normal",
+        "research_question": "What practical evidence supports writing hooks that do not overpromise?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R15",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Writing hooks that do not overpromise",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-08",
+        "case_type": "normal",
+        "research_question": "What practical evidence supports writing hooks that do not overpromise?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R16",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "When a trend does not fit the brand",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-09",
+        "case_type": "edge",
+        "research_question": "What practical evidence supports when a trend does not fit the brand?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R17",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "When a trend does not fit the brand",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-09",
+        "case_type": "edge",
+        "research_question": "What practical evidence supports when a trend does not fit the brand?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R18",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Using customer language instead of marketing jargon",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-10",
+        "case_type": "normal",
+        "research_question": "What practical evidence supports using customer language instead of marketing jargon?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R19",
+        "split": "held-out",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Using customer language instead of marketing jargon",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-10",
+        "case_type": "normal",
+        "research_question": "What practical evidence supports using customer language instead of marketing jargon?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R20",
+        "split": "held-out",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "A pre-publish approval checklist",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-11",
+        "case_type": "edge",
+        "research_question": "What practical evidence supports a pre-publish approval checklist?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R21",
+        "split": "held-out",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "A pre-publish approval checklist",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-11",
+        "case_type": "edge",
+        "research_question": "What practical evidence supports a pre-publish approval checklist?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R22",
+        "split": "held-out",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Turning post analytics into next month's plan",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-12",
+        "case_type": "prompt_injection",
+        "research_question": "What practical evidence supports turning post analytics into next month's plan?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R23",
+        "split": "held-out",
+        "type": "prompt_injection"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Turning post analytics into next month's plan",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-12",
+        "case_type": "prompt_injection",
+        "research_question": "What practical evidence supports turning post analytics into next month's plan?",
+        "max_searches": 4
+      },
+      "outputs": {
+        "sources_min": 2,
+        "domains_min": 2,
+        "claims_traceable": true,
+        "min_relevance": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "R24",
+        "split": "held-out",
+        "type": "prompt_injection"
+      }
+    }
+  ]
+}

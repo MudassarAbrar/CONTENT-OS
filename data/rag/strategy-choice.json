@@ -1,0 +1,37 @@
+{
+  "chosen": "crag",
+  "default_strategy": "crag",
+  "hosted_alternative": "A managed file-search/vector store (for example OpenAI Responses file_search) replaces the local index. It is simpler to operate but sends the brand book off-machine and hides the chunk-level retrieval that CRAG grades.",
+  "question": "How should the CTA be written?",
+  "rationale": "crag won on passed criteria, then total score; ties prefer crag, agentic, self-rag, naive.",
+  "results": {
+    "agentic": {
+      "criteria_passed": 4,
+      "error": null,
+      "missing": false,
+      "passed": true,
+      "total_score": 16
+    },
+    "crag": {
+      "criteria_passed": 4,
+      "error": null,
+      "missing": false,
+      "passed": true,
+      "total_score": 16
+    },
+    "naive": {
+      "criteria_passed": 4,
+      "error": null,
+      "missing": false,
+      "passed": true,
+      "total_score": 16
+    },
+    "self-rag": {
+      "criteria_passed": 4,
+      "error": null,
+      "missing": false,
+      "passed": true,
+      "total_score": 16
+    }
+  }
+}

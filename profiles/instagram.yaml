@@ -1,0 +1,42 @@
+# Instagram platform profile, version 1.
+# These values are configuration, never prompt text. Agents read them at runtime.
+id: instagram
+version: 1
+display_name: Instagram
+format: jpeg            # publish format (JPEG is required for Instagram)
+master_format: png      # lossless master kept on disk
+body_word_range: [50, 150]
+hook_word_range: [3, 12]
+hashtag_range: [3, 5]
+emoji_limit: 5
+image_width: 1080
+image_height: 1350
+max_image_bytes: 5242880
+max_chars: 2200
+tone_rubric:
+  - visual alignment
+  - clarity
+  - relevance
+audience: interest-based followers
+tone: conversational and engaging
+cta: Invite the viewer to save, share or comment.
+prohibited_terms:
+  - guaranteed
+  - guarantee
+  - 100%
+  - risk-free
+  - get rich
+  - miracle
+  - cure
+  - instantly
+  - overnight success
+  - no effort
+  - clickbait
+required_fields:
+  - hook
+  - body
+  - hashtags
+  - cta
+  - alt_text
+  - asset_path
+  - approval_hash

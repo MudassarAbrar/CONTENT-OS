@@ -1,0 +1,338 @@
+[
+  {
+    "fixture_id": "metrics-01",
+    "topic": "Documenting a repeatable content workflow",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-02",
+    "topic": "Turning customer questions into a post series",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-03",
+    "topic": "What makes a customer case study credible",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-04",
+    "topic": "A 30-minute weekly analytics review",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      },
+      {
+        "metric": "reach_rate",
+        "current": 0,
+        "previous": 0
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3,
+      "reach_rate": null
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-05",
+    "topic": "Briefing a designer without a mood board",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-06",
+    "topic": "Repurposing one interview into five posts",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-07",
+    "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-08",
+    "topic": "Writing hooks that do not overpromise",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-09",
+    "topic": "When a trend does not fit the brand",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      },
+      {
+        "metric": "reach_rate",
+        "current": 0,
+        "previous": 0
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3,
+      "reach_rate": null
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-10",
+    "topic": "Using customer language instead of marketing jargon",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-11",
+    "topic": "A pre-publish approval checklist",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  },
+  {
+    "fixture_id": "metrics-12",
+    "topic": "Turning post analytics into next month's plan",
+    "rows": [
+      {
+        "metric": "impressions",
+        "current": 5000,
+        "previous": 4000
+      },
+      {
+        "metric": "engagement_rate",
+        "current": 5.2,
+        "previous": 4.0
+      },
+      {
+        "metric": "save_rate",
+        "current": 1.8,
+        "previous": 1.5
+      }
+    ],
+    "expected_delta_pp": {
+      "engagement_rate": 1.2,
+      "save_rate": 0.3
+    },
+    "provenance": "sample",
+    "window": "last 30 days vs previous 30 days"
+  }
+]

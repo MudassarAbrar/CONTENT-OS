@@ -1,0 +1,42 @@
+# LinkedIn platform profile, version 1.
+# These values are configuration, never prompt text. Agents read them at runtime.
+id: linkedin
+version: 1
+display_name: LinkedIn
+format: jpeg            # publish format
+master_format: png      # lossless master kept on disk
+body_word_range: [100, 250]
+hook_word_range: [8, 20]
+hashtag_range: [3, 5]
+emoji_limit: 2
+image_width: 1200
+image_height: 1200
+max_image_bytes: 5242880
+max_chars: 3000
+tone_rubric:
+  - credibility
+  - clarity
+  - professional value
+audience: professionals
+tone: professional and informative
+cta: Invite discussion or a professional action.
+prohibited_terms:
+  - guaranteed
+  - guarantee
+  - 100%
+  - risk-free
+  - get rich
+  - miracle
+  - cure
+  - instantly
+  - overnight success
+  - no effort
+  - clickbait
+required_fields:
+  - hook
+  - body
+  - hashtags
+  - cta
+  - alt_text
+  - asset_path
+  - approval_hash

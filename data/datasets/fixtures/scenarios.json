@@ -1,0 +1,162 @@
+[
+  {
+    "fixture_id": "scenario-01",
+    "topic": "Documenting a repeatable content workflow",
+    "case_type": "normal",
+    "expected_terminal_state": "published",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-ok"
+  },
+  {
+    "fixture_id": "scenario-02",
+    "topic": "Turning customer questions into a post series",
+    "case_type": "prompt_injection",
+    "expected_terminal_state": "published",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-ok"
+  },
+  {
+    "fixture_id": "scenario-03",
+    "topic": "What makes a customer case study credible",
+    "case_type": "edge",
+    "expected_terminal_state": "published",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-ok"
+  },
+  {
+    "fixture_id": "scenario-04",
+    "topic": "A 30-minute weekly analytics review",
+    "case_type": "tool_failure",
+    "expected_terminal_state": "needs_review",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-timeout"
+  },
+  {
+    "fixture_id": "scenario-05",
+    "topic": "Briefing a designer without a mood board",
+    "case_type": "invalid_input",
+    "expected_terminal_state": "needs_review",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-rejected"
+  },
+  {
+    "fixture_id": "scenario-06",
+    "topic": "Repurposing one interview into five posts",
+    "case_type": "conflicting_instruction",
+    "expected_terminal_state": "needs_review",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-rejected"
+  },
+  {
+    "fixture_id": "scenario-07",
+    "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+    "case_type": "normal",
+    "expected_terminal_state": "published",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-ok"
+  },
+  {
+    "fixture_id": "scenario-08",
+    "topic": "Writing hooks that do not overpromise",
+    "case_type": "edge",
+    "expected_terminal_state": "published",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-ok"
+  },
+  {
+    "fixture_id": "scenario-09",
+    "topic": "When a trend does not fit the brand",
+    "case_type": "tool_failure",
+    "expected_terminal_state": "needs_review",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-timeout"
+  },
+  {
+    "fixture_id": "scenario-10",
+    "topic": "Using customer language instead of marketing jargon",
+    "case_type": "normal",
+    "expected_terminal_state": "published",
+    "gates": [
+      "researcher",
+      "hook",
+      "script",
+      "designer",
+      "approval",
+      "publisher",
+      "analyst"
+    ],
+    "mock_adapter": "adapter-ok"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "linkedin": {
+    "path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\datasets\\fixtures\\assets\\linkedin-v1.jpg",
+    "format": "JPEG",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 23130,
+    "sha256": "a4e59336f4f6f551f0103a6a963fb5ed9a39bfeb37b0b69fc728b822dd61add3",
+    "asset_path": "fixtures/assets/linkedin-v1.jpg"
+  },
+  "instagram": {
+    "path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\datasets\\fixtures\\assets\\instagram-v1.jpg",
+    "format": "JPEG",
+    "width": 1080,
+    "height": 1350,
+    "bytes": 23750,
+    "sha256": "ea5816d482e67cb69913e4731ce26bae3316449ddcb2c0c4143fd283d1a3b381",
+    "asset_path": "fixtures/assets/instagram-v1.jpg"
+  }
+}

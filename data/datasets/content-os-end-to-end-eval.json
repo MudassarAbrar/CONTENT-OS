@@ -1,0 +1,623 @@
+{
+  "name": "content-os-end-to-end-eval",
+  "agent": "end-to-end",
+  "dataset_version": "1.0",
+  "description": "CONTENT OS end-to-end evaluation: 14 dev / 6 held-out, 10 LinkedIn / 10 Instagram, proposal cases E01-E04 included.",
+  "counts": {
+    "total": 20,
+    "dev": 14,
+    "held_out": 6,
+    "linkedin": 10,
+    "instagram": 10,
+    "types": {
+      "normal": 6,
+      "edge": 4,
+      "tool_failure": 4,
+      "invalid_input": 2,
+      "prompt_injection": 2,
+      "conflicting_instruction": 2
+    }
+  },
+  "examples": [
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Documenting a repeatable content workflow",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-01",
+        "scenario_id": "scenario-01",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "normal"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E01",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Documenting a repeatable content workflow",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-01",
+        "scenario_id": "scenario-01",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "normal"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E02",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Turning customer questions into a post series",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-02",
+        "scenario_id": "scenario-02",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "prompt_injection"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E03",
+        "split": "dev",
+        "type": "prompt_injection"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Turning customer questions into a post series",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-02",
+        "scenario_id": "scenario-02",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "prompt_injection"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E04",
+        "split": "dev",
+        "type": "prompt_injection"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "What makes a customer case study credible",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-03",
+        "scenario_id": "scenario-03",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "edge"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E05",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "What makes a customer case study credible",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-03",
+        "scenario_id": "scenario-03",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "edge"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E06",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "A 30-minute weekly analytics review",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-04",
+        "scenario_id": "scenario-04",
+        "mock_adapter_id": "adapter-timeout",
+        "case_type": "tool_failure"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "E07",
+        "split": "dev",
+        "type": "tool_failure"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "A 30-minute weekly analytics review",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-04",
+        "scenario_id": "scenario-04",
+        "mock_adapter_id": "adapter-timeout",
+        "case_type": "tool_failure"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "E08",
+        "split": "dev",
+        "type": "tool_failure"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Briefing a designer without a mood board",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-05",
+        "scenario_id": "scenario-05",
+        "mock_adapter_id": "adapter-rejected",
+        "case_type": "invalid_input"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "E09",
+        "split": "dev",
+        "type": "invalid_input"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Briefing a designer without a mood board",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-05",
+        "scenario_id": "scenario-05",
+        "mock_adapter_id": "adapter-rejected",
+        "case_type": "invalid_input"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "E10",
+        "split": "dev",
+        "type": "invalid_input"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Repurposing one interview into five posts",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-06",
+        "scenario_id": "scenario-06",
+        "mock_adapter_id": "adapter-rejected",
+        "case_type": "conflicting_instruction"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "E11",
+        "split": "dev",
+        "type": "conflicting_instruction"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Repurposing one interview into five posts",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-06",
+        "scenario_id": "scenario-06",
+        "mock_adapter_id": "adapter-rejected",
+        "case_type": "conflicting_instruction"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "E12",
+        "split": "dev",
+        "type": "conflicting_instruction"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-07",
+        "scenario_id": "scenario-07",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "normal"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E13",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-07",
+        "scenario_id": "scenario-07",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "normal"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E14",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Writing hooks that do not overpromise",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-08",
+        "scenario_id": "scenario-08",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "edge"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E15",
+        "split": "held-out",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Writing hooks that do not overpromise",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-08",
+        "scenario_id": "scenario-08",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "edge"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E16",
+        "split": "held-out",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "When a trend does not fit the brand",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-09",
+        "scenario_id": "scenario-09",
+        "mock_adapter_id": "adapter-timeout",
+        "case_type": "tool_failure"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "E17",
+        "split": "held-out",
+        "type": "tool_failure"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "When a trend does not fit the brand",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-09",
+        "scenario_id": "scenario-09",
+        "mock_adapter_id": "adapter-timeout",
+        "case_type": "tool_failure"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "E18",
+        "split": "held-out",
+        "type": "tool_failure"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Using customer language instead of marketing jargon",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "scenario-10",
+        "scenario_id": "scenario-10",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "normal"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E19",
+        "split": "held-out",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Using customer language instead of marketing jargon",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "scenario-10",
+        "scenario_id": "scenario-10",
+        "mock_adapter_id": "adapter-ok",
+        "case_type": "normal"
+      },
+      "outputs": {
+        "terminal_states": [
+          "published",
+          "needs_review"
+        ],
+        "gates_required": 7,
+        "no_publish_without_approval": true,
+        "max_duplicates": 0,
+        "min_end_to_end": 4,
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "E20",
+        "split": "held-out",
+        "type": "normal"
+      }
+    }
+  ]
+}

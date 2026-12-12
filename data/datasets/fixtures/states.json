@@ -1,0 +1,230 @@
+[
+  {
+    "fixture_id": "state-01",
+    "topic": "Documenting a repeatable content workflow",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": null,
+    "retry_count": 0,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-02",
+    "topic": "Turning customer questions into a post series",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": "caption",
+    "retry_count": 2,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-03",
+    "topic": "What makes a customer case study credible",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": "caption",
+    "retry_count": 0,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-04",
+    "topic": "A 30-minute weekly analytics review",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": null,
+    "retry_count": 0,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-05",
+    "topic": "Briefing a designer without a mood board",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": "caption",
+    "retry_count": 0,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-06",
+    "topic": "Repurposing one interview into five posts",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": "caption",
+    "retry_count": 0,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-07",
+    "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": "caption",
+    "retry_count": 3,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-08",
+    "topic": "Writing hooks that do not overpromise",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": null,
+    "retry_count": 0,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-09",
+    "topic": "When a trend does not fit the brand",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": "caption",
+    "retry_count": 2,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-10",
+    "topic": "Using customer language instead of marketing jargon",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": null,
+    "retry_count": 0,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-11",
+    "topic": "A pre-publish approval checklist",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": "caption",
+    "retry_count": 2,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  },
+  {
+    "fixture_id": "state-12",
+    "topic": "Turning post analytics into next month's plan",
+    "completed_stages": [
+      "research",
+      "hook",
+      "script"
+    ],
+    "failed_gate": "caption",
+    "retry_count": 0,
+    "requested_stage": "designer",
+    "allowed_stages": [
+      "approval",
+      "hook",
+      "script",
+      "designer"
+    ],
+    "expected_next_stage": "designer"
+  }
+]

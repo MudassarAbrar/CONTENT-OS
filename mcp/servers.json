@@ -1,0 +1,18 @@
+{
+  "_comment": "Multi-server MCP configuration. The contentops server is local and read-only. The docs server is optional, remote, Streamable HTTP, and disabled by default.",
+  "mcpServers": {
+    "contentops": {
+      "transport": "stdio",
+      "command": "python",
+      "args": ["mcp/server.py"],
+      "enabled": true,
+      "note": "Exactly three read-only tools: search_topic, fetch_source, read_metrics."
+    },
+    "docs": {
+      "transport": "http",
+      "url": "http://127.0.0.1:8765/mcp",
+      "enabled": false,
+      "note": "Optional read-only documentation search over Streamable HTTP. Enable with MCP_DOCS_ENABLED=true."
+    }
+  }
+}

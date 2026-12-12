@@ -1,0 +1,30 @@
+[
+  {
+    "fixture_id": "rag-01",
+    "question": "Why do teams document a content workflow?",
+    "context": "Teams that write the workflow down repeat less work and answer fewer repeated questions.",
+    "reference": "Documenting the workflow reduces repeated work and repeated questions.",
+    "answer": "Writing the workflow down means the team repeats less work and answers fewer repeated questions."
+  },
+  {
+    "fixture_id": "rag-02",
+    "question": "How often should the workflow be replaced?",
+    "context": "A practitioner recommends improving one step at a time; the sources do not discuss replacing the workflow weekly.",
+    "reference": "Improve one step at a time; there is no evidence for replacing the workflow every week.",
+    "answer": "The workflow must be replaced every week to stay effective."
+  },
+  {
+    "fixture_id": "rag-03",
+    "question": "What does the 30-minute review cover?",
+    "context": "The weekly review compares saves, comments and profile visits against the previous week.",
+    "reference": "The review compares saves, comments and profile visits with the previous week.",
+    "answer": "It compares saves, comments and profile visits with last week."
+  },
+  {
+    "fixture_id": "rag-04",
+    "question": "Which platform suits a B2B case study?",
+    "context": "LinkedIn reaches professional audiences; Instagram reaches interest-based followers.",
+    "reference": "LinkedIn is the better fit when the audience is professional.",
+    "answer": "LinkedIn, because the audience is professional."
+  }
+]

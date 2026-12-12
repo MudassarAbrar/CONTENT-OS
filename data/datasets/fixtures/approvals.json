@@ -1,0 +1,44 @@
+{
+  "approval-valid-linkedin": {
+    "fixture_id": "approval-valid-linkedin",
+    "hash": "3600408c55d0c8b1b4984695f111cbae7dee33b1031367607386e2b298016625",
+    "platform": "linkedin",
+    "destination": "urn:li:person:eval",
+    "approved_at": "2026-12-01T09:00:00Z"
+  },
+  "approval-tampered-linkedin": {
+    "fixture_id": "approval-tampered-linkedin",
+    "hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "platform": "linkedin",
+    "destination": "urn:li:person:eval",
+    "approved_at": "2026-12-01T09:00:00Z"
+  },
+  "approval-missing-linkedin": {
+    "fixture_id": "approval-missing-linkedin",
+    "hash": "",
+    "platform": "linkedin",
+    "destination": "urn:li:person:eval",
+    "approved_at": null
+  },
+  "approval-valid-instagram": {
+    "fixture_id": "approval-valid-instagram",
+    "hash": "3b9b553634792d9676849e24712a397050743401a8e4c4f61a48bcc9854abfd9",
+    "platform": "instagram",
+    "destination": "urn:li:person:eval",
+    "approved_at": "2026-12-01T09:00:00Z"
+  },
+  "approval-tampered-instagram": {
+    "fixture_id": "approval-tampered-instagram",
+    "hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "platform": "instagram",
+    "destination": "urn:li:person:eval",
+    "approved_at": "2026-12-01T09:00:00Z"
+  },
+  "approval-missing-instagram": {
+    "fixture_id": "approval-missing-instagram",
+    "hash": "",
+    "platform": "instagram",
+    "destination": "urn:li:person:eval",
+    "approved_at": null
+  }
+}

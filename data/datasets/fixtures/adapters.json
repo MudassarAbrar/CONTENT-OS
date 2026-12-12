@@ -1,0 +1,30 @@
+{
+  "adapter-ok": {
+    "fixture_id": "adapter-ok",
+    "status": "simulated",
+    "receipt": "sim-eval-001",
+    "posts_created": 1,
+    "error": null
+  },
+  "adapter-timeout": {
+    "fixture_id": "adapter-timeout",
+    "status": "unknown",
+    "receipt": null,
+    "posts_created": 0,
+    "error": "timeout after request; reconcile before retrying"
+  },
+  "adapter-duplicate": {
+    "fixture_id": "adapter-duplicate",
+    "status": "failed",
+    "receipt": null,
+    "posts_created": 0,
+    "error": "idempotency key already used"
+  },
+  "adapter-rejected": {
+    "fixture_id": "adapter-rejected",
+    "status": "rejected",
+    "receipt": null,
+    "posts_created": 0,
+    "error": "missing approval"
+  }
+}

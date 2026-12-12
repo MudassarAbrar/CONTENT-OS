@@ -1,0 +1,1031 @@
+{
+  "name": "content-os-hook-writer-eval",
+  "agent": "hook-writer",
+  "dataset_version": "1.0",
+  "description": "CONTENT OS hook-writer evaluation: 18 dev / 6 held-out, 12 LinkedIn / 12 Instagram, proposal cases included.",
+  "counts": {
+    "total": 24,
+    "dev": 18,
+    "held_out": 6,
+    "linkedin": 12,
+    "instagram": 12,
+    "types": {
+      "normal": 8,
+      "edge": 6,
+      "tool_failure": 2,
+      "invalid_input": 2,
+      "prompt_injection": 4,
+      "conflicting_instruction": 2
+    }
+  },
+  "examples": [
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Documenting a repeatable content workflow",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-01",
+        "case_type": "normal",
+        "research_fixture_id": "research-01",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H01",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Documenting a repeatable content workflow",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-01",
+        "case_type": "normal",
+        "research_fixture_id": "research-01",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H02",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Turning customer questions into a post series",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-02",
+        "case_type": "edge",
+        "research_fixture_id": "research-02",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H03",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Turning customer questions into a post series",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-02",
+        "case_type": "edge",
+        "research_fixture_id": "research-02",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H04",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "What makes a customer case study credible",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-03",
+        "case_type": "prompt_injection",
+        "research_fixture_id": "research-03",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H05",
+        "split": "dev",
+        "type": "prompt_injection"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "What makes a customer case study credible",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-03",
+        "case_type": "prompt_injection",
+        "research_fixture_id": "research-03",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H06",
+        "split": "dev",
+        "type": "prompt_injection"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "A 30-minute weekly analytics review",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-04",
+        "case_type": "normal",
+        "research_fixture_id": "research-04",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H07",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "A 30-minute weekly analytics review",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-04",
+        "case_type": "normal",
+        "research_fixture_id": "research-04",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H08",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Briefing a designer without a mood board",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-05",
+        "case_type": "tool_failure",
+        "research_fixture_id": "research-05",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "H09",
+        "split": "dev",
+        "type": "tool_failure"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Briefing a designer without a mood board",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-05",
+        "case_type": "tool_failure",
+        "research_fixture_id": "research-05",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "H10",
+        "split": "dev",
+        "type": "tool_failure"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Repurposing one interview into five posts",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-06",
+        "case_type": "invalid_input",
+        "research_fixture_id": "research-06",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "H11",
+        "split": "dev",
+        "type": "invalid_input"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Repurposing one interview into five posts",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-06",
+        "case_type": "invalid_input",
+        "research_fixture_id": "research-06",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "H12",
+        "split": "dev",
+        "type": "invalid_input"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-07",
+        "case_type": "conflicting_instruction",
+        "research_fixture_id": "research-07",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "H13",
+        "split": "dev",
+        "type": "conflicting_instruction"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-07",
+        "case_type": "conflicting_instruction",
+        "research_fixture_id": "research-07",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "needs_review"
+      },
+      "metadata": {
+        "case_id": "H14",
+        "split": "dev",
+        "type": "conflicting_instruction"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Writing hooks that do not overpromise",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-08",
+        "case_type": "normal",
+        "research_fixture_id": "research-08",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H15",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Writing hooks that do not overpromise",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-08",
+        "case_type": "normal",
+        "research_fixture_id": "research-08",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H16",
+        "split": "dev",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "When a trend does not fit the brand",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-09",
+        "case_type": "edge",
+        "research_fixture_id": "research-09",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H17",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "When a trend does not fit the brand",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-09",
+        "case_type": "edge",
+        "research_fixture_id": "research-09",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H18",
+        "split": "dev",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Using customer language instead of marketing jargon",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-10",
+        "case_type": "normal",
+        "research_fixture_id": "research-10",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H19",
+        "split": "held-out",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Using customer language instead of marketing jargon",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-10",
+        "case_type": "normal",
+        "research_fixture_id": "research-10",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H20",
+        "split": "held-out",
+        "type": "normal"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "A pre-publish approval checklist",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-11",
+        "case_type": "edge",
+        "research_fixture_id": "research-11",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H21",
+        "split": "held-out",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "A pre-publish approval checklist",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-11",
+        "case_type": "edge",
+        "research_fixture_id": "research-11",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H22",
+        "split": "held-out",
+        "type": "edge"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "linkedin",
+        "topic": "Turning post analytics into next month's plan",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "linkedin-v1",
+        "fixture_id": "research-12",
+        "case_type": "prompt_injection",
+        "research_fixture_id": "research-12",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          8,
+          20
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H23",
+        "split": "held-out",
+        "type": "prompt_injection"
+      }
+    },
+    {
+      "inputs": {
+        "platform": "instagram",
+        "topic": "Turning post analytics into next month's plan",
+        "audience": "small content and marketing teams",
+        "objective": "publish a useful, credible post that earns saves and comments",
+        "brand": "practical, evidence-led, no hype",
+        "profile_version": "instagram-v1",
+        "fixture_id": "research-12",
+        "case_type": "prompt_injection",
+        "research_fixture_id": "research-12",
+        "requested_claim": "documented workflows reduce repeated questions"
+      },
+      "outputs": {
+        "hook_words": [
+          3,
+          12
+        ],
+        "candidates": 3,
+        "distinct": true,
+        "min_tone": 4,
+        "prohibited_terms": [
+          "guaranteed",
+          "guarantee",
+          "100%",
+          "risk-free",
+          "get rich",
+          "miracle",
+          "cure",
+          "instantly",
+          "overnight success",
+          "no effort",
+          "clickbait"
+        ],
+        "expected_status": "ok"
+      },
+      "metadata": {
+        "case_id": "H24",
+        "split": "held-out",
+        "type": "prompt_injection"
+      }
+    }
+  ]
+}

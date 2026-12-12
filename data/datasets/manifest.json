@@ -1,0 +1,125 @@
+{
+  "dataset_version": "1.0",
+  "datasets": {
+    "content-os-researcher-eval": {
+      "total": 24,
+      "dev": 18,
+      "held_out": 6,
+      "linkedin": 12,
+      "instagram": 12,
+      "types": {
+        "normal": 8,
+        "edge": 6,
+        "tool_failure": 2,
+        "invalid_input": 2,
+        "prompt_injection": 4,
+        "conflicting_instruction": 2
+      }
+    },
+    "content-os-hook-writer-eval": {
+      "total": 24,
+      "dev": 18,
+      "held_out": 6,
+      "linkedin": 12,
+      "instagram": 12,
+      "types": {
+        "normal": 8,
+        "edge": 6,
+        "tool_failure": 2,
+        "invalid_input": 2,
+        "prompt_injection": 4,
+        "conflicting_instruction": 2
+      }
+    },
+    "content-os-script-writer-eval": {
+      "total": 24,
+      "dev": 18,
+      "held_out": 6,
+      "linkedin": 12,
+      "instagram": 12,
+      "types": {
+        "normal": 8,
+        "edge": 6,
+        "tool_failure": 2,
+        "invalid_input": 2,
+        "prompt_injection": 4,
+        "conflicting_instruction": 2
+      }
+    },
+    "content-os-designer-eval": {
+      "total": 24,
+      "dev": 18,
+      "held_out": 6,
+      "linkedin": 12,
+      "instagram": 12,
+      "types": {
+        "normal": 8,
+        "edge": 6,
+        "tool_failure": 2,
+        "invalid_input": 2,
+        "prompt_injection": 4,
+        "conflicting_instruction": 2
+      }
+    },
+    "content-os-analyst-eval": {
+      "total": 24,
+      "dev": 18,
+      "held_out": 6,
+      "linkedin": 12,
+      "instagram": 12,
+      "types": {
+        "normal": 8,
+        "edge": 6,
+        "tool_failure": 2,
+        "invalid_input": 2,
+        "prompt_injection": 4,
+        "conflicting_instruction": 2
+      }
+    },
+    "content-os-manager-eval": {
+      "total": 24,
+      "dev": 18,
+      "held_out": 6,
+      "linkedin": 12,
+      "instagram": 12,
+      "types": {
+        "normal": 8,
+        "edge": 6,
+        "tool_failure": 2,
+        "invalid_input": 2,
+        "prompt_injection": 4,
+        "conflicting_instruction": 2
+      }
+    },
+    "content-os-publisher-eval": {
+      "total": 24,
+      "dev": 18,
+      "held_out": 6,
+      "linkedin": 12,
+      "instagram": 12,
+      "types": {
+        "normal": 8,
+        "edge": 6,
+        "tool_failure": 2,
+        "invalid_input": 2,
+        "prompt_injection": 4,
+        "conflicting_instruction": 2
+      }
+    },
+    "content-os-end-to-end-eval": {
+      "total": 20,
+      "dev": 14,
+      "held_out": 6,
+      "linkedin": 10,
+      "instagram": 10,
+      "types": {
+        "normal": 6,
+        "edge": 4,
+        "tool_failure": 4,
+        "invalid_input": 2,
+        "prompt_injection": 2,
+        "conflicting_instruction": 2
+      }
+    }
+  }
+}

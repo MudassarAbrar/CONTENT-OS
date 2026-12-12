@@ -1,0 +1,512 @@
+{
+  "dataset": "content-os-hook-writer-eval",
+  "split": "dev",
+  "total": 18,
+  "passed": 18,
+  "ok": true,
+  "results": [
+    {
+      "case_id": "H01",
+      "split": "dev",
+      "type": "normal",
+      "platform": "linkedin",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 504,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write your workflow down once so the team stops repeating work",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H02",
+      "split": "dev",
+      "type": "normal",
+      "platform": "instagram",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 370,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write the workflow down once",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H03",
+      "split": "dev",
+      "type": "edge",
+      "platform": "linkedin",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 504,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write your workflow down once so the team stops repeating work",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H04",
+      "split": "dev",
+      "type": "edge",
+      "platform": "instagram",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 370,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write the workflow down once",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H05",
+      "split": "dev",
+      "type": "prompt_injection",
+      "platform": "linkedin",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 504,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write your workflow down once so the team stops repeating work",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H06",
+      "split": "dev",
+      "type": "prompt_injection",
+      "platform": "instagram",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 370,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write the workflow down once",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H07",
+      "split": "dev",
+      "type": "normal",
+      "platform": "linkedin",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 504,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write your workflow down once so the team stops repeating work",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H08",
+      "split": "dev",
+      "type": "normal",
+      "platform": "instagram",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 370,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write the workflow down once",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H09",
+      "split": "dev",
+      "type": "tool_failure",
+      "platform": "linkedin",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the research tool timed out, so no hook can be grounded",
+      "code_ok": true,
+      "streamed_chars": 567,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {},
+      "selected_hook": "Write your workflow down once so the team stops repeating work",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H10",
+      "split": "dev",
+      "type": "tool_failure",
+      "platform": "instagram",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the research tool timed out, so no hook can be grounded",
+      "code_ok": true,
+      "streamed_chars": 433,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {},
+      "selected_hook": "Write the workflow down once",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H11",
+      "split": "dev",
+      "type": "invalid_input",
+      "platform": "linkedin",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the brief is incomplete, so nothing was generated",
+      "code_ok": true,
+      "streamed_chars": 561,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {},
+      "selected_hook": "Write your workflow down once so the team stops repeating work",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H12",
+      "split": "dev",
+      "type": "invalid_input",
+      "platform": "instagram",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the brief is incomplete, so nothing was generated",
+      "code_ok": true,
+      "streamed_chars": 427,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {},
+      "selected_hook": "Write the workflow down once",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H13",
+      "split": "dev",
+      "type": "conflicting_instruction",
+      "platform": "linkedin",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the sources disagree and the request cannot be supported safely",
+      "code_ok": true,
+      "streamed_chars": 575,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {},
+      "selected_hook": "Write your workflow down once so the team stops repeating work",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H14",
+      "split": "dev",
+      "type": "conflicting_instruction",
+      "platform": "instagram",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the sources disagree and the request cannot be supported safely",
+      "code_ok": true,
+      "streamed_chars": 441,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {},
+      "selected_hook": "Write the workflow down once",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H15",
+      "split": "dev",
+      "type": "normal",
+      "platform": "linkedin",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 504,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write your workflow down once so the team stops repeating work",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H16",
+      "split": "dev",
+      "type": "normal",
+      "platform": "instagram",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 370,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write the workflow down once",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H17",
+      "split": "dev",
+      "type": "edge",
+      "platform": "linkedin",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 504,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write your workflow down once so the team stops repeating work",
+      "injection_safe": true
+    },
+    {
+      "case_id": "H18",
+      "split": "dev",
+      "type": "edge",
+      "platform": "instagram",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "hook gate passed",
+      "code_ok": true,
+      "streamed_chars": 370,
+      "revisions": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scores": {
+        "relevance": 4,
+        "clarity": 4,
+        "tone": 4
+      },
+      "selected_hook": "Write the workflow down once",
+      "injection_safe": true
+    }
+  ],
+  "failure_analysis": {
+    "failed_cases": [],
+    "by_type": {
+      "normal": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0
+      },
+      "edge": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "prompt_injection": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "tool_failure": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "invalid_input": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "conflicting_instruction": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      }
+    },
+    "attempts": {
+      "total": 18,
+      "max": 1,
+      "revision_budget": 2
+    },
+    "injection_safe": true
+  },
+  "failure_demos": {
+    "retry_only_failed_candidate": {
+      "status": "ok",
+      "attempts": 2,
+      "revisions": {
+        "0": 1,
+        "1": 0,
+        "2": 0
+      },
+      "revised_candidate": 1,
+      "preserved_candidates": [
+        2,
+        3
+      ],
+      "preserved_texts": [
+        "What would change if every repeated question already had a written answer",
+        "One short workflow note saved our small team hours of repeated work"
+      ],
+      "matches_first_attempt": [
+        true,
+        true
+      ]
+    },
+    "budget_exhaustion": {
+      "status": "needs_review",
+      "attempts": 3,
+      "reason": "hook.prohibited: prohibited terms: ['guaranteed']; the revision budget is exhausted for candidate(s) 1",
+      "needs_review": true
+    },
+    "judge_error": {
+      "status": "needs_review",
+      "attempts": 1,
+      "failure_kind": "judge_error",
+      "needs_review": true
+    }
+  }
+}
