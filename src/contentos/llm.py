@@ -192,8 +192,18 @@ def get_model(
         "rate_limiter": get_rate_limiter(),
         "timeout": env_float("LLM_TIMEOUT_SECONDS", 60.0),
         "max_retries": env_int("LLM_MAX_RETRIES", 2),
-        "tags": [f"contentos:{role}"],
-        "metadata": {"contentos_role": role},
+        # B18: add agent-id and environment tags so LangSmith traces are filterable
+        # by project and by deployment environment without encoding secrets.
+        "tags": [
+            f"contentos:{role}",
+            f"env:{env_str('LANGSMITH_AGENT_ENVIRONMENT', 'local') or 'local'}",
+            f"project:{env_str('LANGSMITH_AGENT_ID', 'content-os') or 'content-os'}",
+        ],
+        "metadata": {
+            "contentos_role": role,
+            "contentos_environment": env_str("LANGSMITH_AGENT_ENVIRONMENT", "local") or "local",
+            "contentos_project": env_str("LANGSMITH_AGENT_ID", "content-os") or "content-os",
+        },
     }
 
     selected_temperature = (

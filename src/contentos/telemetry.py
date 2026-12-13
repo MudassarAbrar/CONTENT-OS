@@ -4,6 +4,16 @@ The logger writes one JSON object per model call to a local JSONL file.  It
 records only metadata: role, model ID, token counts, provider-reported cost and
 duration.  It never records prompts, completions, API keys, or message content,
 so a log file is safe to show in a report or a viva.
+
+B18 additions
+─────────────
+- ``agent_name`` tag (from ``AgentContext.agent_name``) lets the report
+  attribute tokens to a stage rather than just a model tier.
+- ``environment`` tag (``LANGSMITH_AGENT_ENVIRONMENT`` env var, default
+  ``local``) lets the before/after report separate dev from live runs.
+- ``event`` field: ``call`` (normal), ``error``, ``retry``, ``fallback``.
+  The router and fallback hooks write ``retry`` / ``fallback`` / ``error``
+  records with zero tokens so the before/after table can count them.
 """
 
 from __future__ import annotations
@@ -33,6 +43,16 @@ def usage_log_path() -> Path:
     """Return the resolved JSONL log path."""
     configured = env_str("LLM_USAGE_LOG_PATH", DEFAULT_LOG_PATH) or DEFAULT_LOG_PATH
     return resolve_project_path(configured)
+
+
+def _agent_environment() -> str:
+    """Return the deployment environment tag from .env (default ``local``)."""
+    return env_str("LANGSMITH_AGENT_ENVIRONMENT", "local") or "local"
+
+
+def _agent_id() -> str:
+    """Return the agent/project ID tag from .env (default ``content-os``)."""
+    return env_str("LANGSMITH_AGENT_ID", "content-os") or "content-os"
 
 
 def _message_from_response(response: LLMResult | Any) -> Any | None:
@@ -97,24 +117,49 @@ def _reported_cost(message: Any | None) -> tuple[float | None, str]:
 
 
 class JsonlUsageLogger(BaseCallbackHandler):
-    """Write one metadata-only record per chat model call."""
+    """Write one metadata-only record per chat model call.
+
+    B18 fields added to every record
+    ─────────────────────────────────
+    - ``agent_name``  : from the constructor (set by ``get_model`` via policy
+      role) or overridden by ``with_agent_name``.  Never from a model argument.
+    - ``environment`` : ``LANGSMITH_AGENT_ENVIRONMENT`` env var.
+    - ``agent_id``    : ``LANGSMITH_AGENT_ID`` env var.
+    - ``event``       : ``"call"`` (default), ``"error"``, ``"retry"``,
+      ``"fallback"``.
+    """
 
     def __init__(
         self,
         *,
         role: str,
         model_id: str,
+        agent_name: str | None = None,
         path: str | Path | None = None,
     ) -> None:
         super().__init__()
         self.role = role
         self.model_id = model_id
+        self.agent_name = agent_name or role
+        self.environment = _agent_environment()
+        self.agent_id = _agent_id()
         self.path = Path(path).expanduser() if path is not None else usage_log_path()
         self._started: dict[str, float] = {}
         self._logged: set[str] = set()
         self._lock = threading.Lock()
 
+    def with_agent_name(self, name: str) -> "JsonlUsageLogger":
+        """Return a copy tagged with a specific agent/stage name."""
+        clone = JsonlUsageLogger(
+            role=self.role,
+            model_id=self.model_id,
+            agent_name=name,
+            path=self.path,
+        )
+        return clone
+
     # -- callbacks ----------------------------------------------------------
+
     def on_chat_model_start(
         self,
         serialized: dict[str, Any],
@@ -133,15 +178,66 @@ class JsonlUsageLogger(BaseCallbackHandler):
         run_id: UUID | None = None,
         **kwargs: Any,
     ) -> None:
-        self._write(response, run_id)
+        self._write(response, run_id, event="call")
 
     def on_chat_model_end(self, response: Any, **kwargs: Any) -> None:
         # Some LangChain paths emit only on_chat_model_end; both methods may
         # fire for one call, so _write deduplicates by run_id.
-        self._write(response, kwargs.get("run_id"))
+        self._write(response, kwargs.get("run_id"), event="call")
+
+    def on_llm_error(
+        self,
+        error: BaseException,
+        *,
+        run_id: UUID | None = None,
+        **kwargs: Any,
+    ) -> None:
+        """Record a model-call error (never the exception message)."""
+        key = str(run_id) if run_id is not None else f"err-{id(error)}"
+        with self._lock:
+            started = self._started.pop(key, None)
+        duration_ms = (
+            round((time.perf_counter() - started) * 1000, 1)
+            if started is not None
+            else None
+        )
+        self._append(self._base_record(event="error", duration_ms=duration_ms))
+
+    # -- direct event writing (called by retry/fallback wrappers) ----------
+
+    def log_retry(self, *, duration_ms: float | None = None) -> None:
+        """Record that a model call was retried (called by retry middleware)."""
+        self._append(self._base_record(event="retry", duration_ms=duration_ms))
+
+    def log_fallback(self, *, duration_ms: float | None = None) -> None:
+        """Record that a fallback model took over."""
+        self._append(self._base_record(event="fallback", duration_ms=duration_ms))
 
     # -- writing ------------------------------------------------------------
-    def _write(self, response: Any, run_id: UUID | None) -> None:
+
+    def _base_record(
+        self,
+        *,
+        event: str = "call",
+        duration_ms: float | None = None,
+    ) -> dict[str, Any]:
+        return {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "role": self.role,
+            "agent_name": self.agent_name,
+            "agent_id": self.agent_id,
+            "environment": self.environment,
+            "model": self.model_id,
+            "event": event,
+            "input_tokens": None,
+            "output_tokens": None,
+            "total_tokens": None,
+            "cost_usd": None,
+            "cost_source": "not_reported",
+            "duration_ms": duration_ms,
+        }
+
+    def _write(self, response: Any, run_id: UUID | None, *, event: str = "call") -> None:
         key = str(run_id) if run_id is not None else f"no-run-id-{id(response)}"
         with self._lock:
             if key in self._logged:
@@ -167,7 +263,11 @@ class JsonlUsageLogger(BaseCallbackHandler):
         record = {
             "ts": datetime.now(timezone.utc).isoformat(),
             "role": self.role,
+            "agent_name": self.agent_name,
+            "agent_id": self.agent_id,
+            "environment": self.environment,
             "model": model_name,
+            "event": event,
             **tokens,
             "cost_usd": cost,
             "cost_source": cost_source,

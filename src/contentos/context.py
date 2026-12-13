@@ -29,6 +29,8 @@ class AgentContext(BaseModel):
     evaluator_feedback: str | None = None
     attempt: int = 1
     browser_allowlist: tuple[str, ...] = ()
+    # B18 context-engineering: stage/agent tag for telemetry; never in prompts.
+    agent_name: str | None = None
 
 
 __all__ = ["AgentContext"]

@@ -81,11 +81,16 @@ def _profile_rules(profile: PlatformProfile) -> str:
 
 
 def _research_text(research: Mapping[str, Any] | str | None) -> str:
-    if research is None:
-        return "No research was supplied. Do not invent evidence."
-    if isinstance(research, str):
-        return research.strip() or "No research was supplied. Do not invent evidence."
-    return json.dumps(research, ensure_ascii=False, indent=2, sort_keys=True, default=str)
+    """Return a focused research summary: summary sentence + claims only.
+
+    B18 context engineering: the full research JSON (sources with URLs and
+    excerpts, ideas list) is not needed here.  Sources are validated by the
+    evidence gate *before* the hook agent runs; the agent only needs confirmed
+    claim text and IDs to write grounded hooks.  Typical size drops from
+    ~1,400 chars to ~180 chars per fixture case.
+    """
+    from contentos.context_engineering import focused_research
+    return focused_research(research)
 
 
 def _evidence_text(

@@ -243,17 +243,13 @@ def _brief_text(
     if feedback:
         lines.append(f"Evaluator feedback (fix only this): {feedback}")
     if previous is not None:
+        from contentos.context_engineering import focused_previous
         lines.append(
             "Previous draft (keep every field the feedback did not name): "
-            + json.dumps(dict(previous), ensure_ascii=False, sort_keys=True, default=str)
+            + (focused_previous(previous) or "")
         )
     lines.append(f"Attempt: {attempt} of {MAX_REVISIONS + 1}.")
     return "\n".join(lines)
-
-
-# ---------------------------------------------------------------------------
-# Agent, streaming and run result
-# ---------------------------------------------------------------------------
 
 
 def build_publisher(

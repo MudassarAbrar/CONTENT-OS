@@ -160,9 +160,10 @@ def _brief_text(
     if feedback:
         lines.append(f"Evaluator feedback (fix only this): {feedback}")
     if previous is not None:
+        from contentos.context_engineering import focused_previous
         lines.append(
             "Previous design (keep every passing field unchanged): "
-            + json.dumps(previous, ensure_ascii=False, sort_keys=True, default=str)
+            + (focused_previous(previous) or "")
         )
     return "\n".join(lines)
 

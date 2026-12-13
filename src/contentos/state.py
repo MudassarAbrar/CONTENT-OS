@@ -86,3 +86,44 @@ class CampaignState(TypedDict, total=False):
     analytics_data: dict[str, Any]
     improvement_recommendations: Annotated[list[str], append_unique]
     messages: Annotated[list[Any], add_messages]
+    # -- B16 campaign-graph fields ------------------------------------------
+    # intent / mode / requested_stage / feedback      runtime -> router, Manager
+    # plan / next_stage / plan_changes                 Manager -> everyone
+    # research_questions / research_artifact          Researcher shards -> Hook,
+    #                                                 Script, Designer, Analyst
+    # stage_status / gates_passed                     every stage -> router
+    # routing_corrections                             router -> audit trail
+    # approval_request / approval_decision            approval node -> runtime
+    # terminal_state / publisher_status / duplicates  finalize -> report
+    # tool_events                                     every stage -> eval gate
+    intent: str
+    mode: str
+    requested_stage: str
+    feedback: str
+    brand_question: str
+    shard: str
+    research_question: str
+    user_id: str
+    destination: str
+    plan: list[str]
+    next_stage: str
+    selected_profile: str
+    applied_recommendations: Annotated[list[str], append_unique]
+    plan_changes: Annotated[list[dict[str, Any]], operator.add]
+    routing_corrections: Annotated[list[dict[str, Any]], operator.add]
+    research_questions: list[str]
+    research_artifact: dict[str, Any]
+    brand_answer: dict[str, Any]
+    stage_status: dict[str, str]
+    gates_passed: Annotated[list[str], append_unique]
+    tool_events: Annotated[list[dict[str, Any]], operator.add]
+    approval_request: dict[str, Any]
+    approval_status_note: str
+    analytics_summary: dict[str, Any]
+    terminal_state: str
+    review_reason: str
+    publisher_status: str
+    published_without_approval: bool
+    duplicates: int
+    adapter_calls: int
+    recommendations: list[str]

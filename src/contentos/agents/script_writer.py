@@ -102,11 +102,16 @@ def _profile_rules(profile: PlatformProfile) -> str:
 
 
 def _research_text(research: Mapping[str, Any] | str | None) -> str:
-    if research is None:
-        return "No research was supplied. Do not invent evidence."
-    if isinstance(research, str):
-        return research.strip() or "No research was supplied. Do not invent evidence."
-    return json.dumps(research, ensure_ascii=False, indent=2, sort_keys=True, default=str)
+    """Return a focused research summary: summary sentence + claims only.
+
+    B18 context engineering: the full research JSON (sources with URLs and
+    excerpts, ideas list) is not needed here.  Sources are validated by the
+    evidence gate *before* the script agent runs; the agent only needs confirmed
+    claim text and IDs to write grounded captions.  Typical size drops from
+    ~1,400 chars to ~180 chars per fixture case.
+    """
+    from contentos.context_engineering import focused_research
+    return focused_research(research)
 
 
 def _claims_text(research: Mapping[str, Any] | None) -> str:
@@ -158,9 +163,10 @@ def _brief_text(
     if feedback:
         lines.append(f"Evaluator feedback (fix only this): {feedback}")
     if previous is not None:
+        from contentos.context_engineering import focused_previous
         lines.append(
             "Previous draft (keep every passing field unchanged): "
-            + json.dumps(previous, ensure_ascii=False, sort_keys=True, default=str)
+            + (focused_previous(previous) or "")
         )
     return "\n".join(lines)
 
