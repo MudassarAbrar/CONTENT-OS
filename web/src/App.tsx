@@ -28,7 +28,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
   const [backendOk, setBackendOk] = useState<boolean | null>(null);
 
   useEffect(() => {
-  void (isBackendEnabled() as Promise<boolean>).then((ok) => setBackendOk(ok));
+  void (Promise.resolve(isBackendEnabled())).then((ok) => setBackendOk(ok));
   }, []);
 
   const threadId = campaignIdFromPath(path);
