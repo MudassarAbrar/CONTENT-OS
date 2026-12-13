@@ -222,6 +222,89 @@ Next step: **B17, the custom interface over this graph** (FastAPI + SSE bridge
 per `DOCS/INTERFACE_PROMPT.md`); B16's graph, routing and evals above are the
 backend it should drive. Do not start B18.
 
+## Publishing frontend (2026-12-13): implemented
+
+Status: **refined Publishing interface complete; production build passes.**
+
+- Implemented the approved minimalist 35/65 content-queue to selected-preview layout with the established Electric Azure theme, shared navigation, Option F brand, and original Publisher robot.
+- Added working content search, one status filter, fully clickable queue rows, one status per item, empty search/filter recovery, selected caption/hashtags/platform/visual, and responsive selected-state feedback.
+- Added a two-option Mock Publish / Export selector with exactly one contextual primary action and a secondary Return to Content Studio action.
+- Publishing actions intentionally stop at explicit endpoint-unavailable feedback. They do not create files, approval records, ledger entries, receipts, or social posts.
+- Moved approval, destination, Publisher state, and receipt information into one collapsed disclosure. Real social publishing and scheduling remain clearly unavailable.
+- Marked all illustrative queue/content data as preview data and avoided claiming backend validation, approval, publishing, or export success.
+- Connected Workspace, AI Crew, Content Studio, and Publishing through every implemented sidebar. Only the current destination is highlighted.
+- Lifted Content Studio's conversation, selected hook, edited caption, and hashtags into App-owned `studioSession` state. Campaign prompt, platform, and future campaign flags already remain in App-owned `campaign` state. Returning from Publishing restores those values rather than creating a new campaign.
+- Responsive rules preserve the desktop 35/65 split at 1366 x 768 without horizontal overflow, compact the shared sidebar below 1180px, and stack the queue/preview only on narrower screens.
+
+Verification:
+
+- `npm run build`: PASS (Vite, 50 modules transformed).
+- `git diff --check`: PASS.
+- Static interaction checks confirmed all four sidebar routes, current-page highlighting, App-owned campaign/session state, queue selection, search, filtering, mode switching, contextual actions, empty states, unavailable feedback, Return to Content Studio, and details disclosure.
+- CSS dimension review confirms the 1366 x 768 layout fits the viewport without horizontal scrolling (`224px` sidebar plus a bounded flexible main region; `35% / 65%` workspace columns with `min-width: 0`). Browser automation remains unavailable in this environment, so a final manual rendered pass is still recommended.
+- No backend, `.env`, OmniRoute, Landing, animation, or `content-os-stage5.html` files were modified.
+
+Remaining backend dependencies: React approval and publishing endpoints, approval-hash retrieval, Publisher runner integration, publishing-ledger reads, mock/export operation calls, receipt/event persistence, and configured official social adapters. Real publishing and scheduling remain unavailable.
+
+## AI Crew frontend (2026-12-13): implemented
+
+Status: **employee directory implementation complete; production build passes.**
+
+- Added a responsive AI Crew directory with all seven original robot assets, role specialization, brief responsibility, and accessible View Profile actions.
+- Added a subtle larger Manager leadership card without reducing the other employees to secondary status.
+- Added a closable, Escape-aware profile panel with progressive-disclosure sections for responsibilities, capabilities, exact tool allowlists, Researcher subagents, expected inputs/outputs, and implementation/evaluation status.
+- Profile content is grounded in `agents/policy.py`, `tools/allowlists.py`, the individual agent runners, Researcher subagent definitions, MCP allowlists, and existing progress evidence.
+- Accurately distinguishes the six offline-verified individual role runners from the Manager policy/factory foundation and the still-missing B16 campaign orchestration graph.
+- Describes fixture/scripted offline evaluation honestly and does not present it as live-model accuracy, execution state, or campaign activity.
+- Wired Workspace, AI Crew, and Content Studio sidebar navigation through App-owned view state. Prompt, platform, and future campaign flags remain in App state across navigation; Workspace now initializes from and writes through to that state.
+- Added desktop/laptop breakpoints: full sidebar and directory/profile split at 1366px, compact sidebar below 1250px, and focused profile/mobile layouts below 960px/680px.
+
+Verification:
+
+- `npm run build`: PASS (Vite, 48 modules transformed).
+- `git diff --check`: PASS.
+- Static checks confirm seven cards, profile selection/close wiring, Escape close and focus return, navigation callbacks, App-owned campaign state, and responsive layout rules.
+- Rendered browser automation was attempted for 1366 x 768 verification, but the browser access host remained unavailable. The CSS layout was checked against the requested viewport dimensions; a manual rendered pass remains recommended when browser access is restored.
+- No Python backend, environment, OmniRoute, Landing, animation, or stage-5 HTML files were changed.
+
+Remaining limitations: B16 Manager/campaign orchestration and the React-facing API/event stream are not implemented; individual agent implementations are not yet connected into a live campaign; live-model and live-judge quality remain unverified; official live publishing integration remains disabled/unconfigured.
+
+## Content Studio platform-switch refinement (2026-12-13): implemented
+
+- Preview-only platform changes now apply immediately without confirmation.
+- Confirmation is limited to unsaved local edits or campaign flags indicating an active workflow, generated content, or approval risk.
+- Replaced Content Studio's native confirmation with an accessible Electric Azure modal supporting initial focus, Escape, backdrop cancellation, keyboard focus containment, and focus restoration.
+- Platform changes preserve the creator prompt and refresh platform icons, requirements, preview hooks, caption, hashtags, and visual dimensions without claiming backend execution or validation.
+- Moved keyboard focus styling from the inner platform `<select>` to the rounded selector surface.
+- Verification: `npm run build` PASS (46 modules); `git diff --check` PASS.
+
+## Content Studio frontend (2026-12-13): implemented
+
+Status: **frontend implementation complete; production build passes.**
+
+Implemented the referenced three-panel Content Studio without changing the Landing page, animated introduction, Python backend, environment configuration, or `content-os-stage5.html`.
+
+- Workspace Generate Content now opens Content Studio with prompt and platform preserved in App state.
+- Content Studio reuses the Infinity brand, Electric Azure styling, typography, navigation components, and all seven original robot assets.
+- Creator Conversation and Live AI Activity are collapsible. Content Production remains the primary workspace with Research, Hooks, Caption, Visual, and Review tabs.
+- Hook selection, local caption editing, follow-up and revision capture, preview visual, and review controls are functional frontend interactions.
+- The single campaign platform selector requires confirmation before changing an active campaign and displays the existing LinkedIn or Instagram constraints.
+- All sidebar destinations, including Settings, remain present; Content Studio is active.
+- Sample copy is labelled preview data. The UI does not claim real agent runs, validations, renders, approvals, publishing, or metrics.
+- Workflow labels support Waiting, Working, Completed, Needs Review, Failed, Awaiting Approval, and Awaiting Metrics. Tool activity is expandable and intentionally empty.
+
+Verification:
+
+- `npm run build`: PASS (Vite, 46 modules transformed).
+- `git diff --check`: PASS.
+- Static review confirmed prompt/platform state ownership, Workspace handoff, tab switching, panel collapse/restore, editing controls, platform confirmation, and responsive breakpoints.
+- Responsive styles cover 1366 x 768 and larger three-column layouts, smaller-laptop collapsed rails, and stacked mobile layouts.
+- Existing Landing and RobotCircle files were not modified; their App branches remain intact.
+- Rendered browser QA was attempted, but the browser access host was unavailable. A manual rendered pass remains recommended when browser access is restored.
+
+Remaining backend dependencies: campaign orchestration, a React-facing campaign API, persistence/event streaming, and real agent, gate, tool, validation, rendering, approval-hash, publishing, receipt, and metrics states.
+
+
 ## Main Workspace frontend (2026-12-13): implemented
 
 Status: **frontend implementation complete; production build passes.**

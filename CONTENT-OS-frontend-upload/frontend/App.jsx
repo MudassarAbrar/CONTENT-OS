@@ -3,6 +3,9 @@ import { gsap } from "gsap";
 import RobotCircle, { agents } from "./RobotCircle.jsx";
 import Landing from "./Landing.jsx";
 import Workspace from "./Workspace.jsx";
+import ContentStudio from "./ContentStudio.jsx";
+import AICrew from "./AICrew.jsx";
+import Publishing from "./Publishing.jsx";
 
 // the full intro only plays on the first visit of a browser session
 function alreadySeen() {
@@ -19,6 +22,8 @@ const firstView = alreadySeen() ? "landing" : "intro";
 export default function App() {
   const [view, setView] = useState(firstView); // intro, moving, landing
   const [run, setRun] = useState(0);
+  const [campaign, setCampaign] = useState({ prompt: "", platform: "LinkedIn" });
+  const [studioSession, setStudioSession] = useState({ selectedHook: 0, caption: "", hashtags: "", conversation: null });
   const fast = useRef(false);
   const root = useRef(null);
 
@@ -43,6 +48,22 @@ export default function App() {
   function openLanding() {
     window.scrollTo(0, 0);
     setView("landing");
+  }
+
+  function openStudio(brief) {
+    if (brief) setCampaign(brief);
+    window.scrollTo(0, 0);
+    setView("studio");
+  }
+
+  function openCrew() {
+    window.scrollTo(0, 0);
+    setView("crew");
+  }
+
+  function openPublishing() {
+    window.scrollTo(0, 0);
+    setView("publishing");
   }
 
   // fly each robot from its spot on the circle into its card
@@ -77,15 +98,18 @@ export default function App() {
 
   return (
     <div ref={root} className="app">
-      {view !== "landing" && view !== "workspace" && (
+      {view !== "landing" && view !== "workspace" && view !== "studio" && view !== "crew" && view !== "publishing" && (
         <div className={"intro" + (view === "moving" ? " leaving" : "")}>
           <RobotCircle key={run} onDone={finish} />
         </div>
       )}
-      {view !== "intro" && view !== "workspace" && (
+      {view !== "intro" && view !== "workspace" && view !== "studio" && view !== "crew" && view !== "publishing" && (
         <Landing onReplay={replayIntro} onStart={openWorkspace} />
       )}
-      {view === "workspace" && <Workspace onBack={openLanding} />}
+      {view === "workspace" && <Workspace campaign={campaign} onCampaignChange={setCampaign} onBack={openLanding} onOpenStudio={openStudio} onAICrew={openCrew} onPublishing={openPublishing} />}
+      {view === "studio" && <ContentStudio campaign={campaign} studioSession={studioSession} onStudioSessionChange={setStudioSession} onCampaignChange={setCampaign} onWorkspace={openWorkspace} onAICrew={openCrew} onPublishing={openPublishing} onBack={openLanding} />}
+      {view === "crew" && <AICrew onBack={openLanding} onWorkspace={openWorkspace} onContentStudio={() => openStudio()} onPublishing={openPublishing} />}
+      {view === "publishing" && <Publishing campaign={campaign} studioSession={studioSession} onBack={openLanding} onWorkspace={openWorkspace} onAICrew={openCrew} onContentStudio={() => openStudio()} />}
     </div>
   );
 }
