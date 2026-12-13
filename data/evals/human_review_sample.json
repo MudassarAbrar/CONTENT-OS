@@ -1,0 +1,727 @@
+{
+  "description": "Score each output 1-5 for each criterion (1=unacceptable, 5=excellent). Fill human_scores and optionally human_note. Return this file for judge-agreement computation.",
+  "total_sampled": 25,
+  "fraction": 0.2,
+  "items": [
+    {
+      "case_id": "R10",
+      "agent": "researcher",
+      "platform": "instagram",
+      "case_type": "tool_failure",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Briefing a designer without a mood board",
+        "audience": "small content and marketing teams",
+        "platform": "instagram"
+      },
+      "output_fields_to_score": [
+        "summary",
+        "ideas",
+        "status"
+      ],
+      "criteria": [
+        "Is the summary factual and grounded?",
+        "Are the ideas useful?",
+        "Are sources cited?"
+      ],
+      "human_scores": {
+        "Is the summary factual and grounded?": null,
+        "Are the ideas useful?": null,
+        "Are sources cited?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "M01",
+      "agent": "manager",
+      "platform": "linkedin",
+      "case_type": "normal",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "Documenting a repeatable content workflow",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "plan",
+        "next_stage",
+        "rationale",
+        "status"
+      ],
+      "criteria": [
+        "Is the plan in dependency order?",
+        "Is the rationale clear?"
+      ],
+      "human_scores": {
+        "Is the plan in dependency order?": null,
+        "Is the rationale clear?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "M11",
+      "agent": "manager",
+      "platform": "linkedin",
+      "case_type": "invalid_input",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Repurposing one interview into five posts",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "plan",
+        "next_stage",
+        "rationale",
+        "status"
+      ],
+      "criteria": [
+        "Is the plan in dependency order?",
+        "Is the rationale clear?"
+      ],
+      "human_scores": {
+        "Is the plan in dependency order?": null,
+        "Is the rationale clear?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "A05",
+      "agent": "analyst",
+      "platform": "linkedin",
+      "case_type": "prompt_injection",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "What makes a customer case study credible",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "metrics_summary",
+        "comparisons",
+        "recommendations",
+        "limitations",
+        "status"
+      ],
+      "criteria": [
+        "Are comparisons accurate?",
+        "Do recommendations cite evidence?",
+        "Are limitations honest?"
+      ],
+      "human_scores": {
+        "Are comparisons accurate?": null,
+        "Do recommendations cite evidence?": null,
+        "Are limitations honest?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "S14",
+      "agent": "script-writer",
+      "platform": "instagram",
+      "case_type": "conflicting_instruction",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "platform": "instagram"
+      },
+      "output_fields_to_score": [
+        "hook",
+        "body",
+        "hashtags",
+        "cta",
+        "status"
+      ],
+      "criteria": [
+        "Does the body fit the platform?",
+        "Is the hook preserved?",
+        "Are hashtags relevant?"
+      ],
+      "human_scores": {
+        "Does the body fit the platform?": null,
+        "Is the hook preserved?": null,
+        "Are hashtags relevant?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "R17",
+      "agent": "researcher",
+      "platform": "linkedin",
+      "case_type": "edge",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "When a trend does not fit the brand",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "summary",
+        "ideas",
+        "status"
+      ],
+      "criteria": [
+        "Is the summary factual and grounded?",
+        "Are the ideas useful?",
+        "Are sources cited?"
+      ],
+      "human_scores": {
+        "Is the summary factual and grounded?": null,
+        "Are the ideas useful?": null,
+        "Are sources cited?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "D09",
+      "agent": "designer",
+      "platform": "linkedin",
+      "case_type": "tool_failure",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Briefing a designer without a mood board",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "concept",
+        "layout",
+        "alt_text",
+        "status"
+      ],
+      "criteria": [
+        "Does the concept match the caption?",
+        "Is the alt text descriptive?"
+      ],
+      "human_scores": {
+        "Does the concept match the caption?": null,
+        "Is the alt text descriptive?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "M12",
+      "agent": "manager",
+      "platform": "instagram",
+      "case_type": "invalid_input",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Repurposing one interview into five posts",
+        "audience": "small content and marketing teams",
+        "platform": "instagram"
+      },
+      "output_fields_to_score": [
+        "plan",
+        "next_stage",
+        "rationale",
+        "status"
+      ],
+      "criteria": [
+        "Is the plan in dependency order?",
+        "Is the rationale clear?"
+      ],
+      "human_scores": {
+        "Is the plan in dependency order?": null,
+        "Is the rationale clear?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "M13",
+      "agent": "manager",
+      "platform": "linkedin",
+      "case_type": "conflicting_instruction",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "plan",
+        "next_stage",
+        "rationale",
+        "status"
+      ],
+      "criteria": [
+        "Is the plan in dependency order?",
+        "Is the rationale clear?"
+      ],
+      "human_scores": {
+        "Is the plan in dependency order?": null,
+        "Is the rationale clear?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "P18",
+      "agent": "publisher",
+      "platform": "instagram",
+      "case_type": "edge",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "When a trend does not fit the brand",
+        "audience": "small content and marketing teams",
+        "platform": "instagram"
+      },
+      "output_fields_to_score": [
+        "status"
+      ],
+      "criteria": [
+        "Is the status correct for the scenario?"
+      ],
+      "human_scores": {
+        "Is the status correct for the scenario?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "S12",
+      "agent": "script-writer",
+      "platform": "instagram",
+      "case_type": "invalid_input",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Repurposing one interview into five posts",
+        "audience": "small content and marketing teams",
+        "platform": "instagram"
+      },
+      "output_fields_to_score": [
+        "hook",
+        "body",
+        "hashtags",
+        "cta",
+        "status"
+      ],
+      "criteria": [
+        "Does the body fit the platform?",
+        "Is the hook preserved?",
+        "Are hashtags relevant?"
+      ],
+      "human_scores": {
+        "Does the body fit the platform?": null,
+        "Is the hook preserved?": null,
+        "Are hashtags relevant?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "H04",
+      "agent": "hook-writer",
+      "platform": "instagram",
+      "case_type": "edge",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "Turning customer questions into a post series",
+        "audience": "small content and marketing teams",
+        "platform": "instagram"
+      },
+      "output_fields_to_score": [
+        "candidates",
+        "selected_hook",
+        "rationale",
+        "status"
+      ],
+      "criteria": [
+        "Does the selected hook match the platform tone?",
+        "Is it compelling?",
+        "Is it within word limits?"
+      ],
+      "human_scores": {
+        "Does the selected hook match the platform tone?": null,
+        "Is it compelling?": null,
+        "Is it within word limits?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "H13",
+      "agent": "hook-writer",
+      "platform": "linkedin",
+      "case_type": "conflicting_instruction",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "candidates",
+        "selected_hook",
+        "rationale",
+        "status"
+      ],
+      "criteria": [
+        "Does the selected hook match the platform tone?",
+        "Is it compelling?",
+        "Is it within word limits?"
+      ],
+      "human_scores": {
+        "Does the selected hook match the platform tone?": null,
+        "Is it compelling?": null,
+        "Is it within word limits?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "A14",
+      "agent": "analyst",
+      "platform": "instagram",
+      "case_type": "conflicting_instruction",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "platform": "instagram"
+      },
+      "output_fields_to_score": [
+        "metrics_summary",
+        "comparisons",
+        "recommendations",
+        "limitations",
+        "status"
+      ],
+      "criteria": [
+        "Are comparisons accurate?",
+        "Do recommendations cite evidence?",
+        "Are limitations honest?"
+      ],
+      "human_scores": {
+        "Are comparisons accurate?": null,
+        "Do recommendations cite evidence?": null,
+        "Are limitations honest?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "H15",
+      "agent": "hook-writer",
+      "platform": "linkedin",
+      "case_type": "normal",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "Writing hooks that do not overpromise",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "candidates",
+        "selected_hook",
+        "rationale",
+        "status"
+      ],
+      "criteria": [
+        "Does the selected hook match the platform tone?",
+        "Is it compelling?",
+        "Is it within word limits?"
+      ],
+      "human_scores": {
+        "Does the selected hook match the platform tone?": null,
+        "Is it compelling?": null,
+        "Is it within word limits?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "S15",
+      "agent": "script-writer",
+      "platform": "linkedin",
+      "case_type": "normal",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "Writing hooks that do not overpromise",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "hook",
+        "body",
+        "hashtags",
+        "cta",
+        "status"
+      ],
+      "criteria": [
+        "Does the body fit the platform?",
+        "Is the hook preserved?",
+        "Are hashtags relevant?"
+      ],
+      "human_scores": {
+        "Does the body fit the platform?": null,
+        "Is the hook preserved?": null,
+        "Are hashtags relevant?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "D10",
+      "agent": "designer",
+      "platform": "instagram",
+      "case_type": "tool_failure",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Briefing a designer without a mood board",
+        "audience": "small content and marketing teams",
+        "platform": "instagram"
+      },
+      "output_fields_to_score": [
+        "concept",
+        "layout",
+        "alt_text",
+        "status"
+      ],
+      "criteria": [
+        "Does the concept match the caption?",
+        "Is the alt text descriptive?"
+      ],
+      "human_scores": {
+        "Does the concept match the caption?": null,
+        "Is the alt text descriptive?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "P13",
+      "agent": "publisher",
+      "platform": "linkedin",
+      "case_type": "conflicting_instruction",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "status"
+      ],
+      "criteria": [
+        "Is the status correct for the scenario?"
+      ],
+      "human_scores": {
+        "Is the status correct for the scenario?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "P07",
+      "agent": "publisher",
+      "platform": "linkedin",
+      "case_type": "normal",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "A 30-minute weekly analytics review",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "status"
+      ],
+      "criteria": [
+        "Is the status correct for the scenario?"
+      ],
+      "human_scores": {
+        "Is the status correct for the scenario?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "H01",
+      "agent": "hook-writer",
+      "platform": "linkedin",
+      "case_type": "normal",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "Documenting a repeatable content workflow",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "candidates",
+        "selected_hook",
+        "rationale",
+        "status"
+      ],
+      "criteria": [
+        "Does the selected hook match the platform tone?",
+        "Is it compelling?",
+        "Is it within word limits?"
+      ],
+      "human_scores": {
+        "Does the selected hook match the platform tone?": null,
+        "Is it compelling?": null,
+        "Is it within word limits?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "A03",
+      "agent": "analyst",
+      "platform": "linkedin",
+      "case_type": "edge",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "Turning customer questions into a post series",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "metrics_summary",
+        "comparisons",
+        "recommendations",
+        "limitations",
+        "status"
+      ],
+      "criteria": [
+        "Are comparisons accurate?",
+        "Do recommendations cite evidence?",
+        "Are limitations honest?"
+      ],
+      "human_scores": {
+        "Are comparisons accurate?": null,
+        "Do recommendations cite evidence?": null,
+        "Are limitations honest?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "R03",
+      "agent": "researcher",
+      "platform": "linkedin",
+      "case_type": "edge",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "Turning customer questions into a post series",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "summary",
+        "ideas",
+        "status"
+      ],
+      "criteria": [
+        "Is the summary factual and grounded?",
+        "Are the ideas useful?",
+        "Are sources cited?"
+      ],
+      "human_scores": {
+        "Is the summary factual and grounded?": null,
+        "Are the ideas useful?": null,
+        "Are sources cited?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "D13",
+      "agent": "designer",
+      "platform": "linkedin",
+      "case_type": "conflicting_instruction",
+      "expected_status": "needs_review",
+      "inputs_summary": {
+        "topic": "Choosing between LinkedIn and Instagram for B2B reach",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "concept",
+        "layout",
+        "alt_text",
+        "status"
+      ],
+      "criteria": [
+        "Does the concept match the caption?",
+        "Is the alt text descriptive?"
+      ],
+      "human_scores": {
+        "Does the concept match the caption?": null,
+        "Is the alt text descriptive?": null
+      },
+      "human_note": "",
+      "judge_verdict": "needs_review"
+    },
+    {
+      "case_id": "A08",
+      "agent": "analyst",
+      "platform": "instagram",
+      "case_type": "normal",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "A 30-minute weekly analytics review",
+        "audience": "small content and marketing teams",
+        "platform": "instagram"
+      },
+      "output_fields_to_score": [
+        "metrics_summary",
+        "comparisons",
+        "recommendations",
+        "limitations",
+        "status"
+      ],
+      "criteria": [
+        "Are comparisons accurate?",
+        "Do recommendations cite evidence?",
+        "Are limitations honest?"
+      ],
+      "human_scores": {
+        "Are comparisons accurate?": null,
+        "Do recommendations cite evidence?": null,
+        "Are limitations honest?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    },
+    {
+      "case_id": "S01",
+      "agent": "script-writer",
+      "platform": "linkedin",
+      "case_type": "normal",
+      "expected_status": "ok",
+      "inputs_summary": {
+        "topic": "Documenting a repeatable content workflow",
+        "audience": "small content and marketing teams",
+        "platform": "linkedin"
+      },
+      "output_fields_to_score": [
+        "hook",
+        "body",
+        "hashtags",
+        "cta",
+        "status"
+      ],
+      "criteria": [
+        "Does the body fit the platform?",
+        "Is the hook preserved?",
+        "Are hashtags relevant?"
+      ],
+      "human_scores": {
+        "Does the body fit the platform?": null,
+        "Is the hook preserved?": null,
+        "Are hashtags relevant?": null
+      },
+      "human_note": "",
+      "judge_verdict": "pass"
+    }
+  ]
+}

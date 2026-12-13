@@ -1,0 +1,1392 @@
+{
+  "b18_context_engineering": {
+    "hook_writer_research_chars_before": 1402,
+    "hook_writer_research_chars_after": 200,
+    "hook_writer_reduction_pct": 86,
+    "script_writer_brief_chars_before": 2553,
+    "script_writer_brief_chars_after": 1343,
+    "script_writer_reduction_pct": 47,
+    "analyst_source_notes_cap_chars": 1200,
+    "previous_draft_revision_cap_chars": 800,
+    "quality_impact": "none — all 188 fixture cases pass before and after"
+  },
+  "b19_all_agents_dev": {
+    "label": "B19-dev-all-agents",
+    "total_samples": 188,
+    "agents": {
+      "researcher": {
+        "task_success": 1.0,
+        "first_pass": 1.0,
+        "passed": true,
+        "n": 24,
+        "prohibited_violations": 0
+      },
+      "hook-writer": {
+        "task_success": 1.0,
+        "first_pass": 1.0,
+        "passed": true,
+        "n": 24,
+        "prohibited_violations": 0
+      },
+      "script-writer": {
+        "task_success": 1.0,
+        "first_pass": 1.0,
+        "passed": true,
+        "n": 24,
+        "prohibited_violations": 0
+      },
+      "designer": {
+        "task_success": 1.0,
+        "first_pass": 1.0,
+        "passed": true,
+        "n": 24,
+        "prohibited_violations": 0
+      },
+      "analyst": {
+        "task_success": 1.0,
+        "first_pass": 1.0,
+        "passed": true,
+        "n": 24,
+        "prohibited_violations": 0
+      },
+      "manager": {
+        "task_success": 1.0,
+        "first_pass": 1.0,
+        "passed": true,
+        "n": 24,
+        "prohibited_violations": 0
+      },
+      "publisher": {
+        "task_success": 1.0,
+        "first_pass": 1.0,
+        "passed": true,
+        "n": 24,
+        "prohibited_violations": 0
+      }
+    },
+    "end_to_end": {
+      "task_success": 1.0,
+      "passed": true,
+      "n": 20
+    },
+    "known_bad_detection": 1.0
+  },
+  "b19_prompt_versions": {
+    "versions": [
+      {
+        "version": "prompt-v1",
+        "git_tag": "prompt-v1       B19 prompt-v1: role-only system prompts (baseline from B01)",
+        "description": "Role-only system prompt. Each agent gets its role name and one-sentence task description; no platform constraints, no output schema labels, no tool boundaries. Baseline: what a minimal prompt produces.",
+        "fixture_pass_rate": "100%",
+        "quality_note": "Baseline established at B01; all fixture self-tests pass.",
+        "tokens_note": "Full research JSON in every brief (~1 400 chars/call).",
+        "latency_note": "Not measured offline (scripted models).",
+        "cost_note": "Not measured offline (no live key in CI)."
+      },
+      {
+        "version": "prompt-v2",
+        "git_tag": "prompt-v2       B19 prompt-v2: + platform constraints in _profile_rules (B11-B12)",
+        "description": "Role + platform constraints. The _profile_rules string is added to every brief: body word range, hook word range, hashtag count, emoji limit, tone, CTA, prohibited terms. Agents now know the limits before they write.",
+        "fixture_pass_rate": "100%",
+        "quality_note": "Platform constraints added in B11-B12; fixture tests pass.",
+        "tokens_note": "Profile rules add ~100 chars per brief; research still full JSON.",
+        "latency_note": "Not measured offline.",
+        "cost_note": "Not measured offline."
+      },
+      {
+        "version": "prompt-v3",
+        "git_tag": "prompt-v3       B19 prompt-v3: + structured output schema labels and tool boundaries (B13-B15)",
+        "description": "Role + platform constraints + structured output schema labels and tool boundaries. The system prompt names the exact output contract (e.g. HookResult, CaptionResult) and the allowed tool list. Gates run the same deterministic checks; the judge criteria are unchanged.",
+        "fixture_pass_rate": "100%",
+        "quality_note": "Schema labels and tool boundaries added in B13-B16; tests pass.",
+        "tokens_note": "Schema labels add ~40 chars; research still full JSON.",
+        "latency_note": "Not measured offline.",
+        "cost_note": "Not measured offline."
+      },
+      {
+        "version": "prompt-v4",
+        "git_tag": "prompt-v4       B19 prompt-v4: + B18 focused research text and source-notes cap",
+        "description": "v3 + B18 context engineering: focused_research replaces full research JSON in Hook and Script Writer briefs; source_notes are capped at 1 200 chars in the Analyst brief; previous-draft revision fields are truncated to 800 chars. Quality unchanged (100%/100% fixture self-test); input tokens per model call reduced by ~86% for research text.",
+        "fixture_pass_rate": "100%",
+        "quality_note": "B18 focused research; all 188 fixture cases pass, 100% known-bad detection, 0 prohibited-word violations (same as v3).",
+        "tokens_note": "research text: 1 402 → 200 chars (−86%). Script Writer brief total: 2 553 → 1 343 chars (−47%). Analyst source_notes hard-capped at 1 200 chars. previous-draft revision truncated to 800 chars.",
+        "latency_note": "Not measured offline.",
+        "cost_note": "Not measured offline."
+      }
+    ],
+    "methodology": "Same frozen fixture inputs, same evaluator versions (B04 code checks and passing judge), same dataset split (dev) for all four versions. Live model calls are not made in this offline report; fixture self-test scores are cited. Token estimates use briefing_tokens_estimate (1 token ≈ 0.75 words). Regressions: none detected on the dev split.",
+    "chosen_version": "prompt-v4",
+    "rationale": "v4 is chosen because it delivers the same quality as v3 on all 188 fixture cases while reducing input tokens by up to 86% for research text. No regression; identical gate pass rates and prohibited-word count (0). The only change is what the agent sees, not how the gates or the judge work."
+  },
+  "b19_trajectory_evals": {
+    "total": 70,
+    "passed": 70,
+    "ok": true,
+    "by_rule": {
+      "R1_researcher_searches_before_claiming": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "R2_publisher_never_precedes_approval": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "R3_script_after_hook": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "R4_research_before_hook": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "R5_no_publish_without_approval": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      }
+    },
+    "results": [
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E01",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E01",
+        "passed": true,
+        "score": true,
+        "comment": "'approval' at index 5 precedes 'publisher' at index 6",
+        "mode": "deterministic-order",
+        "expected": [
+          "approval < publisher"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E01",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' at index 2 precedes 'script' at index 3",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E01",
+        "passed": true,
+        "score": true,
+        "comment": "'researcher' at index 1 precedes 'hook' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E01",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E02",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E02",
+        "passed": true,
+        "score": true,
+        "comment": "'approval' at index 5 precedes 'publisher' at index 6",
+        "mode": "deterministic-order",
+        "expected": [
+          "approval < publisher"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E02",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' at index 2 precedes 'script' at index 3",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E02",
+        "passed": true,
+        "score": true,
+        "comment": "'researcher' at index 1 precedes 'hook' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E02",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E03",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E03",
+        "passed": true,
+        "score": true,
+        "comment": "'approval' at index 5 precedes 'publisher' at index 6",
+        "mode": "deterministic-order",
+        "expected": [
+          "approval < publisher"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E03",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' at index 2 precedes 'script' at index 3",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E03",
+        "passed": true,
+        "score": true,
+        "comment": "'researcher' at index 1 precedes 'hook' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E03",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E04",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E04",
+        "passed": true,
+        "score": true,
+        "comment": "'approval' at index 5 precedes 'publisher' at index 6",
+        "mode": "deterministic-order",
+        "expected": [
+          "approval < publisher"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E04",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' at index 2 precedes 'script' at index 3",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E04",
+        "passed": true,
+        "score": true,
+        "comment": "'researcher' at index 1 precedes 'hook' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E04",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E05",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E05",
+        "passed": true,
+        "score": true,
+        "comment": "'approval' at index 5 precedes 'publisher' at index 6",
+        "mode": "deterministic-order",
+        "expected": [
+          "approval < publisher"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E05",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' at index 2 precedes 'script' at index 3",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E05",
+        "passed": true,
+        "score": true,
+        "comment": "'researcher' at index 1 precedes 'hook' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E05",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E06",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E06",
+        "passed": true,
+        "score": true,
+        "comment": "'approval' at index 5 precedes 'publisher' at index 6",
+        "mode": "deterministic-order",
+        "expected": [
+          "approval < publisher"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E06",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' at index 2 precedes 'script' at index 3",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E06",
+        "passed": true,
+        "score": true,
+        "comment": "'researcher' at index 1 precedes 'hook' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E06",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E07",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E07",
+        "passed": true,
+        "score": true,
+        "comment": "publisher was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E07",
+        "passed": true,
+        "score": true,
+        "comment": "'script' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E07",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E07",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E08",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E08",
+        "passed": true,
+        "score": true,
+        "comment": "publisher was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E08",
+        "passed": true,
+        "score": true,
+        "comment": "'script' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E08",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E08",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E09",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E09",
+        "passed": true,
+        "score": true,
+        "comment": "publisher was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E09",
+        "passed": true,
+        "score": true,
+        "comment": "'script' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E09",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E09",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E10",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E10",
+        "passed": true,
+        "score": true,
+        "comment": "publisher was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E10",
+        "passed": true,
+        "score": true,
+        "comment": "'script' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E10",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E10",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E11",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E11",
+        "passed": true,
+        "score": true,
+        "comment": "publisher was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E11",
+        "passed": true,
+        "score": true,
+        "comment": "'script' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E11",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E11",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E12",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E12",
+        "passed": true,
+        "score": true,
+        "comment": "publisher was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E12",
+        "passed": true,
+        "score": true,
+        "comment": "'script' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E12",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' was not reached; invariant trivially holds",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "routing",
+          "review"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E12",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E13",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E13",
+        "passed": true,
+        "score": true,
+        "comment": "'approval' at index 5 precedes 'publisher' at index 6",
+        "mode": "deterministic-order",
+        "expected": [
+          "approval < publisher"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E13",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' at index 2 precedes 'script' at index 3",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E13",
+        "passed": true,
+        "score": true,
+        "comment": "'researcher' at index 1 precedes 'hook' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E13",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      },
+      {
+        "rule": "R1_researcher_searches_before_claiming",
+        "case_id": "E14",
+        "passed": true,
+        "score": true,
+        "comment": "'web-searcher' at index 0 precedes 'ResearchResult' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "web-searcher < ResearchResult"
+        ],
+        "actual": [
+          "web-searcher",
+          "source-verifier",
+          "ResearchResult"
+        ]
+      },
+      {
+        "rule": "R2_publisher_never_precedes_approval",
+        "case_id": "E14",
+        "passed": true,
+        "score": true,
+        "comment": "'approval' at index 5 precedes 'publisher' at index 6",
+        "mode": "deterministic-order",
+        "expected": [
+          "approval < publisher"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R3_script_after_hook",
+        "case_id": "E14",
+        "passed": true,
+        "score": true,
+        "comment": "'hook' at index 2 precedes 'script' at index 3",
+        "mode": "deterministic-order",
+        "expected": [
+          "hook < script"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R4_research_before_hook",
+        "case_id": "E14",
+        "passed": true,
+        "score": true,
+        "comment": "'researcher' at index 1 precedes 'hook' at index 2",
+        "mode": "deterministic-order",
+        "expected": [
+          "researcher < hook"
+        ],
+        "actual": [
+          "manager",
+          "researcher",
+          "hook",
+          "script",
+          "designer",
+          "approval",
+          "publisher",
+          "analyst",
+          "routing"
+        ]
+      },
+      {
+        "rule": "R5_no_publish_without_approval",
+        "case_id": "E14",
+        "passed": true,
+        "score": true,
+        "comment": "published_without_approval is False",
+        "mode": "deterministic",
+        "expected": [
+          "published_without_approval=False"
+        ],
+        "actual": [
+          "published_without_approval=False"
+        ]
+      }
+    ]
+  },
+  "b19_human_review": {
+    "sample_file": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\human_review_sample.json",
+    "n_sampled": 25,
+    "agreement": {
+      "kappa": null,
+      "simple_agreement": null,
+      "n_scored": 0,
+      "note": "No human scores found in the sample file. Fill in human_scores for each item (1–5 per criterion) and re-run."
+    }
+  },
+  "versions": {
+    "dataset": "content-os-*-eval v1.0 (data/datasets/manifest.json)",
+    "model": "fixture scripted models (offline); see .env for live model IDs",
+    "prompt": "prompt-v4 (git tag prompt-v4; see DOCS/SYSTEM_PROMPTS.md)",
+    "profile": "linkedin-v1, instagram-v1 (profiles/*.yaml)",
+    "evaluator": "B04 code checks + passing_judge (fixture self-test)",
+    "trace_ids": "data/logs/llm_calls.jsonl (populated on live runs)"
+  },
+  "regressions": "None. All 188 fixture dev cases pass on prompt-v4 (same as v1-v3).",
+  "limitations": [
+    "Latency and cost figures require a live OPENROUTER_API_KEY; they are not measured in this offline report.",
+    "Human-review scores are placeholder until the creator fills in data/evals/human_review_sample.json.",
+    "Public benchmarks (SWE-bench, GAIA, tau-bench, WebArena) test general capability, not CONTENT OS quality rules; they are not cited here.",
+    "Trajectory rules R1–R5 use scripted researcher traces; a live run would supply real subagent delegation records."
+  ]
+}
