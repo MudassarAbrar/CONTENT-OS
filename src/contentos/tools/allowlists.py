@@ -23,6 +23,11 @@ from contentos.tools.content import (
     validate_image,
     validate_sources,
 )
+from contentos.tools.metrics import (
+    compare_metrics,
+    load_metrics_csv,
+    read_metrics,
+)
 from contentos.tools.web import fetch_source, search_topic
 
 MODEL_TOOLS: tuple[BaseTool, ...] = (
@@ -36,6 +41,9 @@ MODEL_TOOLS: tuple[BaseTool, ...] = (
     render_template,
     validate_image,
     calculate_rate,
+    read_metrics,
+    load_metrics_csv,
+    compare_metrics,
     rag_tool,
 )
 
@@ -52,7 +60,12 @@ AGENT_TOOL_NAMES: dict[str, tuple[str, ...]] = {
     "hook-writer": ("validate_hook", "rag_tool"),
     "script-writer": ("validate_caption", "validate_sources", "rag_tool"),
     "designer": ("render_template", "validate_image", "rag_tool"),
-    "analyst": ("calculate_rate",),
+    "analyst": (
+        "read_metrics",
+        "load_metrics_csv",
+        "compare_metrics",
+        "calculate_rate",
+    ),
     "publisher": (),
 }
 

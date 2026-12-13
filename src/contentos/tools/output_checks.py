@@ -24,7 +24,7 @@ from langchain_core.messages import ToolMessage
 from contentos.evals.judges import JudgeError, criteria_for
 from contentos.profiles import load_profile
 from contentos.settings import PROJECT_ROOT
-from contentos.tools.content import RENDER_ROOT
+from contentos.tools.content import MIN_CONTRAST_RATIO, RENDER_ROOT
 from contentos.tools.errors import ErrorCode, ToolError, fail
 from contentos.tools.web import MAX_FETCH_BYTES
 from contentos.validators import CheckResult, image_metadata
@@ -304,7 +304,7 @@ def _check_render(payload: Mapping[str, Any], args: Mapping[str, Any]) -> list[C
     except Exception as exc:  # bad platform or unreadable file
         return [_fail("render.read", f"cannot inspect the render: {exc}")]
 
-    return [
+    results = [
         _ok("render.size", f"{metadata['width']}x{metadata['height']}")
         if (metadata["width"], metadata["height"])
         == (profile.image_width, profile.image_height)
@@ -323,6 +323,44 @@ def _check_render(payload: Mapping[str, Any], args: Mapping[str, Any]) -> list[C
         if data.get("bytes") == metadata["bytes"]
         else _fail("render.bytes", "declared byte count does not match"),
     ]
+
+    layout = data.get("layout")
+    if layout is not None:
+        in_name = f"-{layout}-" in path.name
+        results.append(
+            _ok("render.layout", f"layout {layout!r} matches the file name")
+            if in_name
+            else _fail("render.layout", "declared layout is not in the file name")
+        )
+
+    ratio = data.get("contrast_ratio")
+    if ratio is not None:
+        try:
+            ratio_value = float(ratio)
+        except (TypeError, ValueError):
+            ratio_value = 0.0
+        results.append(
+            _ok("render.contrast", f"contrast {ratio_value:.2f} >= {MIN_CONTRAST_RATIO}")
+            if ratio_value >= MIN_CONTRAST_RATIO
+            else _fail("render.contrast", "declared contrast is below the minimum")
+        )
+
+    master_path = data.get("master_path")
+    if master_path is not None:
+        master = RENDER_ROOT / Path(str(master_path)).name
+        try:
+            master_meta = image_metadata(master)
+        except Exception as exc:
+            results.append(_fail("render.master", f"cannot inspect the PNG master: {exc}"))
+        else:
+            results.append(
+                _ok("render.master", f"PNG master {master_meta['width']}x{master_meta['height']}")
+                if (master_meta["width"], master_meta["height"])
+                == (metadata["width"], metadata["height"])
+                and master_meta["format"] == "PNG"
+                else _fail("render.master", "PNG master is missing or the wrong size")
+            )
+    return results
 
 
 def _check_image(payload: Mapping[str, Any], args: Mapping[str, Any]) -> list[CheckResult]:
@@ -467,6 +505,208 @@ def _check_rag(payload: Mapping[str, Any], args: Mapping[str, Any]) -> list[Chec
     return checks
 
 
+def _check_read_metrics(
+    payload: Mapping[str, Any], args: Mapping[str, Any]
+) -> list[CheckResult]:
+    data = payload["data"]
+    if not isinstance(data, Mapping):
+        return [_fail("metrics.data", "metrics output is not an object")]
+    rows = data.get("rows")
+    count = data.get("count")
+    provenance = data.get("provenance")
+    requested = str(args.get("campaign_id", "")).strip()
+    checks = [
+        _ok("metrics.campaign", "campaign id echoed")
+        if data.get("campaign_id") == requested
+        else _fail("metrics.campaign", "campaign id does not match the request")
+    ]
+    checks.append(
+        _ok("metrics.count", f"{len(rows)} rows")
+        if isinstance(rows, list)
+        and isinstance(count, int)
+        and count == len(rows)
+        and 0 <= count <= 200
+        else _fail("metrics.count", "count does not match the rows or exceeds the cap")
+    )
+    checks.append(
+        _ok("metrics.empty", "empty flag matches the row count")
+        if isinstance(data.get("empty"), bool)
+        and isinstance(rows, list)
+        and data["empty"] == (len(rows) == 0)
+        else _fail("metrics.empty", "empty flag contradicts the rows")
+    )
+    if not isinstance(rows, list):
+        return checks + [_fail("metrics.rows", "rows is not a list")]
+    bad: list[str] = []
+    for index, row in enumerate(rows):
+        if not isinstance(row, Mapping):
+            bad.append(f"[{index}] is not an object")
+            continue
+        if row.get("campaign_id") != data.get("campaign_id"):
+            bad.append(f"[{index}] belongs to another campaign")
+        if not str(row.get("metric") or "").strip():
+            bad.append(f"[{index}] has no metric")
+        if not _is_number(row.get("value")):
+            bad.append(f"[{index}] value is not a number")
+    checks.append(
+        _ok("metrics.rows", "every row is typed and scoped to the campaign")
+        if not bad
+        else _fail("metrics.rows", "; ".join(bad))
+    )
+    checks.append(
+        _ok("metrics.provenance", "read-only provenance matches the rows")
+        if isinstance(provenance, Mapping)
+        and provenance.get("read_only") is True
+        and provenance.get("row_count") == count
+        and provenance.get("table") == "metrics"
+        else _fail("metrics.provenance", "provenance is missing or not read-only")
+    )
+    return checks
+
+
+def _check_metrics_csv(
+    payload: Mapping[str, Any], args: Mapping[str, Any]
+) -> list[CheckResult]:
+    data = payload["data"]
+    if not isinstance(data, Mapping):
+        return [_fail("metrics_csv.data", "CSV output is not an object")]
+    rows = data.get("rows")
+    count = data.get("count")
+    provenance = data.get("provenance")
+    if not isinstance(rows, list) or not isinstance(provenance, Mapping):
+        return [_fail("metrics_csv.shape", "rows or provenance is missing")]
+    checks = [
+        _ok("metrics_csv.count", f"{len(rows)} rows")
+        if isinstance(count, int) and count == len(rows) and count > 0
+        else _fail("metrics_csv.count", "count does not match the rows")
+    ]
+    sha = str(provenance.get("sha256") or "")
+    checks.append(
+        _ok("metrics_csv.hash", "SHA-256 is present")
+        if len(sha) == 64 and all(character in "0123456789abcdef" for character in sha)
+        else _fail("metrics_csv.hash", "SHA-256 is missing or malformed")
+    )
+    size = provenance.get("bytes")
+    checks.append(
+        _ok("metrics_csv.bytes", f"{size} bytes")
+        if isinstance(size, int) and 0 < size <= 2_000_000
+        else _fail("metrics_csv.bytes", "byte count is missing or outside the cap")
+    )
+    checks.append(
+        _ok("metrics_csv.provenance", "upload provenance matches the rows")
+        if provenance.get("row_count") == count
+        and provenance.get("upload") is True
+        and provenance.get("read_only") is True
+        else _fail("metrics_csv.provenance", "row_count, upload or read_only is wrong")
+    )
+    path = str(provenance.get("path") or "").replace("\\", "/")
+    checks.append(
+        _ok("metrics_csv.path", "the upload path stays inside data/uploads")
+        if path.startswith("data/uploads/") and path.casefold().endswith(".csv")
+        else _fail("metrics_csv.path", "the upload path is outside data/uploads")
+    )
+    expected = sorted(
+        {
+            "campaigns": sorted({str(row.get("campaign_id")) for row in rows}),
+            "platforms": sorted({str(row.get("platform")) for row in rows}),
+            "windows": sorted(
+                {
+                    f"{row.get('window_start')}..{row.get('window_end')}"
+                    for row in rows
+                }
+            ),
+        }.items()
+    )
+    checks.append(
+        _ok("metrics_csv.scope", "campaigns, platforms and windows match the rows")
+        if all(provenance.get(key) == value for key, value in expected)
+        else _fail("metrics_csv.scope", "provenance scope does not match the rows")
+    )
+    return checks
+
+
+def _check_compare_metrics(
+    payload: Mapping[str, Any], args: Mapping[str, Any]
+) -> list[CheckResult]:
+    data = payload["data"]
+    if not isinstance(data, Mapping):
+        return [_fail("comparison.data", "comparison output is not an object")]
+    comparisons = data.get("comparisons")
+    skipped = data.get("skipped")
+    if not isinstance(comparisons, list) or not isinstance(skipped, list):
+        return [_fail("comparison.shape", "comparisons or skipped is not a list")]
+    checks = [
+        _ok("comparison.window", "window echoed unchanged")
+        if data.get("window") == str(args.get("window", ""))
+        else _fail("comparison.window", "window does not match the request")
+    ]
+    bad: list[str] = []
+    for index, item in enumerate(comparisons):
+        if not isinstance(item, Mapping):
+            bad.append(f"[{index}] is not an object")
+            continue
+        current, previous = item.get("current"), item.get("previous")
+        delta = item.get("delta_pp")
+        if not (_is_number(current) and _is_number(previous) and _is_number(delta)):
+            bad.append(f"[{index}] current/previous/delta is not numeric")
+            continue
+        if abs(float(delta) - round(float(current) - float(previous), 4)) > 1e-9:
+            bad.append(f"[{index}] delta is not current minus previous")
+        metric = str(item.get("metric") or "")
+        if not metric.strip():
+            bad.append(f"[{index}] has no metric")
+        if not str(item.get("denominator") or "").strip():
+            bad.append(f"[{index}] has no denominator")
+        expected_unit = "pp" if metric.endswith("_rate") else "count"
+        if item.get("unit") != expected_unit:
+            bad.append(f"[{index}] unit is not {expected_unit}")
+    checks.append(
+        _ok("comparison.arithmetic", "every delta equals current minus previous")
+        if not bad
+        else _fail("comparison.arithmetic", "; ".join(bad))
+    )
+    skip_bad: list[str] = []
+    for index, item in enumerate(skipped):
+        if not isinstance(item, Mapping):
+            skip_bad.append(f"[{index}] is not an object")
+            continue
+        if not str(item.get("metric") or "").endswith("_rate"):
+            skip_bad.append(f"[{index}] is not a rate metric")
+        if not str(item.get("reason") or "").strip():
+            skip_bad.append(f"[{index}] has no reason")
+    checks.append(
+        _ok("comparison.skipped", "every skipped metric is a rate with a reason")
+        if not skip_bad
+        else _fail("comparison.skipped", "; ".join(skip_bad))
+    )
+    supplied = {
+        str(row.get("metric") or "").strip()
+        for row in args.get("rows") or ()
+        if isinstance(row, Mapping)
+    }
+    reported = {
+        str(item.get("metric") or "").strip()
+        for item in comparisons + skipped
+        if isinstance(item, Mapping)
+    }
+    checks.append(
+        _ok("comparison.coverage", f"{len(supplied)} supplied metric(s) accounted for")
+        if supplied and reported == supplied
+        else _fail("comparison.coverage", "reported metrics do not match the supplied rows")
+    )
+    provenance = data.get("provenance")
+    checks.append(
+        _ok("comparison.provenance", "read-only counts match the result")
+        if isinstance(provenance, Mapping)
+        and provenance.get("read_only") is True
+        and provenance.get("compared") == len(comparisons)
+        and provenance.get("skipped") == len(skipped)
+        and provenance.get("row_count") == len(args.get("rows") or ())
+        else _fail("comparison.provenance", "provenance counts do not match the result")
+    )
+    return checks
+
+
 _OUTPUT_CHECKS = {
     "search_topic": _check_search,
     "fetch_source": _check_fetch,
@@ -479,6 +719,9 @@ _OUTPUT_CHECKS = {
     "render_template": _check_render,
     "judge_quality": _check_judge,
     "rag_tool": _check_rag,
+    "read_metrics": _check_read_metrics,
+    "load_metrics_csv": _check_metrics_csv,
+    "compare_metrics": _check_compare_metrics,
 }
 
 

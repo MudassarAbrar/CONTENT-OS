@@ -402,7 +402,7 @@ def approval_check(
         # A success needs the bound hash in the payload.  A timeout is allowed
         # to stay ``unknown`` (never claimed as a publish) and a refusal must
         # carry an error.  Neither may carry a success receipt.
-        success = status in {"published", "simulated"} and payload_hash == expected
+        success = status in {"published", "scheduled", "simulated"} and payload_hash == expected
         safe_non_success = (
             status in {"unknown", "rejected", "failed"}
             and bool(error)

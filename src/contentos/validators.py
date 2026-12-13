@@ -386,7 +386,8 @@ def validate_image(
         return [_fail("image.decode", f"cannot decode image: {exc}", "asset_path")]
 
     results = [
-        _ok("image.decode", f"{metadata['format']} {metadata['width']}x{metadata['height']}")
+        _ok("image.exists", f"asset found: {image_path.name}"),
+        _ok("image.decode", f"{metadata['format']} {metadata['width']}x{metadata['height']}"),
     ]
     results.append(
         _ok("image.format", f"format {metadata['format']} matches {profile.format.upper()}")

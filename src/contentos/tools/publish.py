@@ -89,8 +89,9 @@ def publish_or_simulate(
         destination: The account or channel selected at runtime, never by a model.
         idempotency_key: A caller-supplied key; a duplicate is rejected.
         seen_keys: Keys already used by this campaign.
-        mode: ``mock`` or ``live``; defaults to ``PUBLISH_MODE`` from the env.
-        adapter: Required in live mode.  Raises ``TimeoutError`` when the
+        mode: ``mock``, ``export`` or ``live``; defaults to ``PUBLISH_MODE`` from
+            the env.  ``export`` and ``live`` both require an adapter.
+        adapter: Required outside mock mode.  Raises ``TimeoutError`` when the
             outcome is unknown, returns ``{"status": ..., "receipt": ...,
             "error": ...}`` otherwise.
 
@@ -132,7 +133,7 @@ def publish_or_simulate(
         return _rejected(payload, clean_key, approval_check.detail)
 
     selected_mode = (mode or env_str("PUBLISH_MODE", "mock") or "mock").strip().casefold()
-    if selected_mode not in {"mock", "live"}:
+    if selected_mode not in {"mock", "export", "live"}:
         return _failed(payload, clean_key, f"unknown publish mode {selected_mode!r}")
 
     if selected_mode == "mock":
@@ -148,7 +149,7 @@ def publish_or_simulate(
         return _failed(
             payload,
             clean_key,
-            "live mode needs a publishing adapter; nothing was sent",
+            f"{selected_mode} mode needs a publishing adapter; nothing was sent",
         )
 
     try:
@@ -176,15 +177,21 @@ def publish_or_simulate(
     receipt = outcome.get("receipt")
     error = outcome.get("error")
 
-    if status == "published":
+    if status in {"published", "scheduled"}:
         if not str(receipt or "").strip():
-            return _failed(payload, clean_key, "adapter claimed published without a receipt")
+            return _failed(
+                payload, clean_key, f"adapter claimed {status} without a receipt"
+            )
         return PublishResult(
             payload=dict(payload),
-            status="published",
+            status=status,  # type: ignore[arg-type]
             receipt=str(receipt),
             idempotency_key=clean_key,
             error=None,
+        )
+    if status == "rejected":
+        return _rejected(
+            payload, clean_key, str(error or "adapter rejected the publish")
         )
     if status == "unknown":
         return PublishResult(

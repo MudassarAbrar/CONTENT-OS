@@ -191,16 +191,29 @@ ROLE_POLICIES: dict[str, RolePolicy] = {
         role="analyst",
         model_role="cheap",
         tier="cheap",
-        tools=("calculate_rate",),
+        tools=(
+            "read_metrics",
+            "load_metrics_csv",
+            "compare_metrics",
+            "calculate_rate",
+        ),
         middleware=BASE_MIDDLEWARE,
-        model_limit=6,
-        tool_limit=3,
+        model_limit=8,
+        tool_limit=8,
+        per_tool_limits=(
+            ("read_metrics", 2),
+            ("load_metrics_csv", 1),
+            ("compare_metrics", 2),
+            ("calculate_rate", 8),
+        ),
         private_data=True,
         prompt=(
             "You are the CONTENT OS Analyst. Use the supplied metric rows and "
-            "provenance. Compute rates with the calculator tool; never estimate "
-            "a number yourself. If a denominator is zero or a metric is missing, "
-            "say so and explain the limitation."
+            "provenance. Compute every rate and comparison with the deterministic "
+            "tools; never estimate a number yourself. Compare only matching "
+            "denominators and the same time window. If a denominator is zero or a "
+            "metric is missing, say so and explain the limitation. Never claim "
+            "that a change caused an outcome."
         ),
         reason=(
             "Arithmetic is delegated to a tool and the summary is structured, so "

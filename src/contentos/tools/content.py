@@ -14,7 +14,7 @@ from __future__ import annotations
 import hashlib
 import re
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Mapping
 
 from langchain_core.tools import tool
 from PIL import Image, ImageDraw, ImageFont, UnidentifiedImageError
@@ -36,8 +36,12 @@ from contentos.validators import (
 )
 
 Theme = Literal["midnight", "sand"]
+Layout = Literal["headline", "checklist", "split"]
 
 RENDER_ROOT = PROJECT_ROOT / "data" / "renders"
+
+#: WCAG AA for normal text.  A palette below this never reaches the publish file.
+MIN_CONTRAST_RATIO = 4.5
 
 _THEMES: dict[str, dict[str, tuple[int, int, int]]] = {
     "midnight": {
@@ -395,12 +399,203 @@ def _font(size: int) -> Any:
         return ImageFont.load_default()
 
 
+def _linear_channel(value: int) -> float:
+    channel = value / 255
+    if channel <= 0.03928:
+        return channel / 12.92
+    return ((channel + 0.055) / 1.055) ** 2.4
+
+
+def _luminance(colour: tuple[int, int, int]) -> float:
+    red, green, blue = colour
+    return (
+        0.2126 * _linear_channel(red)
+        + 0.7152 * _linear_channel(green)
+        + 0.0722 * _linear_channel(blue)
+    )
+
+
+def contrast_ratio(
+    foreground: tuple[int, int, int], background: tuple[int, int, int]
+) -> float:
+    """WCAG 2.1 contrast ratio between two sRGB colours."""
+    high, low = sorted(
+        (_luminance(foreground), _luminance(background)), reverse=True
+    )
+    return (high + 0.05) / (low + 0.05)
+
+
+def _wrap_panel(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    font: Any,
+    width: int,
+    *,
+    max_lines: int | None = None,
+) -> list[str]:
+    lines = _wrap(draw, text, font, width)
+    if max_lines is not None and len(lines) > max_lines:
+        lines = lines[:max_lines]
+    return lines
+
+
+def _checklist_items(subtext: str) -> list[str]:
+    items = [
+        item.strip(" -•\t")
+        for item in re.split(r"[|\n]+", subtext)
+        if item.strip(" -•\t")
+    ]
+    return items[:3]
+
+
+def _draw_headline(
+    draw: ImageDraw.ImageDraw,
+    image: Image.Image,
+    palette: Mapping[str, tuple[int, int, int]],
+    *,
+    headline: str,
+    subtext: str,
+) -> None:
+    width, height = image.size
+    margin = int(width * 0.09)
+    inner = width - margin * 2
+    title_font = _font(max(28, int(width * 0.062)))
+    body_font = _font(max(18, int(width * 0.032)))
+
+    title_lines = _wrap(draw, headline, title_font, inner)
+    body_lines = _wrap(draw, subtext, body_font, inner) if subtext else []
+    line_height = int(title_font.size * 1.18)
+    body_line_height = int(body_font.size * 1.35)
+    total = len(title_lines) * line_height + (
+        len(body_lines) * body_line_height + int(height * 0.04) if body_lines else 0
+    )
+    y = max(margin, (height - total) // 2)
+
+    draw.rectangle(
+        [
+            margin,
+            y - int(height * 0.05),
+            margin + int(width * 0.12),
+            y - int(height * 0.035),
+        ],
+        fill=palette["accent"],
+    )
+    for line in title_lines:
+        draw.text((margin, y), line, font=title_font, fill=palette["foreground"])
+        y += line_height
+    if body_lines:
+        y += int(height * 0.04)
+        for line in body_lines:
+            draw.text((margin, y), line, font=body_font, fill=palette["foreground"])
+            y += body_line_height
+
+
+def _draw_checklist(
+    draw: ImageDraw.ImageDraw,
+    image: Image.Image,
+    palette: Mapping[str, tuple[int, int, int]],
+    *,
+    headline: str,
+    subtext: str,
+) -> None:
+    width, height = image.size
+    margin = int(width * 0.09)
+    inner = width - margin * 2
+    title_font = _font(max(28, int(width * 0.058)))
+    body_font = _font(max(18, int(width * 0.036)))
+
+    title_lines = _wrap_panel(draw, headline, title_font, inner, max_lines=3)
+    line_height = int(title_font.size * 1.2)
+    y = margin + int(height * 0.04)
+    draw.rectangle(
+        [margin, y, margin + int(width * 0.14), y + max(6, int(height * 0.012))],
+        fill=palette["accent"],
+    )
+    y += int(height * 0.035)
+    for line in title_lines:
+        draw.text((margin, y), line, font=title_font, fill=palette["foreground"])
+        y += line_height
+
+    items = _checklist_items(subtext)
+    if not items:
+        return
+    y += int(height * 0.06)
+    bullet = max(8, int(width * 0.018))
+    item_gap = int(height * 0.035)
+    for item in items:
+        draw.rectangle(
+            [margin, y + int(body_font.size * 0.35), margin + bullet, y + int(body_font.size * 0.35) + bullet],
+            fill=palette["accent"],
+        )
+        lines = _wrap_panel(draw, item, body_font, inner - bullet - int(width * 0.03), max_lines=3)
+        for line in lines:
+            draw.text(
+                (margin + bullet + int(width * 0.03), y),
+                line,
+                font=body_font,
+                fill=palette["foreground"],
+            )
+            y += int(body_font.size * 1.35)
+        y += item_gap
+
+
+def _draw_split(
+    draw: ImageDraw.ImageDraw,
+    image: Image.Image,
+    palette: Mapping[str, tuple[int, int, int]],
+    *,
+    headline: str,
+    subtext: str,
+) -> None:
+    width, height = image.size
+    margin = int(width * 0.09)
+    inner = width - margin * 2
+    title_font = _font(max(28, int(width * 0.064)))
+    body_font = _font(max(18, int(width * 0.032)))
+
+    title_lines = _wrap_panel(draw, headline, title_font, inner, max_lines=4)
+    line_height = int(title_font.size * 1.18)
+    y = margin + int(height * 0.02)
+    draw.rectangle(
+        [margin, y, margin + int(width * 0.16), y + max(8, int(height * 0.014))],
+        fill=palette["accent"],
+    )
+    y += int(height * 0.045)
+    for line in title_lines:
+        draw.text((margin, y), line, font=title_font, fill=palette["foreground"])
+        y += line_height
+
+    if not subtext:
+        return
+    body_lines = _wrap_panel(draw, subtext, body_font, inner - int(width * 0.06), max_lines=5)
+    if not body_lines:
+        return
+    panel_pad = int(width * 0.045)
+    panel_height = len(body_lines) * int(body_font.size * 1.35) + panel_pad * 2
+    panel_top = height - margin - panel_height
+    draw.rounded_rectangle(
+        [margin, panel_top, width - margin, panel_top + panel_height],
+        radius=int(width * 0.02),
+        fill=palette["foreground"],
+    )
+    text_y = panel_top + panel_pad
+    for line in body_lines:
+        draw.text(
+            (margin + panel_pad, text_y),
+            line,
+            font=body_font,
+            fill=palette["background"],
+        )
+        text_y += int(body_font.size * 1.35)
+
+
 def render_post(
     headline: str,
     subtext: str,
     platform: str,
     *,
     theme: Theme = "midnight",
+    layout: Layout = "headline",
 ) -> dict[str, Any]:
     """Render a deterministic text card with Pillow at the profile's exact size."""
     profile, error = _platform_or_error(platform)
@@ -423,46 +618,52 @@ def render_post(
                 details={"theme": theme},
             )
         )
+    if layout not in {"headline", "checklist", "split"}:
+        return fail(
+            ToolError(
+                "invalid_input",
+                f"unknown layout {layout!r}; choose headline, checklist or split",
+                details={"layout": layout},
+            )
+        )
+
+    ratio = contrast_ratio(palette["foreground"], palette["background"])
+    if ratio < MIN_CONTRAST_RATIO:
+        return fail(
+            ToolError(
+                "low_contrast",
+                f"contrast ratio {ratio:.2f} is below {MIN_CONTRAST_RATIO}",
+                details={"theme": theme, "contrast_ratio": round(ratio, 2)},
+            )
+        )
 
     width, height = profile.image_width, profile.image_height
     image = Image.new("RGB", (width, height), palette["background"])
     draw = ImageDraw.Draw(image)
-    margin = int(width * 0.09)
-    inner = width - margin * 2
-
-    title_font = _font(max(28, int(width * 0.062)))
-    body_font = _font(max(18, int(width * 0.032)))
-
-    title_lines = _wrap(draw, clean_headline, title_font, inner)
-    body_lines = _wrap(draw, clean_subtext, body_font, inner) if clean_subtext else []
-    line_height = int(title_font.size * 1.18)
-    body_line_height = int(body_font.size * 1.35)
-    total = len(title_lines) * line_height + (
-        len(body_lines) * body_line_height + int(height * 0.04) if body_lines else 0
+    painter = {
+        "headline": _draw_headline,
+        "checklist": _draw_checklist,
+        "split": _draw_split,
+    }[layout]
+    painter(
+        draw,
+        image,
+        palette,
+        headline=clean_headline,
+        subtext=clean_subtext,
     )
-    y = max(margin, (height - total) // 2)
-
-    draw.rectangle(
-        [margin, y - int(height * 0.05), margin + int(width * 0.12), y - int(height * 0.035)],
-        fill=palette["accent"],
-    )
-    for line in title_lines:
-        draw.text((margin, y), line, font=title_font, fill=palette["foreground"])
-        y += line_height
-    if body_lines:
-        y += int(height * 0.04)
-        for line in body_lines:
-            draw.text((margin, y), line, font=body_font, fill=palette["foreground"])
-            y += body_line_height
 
     digest = hashlib.sha256(
-        f"{platform}|{theme}|{clean_headline}|{clean_subtext}".encode("utf-8")
+        f"{platform}|{theme}|{layout}|{clean_headline}|{clean_subtext}".encode("utf-8")
     ).hexdigest()[:12]
     slug = re.sub(r"[^a-z0-9]+", "-", clean_headline.casefold()).strip("-")[:40] or "post"
     RENDER_ROOT.mkdir(parents=True, exist_ok=True)
-    output = RENDER_ROOT / f"{profile.id}-{slug}-{digest}.jpg"
+    stem = f"{profile.id}-{layout}-{slug}-{digest}"
+    master = RENDER_ROOT / f"{stem}.png"
+    output = RENDER_ROOT / f"{stem}.jpg"
     try:
-        image.save(output, format="JPEG", quality=90)
+        image.save(master, format="PNG")
+        image.save(output, format="JPEG", quality=90, optimize=True)
     except OSError as exc:
         return fail(ToolError("render_failed", f"could not save the render: {exc}"))
 
@@ -470,6 +671,7 @@ def render_post(
     return ok(
         {
             "asset_path": output.relative_to(PROJECT_ROOT).as_posix(),
+            "master_path": master.relative_to(PROJECT_ROOT).as_posix(),
             "platform": profile.id,
             "profile_version": profile.profile_version,
             "width": metadata["width"],
@@ -477,6 +679,9 @@ def render_post(
             "format": metadata["format"],
             "bytes": metadata["bytes"],
             "sha256": metadata["sha256"],
+            "layout": layout,
+            "theme": theme,
+            "contrast_ratio": round(ratio, 2),
         }
     )
 
@@ -487,6 +692,7 @@ def render_template(
     subtext: str,
     platform: str,
     theme: Theme = "midnight",
+    layout: Layout = "headline",
 ) -> dict:
     """Render a text card as a platform-sized JPEG using Pillow.
 
@@ -499,5 +705,8 @@ def render_template(
         subtext: Optional supporting line, at most 300 characters.
         platform: Either linkedin or instagram.
         theme: Either midnight or sand.
+        layout: headline (centered), checklist (three short items) or split (inverted panel).
     """
-    return render_post(headline, subtext, platform, theme=theme)
+    return render_post(
+        headline, subtext, platform, theme=theme, layout=layout
+    )

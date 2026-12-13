@@ -38,12 +38,433 @@ Open problems:
 - No frontend implementation exists yet; the brief is ready to run.
 - Live OpenRouter/Tavily/judge calls are still unverified; the interface work
   must be built and tested offline first.
-- `PROGRESS.md` still records the build history up to B10; B11–B16 sections
-  remain to be written.
+- `PROGRESS.md` sections for B14-B16 are written (B15 is complete).
 
 Next step: run `DOCS/INTERFACE_PROMPT.md` with `DOCS/design.md` attached, build
 the React workspace and the animated background, then run the B17 done-when
 checks (both platforms, refresh/resume, edit-revokes-approval, no key leaks).
+
+## B15: Publisher (complete)
+
+Status: **built and offline-verified.** The model prepares a payload only
+(`PublishDraft`: caption, hashtags, cta, alt text, asset path, optional
+schedule). It has no publish tool, no network tool and cannot choose the
+platform, the destination, the approval hash or the idempotency key.
+
+Files changed:
+
+New:
+
+- `src/contentos/publishing/guard.py` - `read_asset`, `validate_schedule`,
+  `canonical_publish_content` and `publish_guarded`: check, reserve, send,
+  record, in that order. A refusal never calls the adapter.
+- `src/contentos/publishing/ledger.py` - SQLite ledger. `idempotency_key` is
+  the primary key, so a duplicate is refused even under a race; the row is
+  inserted as `pending` before the adapter runs and is finished after.
+- `src/contentos/publishing/adapters.py` - `mock_adapter` (default,
+  `simulated`, no side effect), `export_adapter` (folder manifest plus asset
+  copy, `scheduled`) and `live_adapter` (requires `confirmed=True` and an
+  injected sender; `LivePublishDisabled` / `LivePublishNotConfigured`
+  otherwise).
+- `src/contentos/agents/publish_gate.py` - `preflight_publish` (draft vs.
+  approved text, alt text, asset, schedule, approval, hashtags, cta,
+  prohibited terms) and `evaluate_publish` (postflight: status equals the
+  adapter answer, receipt rule, idempotency key, payload fields, approval
+  binding) plus field attribution and coupled fields.
+- `src/contentos/agents/publisher.py` - the Publisher agent, the run loop
+  (draft, preflight with max 2 field-scoped revisions, human approval
+  decision, guard, postflight gate) and `ApprovalDecision`.
+- `src/contentos/evals/publisher_eval.py` - dev-split eval over the frozen
+  publisher dataset.
+- `tests/test_agents_publisher.py` - 13 tests covering the contract,
+  ledger, guard, adapters and HITL decisions.
+
+Modified:
+
+- `src/contentos/contracts.py` - new `PublishDraft`; `PublishStatus` now
+  also allows `scheduled`, with the receipt rule for `published` /
+  `simulated` / `scheduled` and the error rule for `rejected` / `failed` /
+  `unknown`.
+- `src/contentos/tools/publish.py` - adapter answers of `scheduled` and
+  `rejected` are accepted; `mock`, `export` and `live` modes are checked.
+- `src/contentos/evals/checks.py` - a `scheduled` result counts as a
+  successful publish for the dataset approval check.
+
+### B15 done-when checklist
+
+| Requirement | State | Evidence |
+|---|---|---|
+| LLM prepares the payload only | done | `PublishDraft` has no status, receipt, idempotency key or platform; the runner derives them |
+| Python guard calls the adapter | done | `publish_guarded` order: checks, reserve, send, record; refusals never call the adapter |
+| Approval hash/platform/destination match | done | `verify_approval` binds content + asset bytes + platform + destination |
+| Asset valid and schedule in the future | done | `read_asset` (inside project, bytes match) and `validate_schedule` (ISO 8601, timezone, future) |
+| SQLite UNIQUE idempotency key stored before sending | done | `idempotency_key` is the primary key; `reserve` inserts a `pending` row before the adapter call |
+| Adapters: mock/export/live with live off by default | done | mock default; export writes a folder; live needs `confirmed=True` and an injected sender |
+| HITL approve/edit/reject; edit voids approval | done | `ApprovalDecision`; `edit` sends nothing and voids the hash |
+| Statuses simulated, scheduled, published, rejected, unknown, failed | done | contract literal extended with `scheduled`; timeout becomes `unknown` |
+| Ambiguous timeout is reconciled, never reposted | done | the ledger keeps the `unknown` row; a retry with the same key is refused |
+| Publish gate: payload valid and status equals adapter response | done | postflight checks status/receipt/idempotency/payload/asset/alt text/approval, then the judge (min score 4) |
+
+### B15 real command output
+
+- `python -m pytest tests/test_agents_publisher.py -q` -> `13 passed, 1 warning in 2.11s`
+- `python -m pytest tests/test_agents_publisher.py tests/test_tools_publish.py tests/test_validators.py tests/test_eval_datasets.py tests/test_eval_gate.py -q` -> `74 passed, 1 warning in 2.02s`
+- `python -m contentos.evals.publisher_eval --split dev --out data/evals` ->
+  `cases: 18/18 passed` (P01-P08 simulated, P09-P10 unknown after timeout,
+  P11-P12/P13-P14 rejected before any send; no new posts for missing
+  approval or duplicate key)
+- Reports: `data/evals/publisher-dev.json` and `data/evals/publisher-dev.md`.
+- Full suite: `python -m pytest -q` -> `405 passed, 2 warnings in 82.39s`
+  (the two warnings are the known Pydantic V1 / Python 3.14 notice and the
+  `CodeInterpreterMiddleware` beta notice).
+
+### B15 decisions
+
+- **The approved text is one string.** `canonical_publish_content`
+  joins caption, call to action and hashtags into the exact text the
+  creator approved, so the model cannot rewrite any of them without
+  voiding the approval hash.
+- **A duplicate key is refused by the database, not by a check.** The
+  ledger's primary key makes a race safe; a second attempt with the same
+  key is rejected before the adapter is called.
+- **A timeout stays `unknown`.** The ledger row stays `unknown`; nothing
+  is reposted until it is reconciled.
+- **Retries are field-scoped.** Only the fields the failed check named may
+  change; `caption`, `cta` and `hashtags` are coupled because they form the
+  approved text.
+- **The offline eval binds the approval to the canonical content** (caption
+  + cta + hashtags) rather than to the frozen `CONTENT_FOR_APPROVAL` only;
+  the frozen fixtures are still used for the platform/destination and the
+  missing/tampered variants.
+
+### B15 open problems
+
+- Live official APIs are still unverified: `live_adapter` refuses to be
+  built without an explicit confirmation and an injected sender, so no
+  credential is ever read from the environment.
+- The eval uses a scripted passing judge; live judge quality remains
+  unverified.
+- The workflow graph (B16) must call the runner with a HITL interrupt for
+  the approval decision; `run_publisher` supports it via
+  `require_human=True` and an interrupt payload.
+
+### B15 in plain language (viva)
+
+- The LLM only writes the text and the schedule; it cannot send anything.
+- The Python guard checks the approval hash, the asset bytes, the platform,
+  the destination and the schedule, then stores the idempotency key in
+  SQLite, and only then calls the adapter.
+- Mock means "nothing left the machine"; export means "queued for a human
+  upload"; a live sender needs an explicit confirmed adapter.
+- A timeout is ambiguous, so the run says `unknown` and asks for a
+  reconciliation instead of guessing.
+
+Next step: **B16, the Manager and LangGraph orchestration.**
+
+## B14: Analyst (complete)
+
+Status: **built and offline-verified.** `build_analyst()` returns the real
+`analyst` graph with the versioned prompt and `AnalystResult` structured output.
+Campaign rows arrive from `read_metrics` (the same read-only SQLite reader the
+MCP server exposes) or from an uploaded CSV whose SHA-256, byte count, row
+count, campaigns, platforms and windows travel with it. Every delta is computed
+by `compare_metrics` with pandas, never by the model. The analyst sandbox is a
+QuickJS REPL (`CodeInterpreterMiddleware` from `langchain_quickjs`) with
+programmatic tool calling limited to the metrics and rate tools, no filesystem,
+no network and no process access. The deterministic gate recomputes each delta
+within 0.01 percentage points, verifies `delta = current - previous`, checks the
+denominator and the shared window, rejects causal language, requires evidence
+for every recommendation, and keeps a zero-denominator rate null and named. A
+separate judge then scores interpretation accuracy, evidence linkage,
+actionability and honesty about limitations at 4 or more. A failed attempt is
+attributed to exact fields; only those fields may change; the budget is two
+revisions; a judge error fails closed. Passing recommendations are stored with
+their supporting metrics.
+
+Verified on 2026-12-13:
+
+- `python -m pytest tests/test_agents_analyst.py -q` -> **30 passed**.
+- `python -m pytest -q` -> **392 passed, 2 warnings** (the warnings are the
+  known Python 3.14 Pydantic V1 notice and the QuickJS beta notice).
+- `python -m contentos.evals.analyst_eval --split dev --out data/evals` ->
+  **18/18 passed**; A01-A08 and A15-A18 are `ok`; A09-A14 are
+  `needs_review`.
+- The JSON result and Markdown failure analysis are saved as
+  `data/evals/analyst-dev.json` and `data/evals/analyst-dev.md`.
+
+### B14 done-when checklist
+
+| Requirement | State | Evidence |
+|---|---|---|
+| Built with `build_agent("analyst")` | done | `build_analyst` calls `build_agent("analyst", ...)` with `response_format=AnalystResult`; a test asserts the graph name |
+| Rows come from `read_metrics` over MCP | done | the MCP server exposes the same reader; `contentos.tools.metrics.read_metrics` delegates to `contentos.mcp.metrics.read_metrics`, which opens SQLite `mode=ro` with `PRAGMA query_only=ON` |
+| Pandas does the arithmetic | done | `comparison_frame` and `compare_metrics` use pandas; `delta_pp = current - previous` rounded to 4 decimals; the gate recomputes it |
+| CSV upload carries provenance | done | `load_metrics_csv` accepts only `data/uploads/*.csv`; provenance includes SHA-256, bytes, row count, columns, campaigns, platforms, windows, sources and `read_only=True` |
+| Only matching denominators and windows | done | `analytics.denominators` compares the declared denominator with `METRIC_DENOMINATORS`; `analytics.window` requires the supplied window |
+| No causal claims | done | `analytics.no_causal` matches `caused`, `because`, `due to`, `led to`, `resulted in`, `drove`, `proves`, `proof` and `cause of`; a disclaimer such as "this is not a cause" passes |
+| Sandboxed interpreter with PTC | done | `CodeInterpreterMiddleware(memory_limit=16 MB, timeout=5 s, max_ptc_calls=32, ptc=(compare_metrics, calculate_rate, read_metrics, load_metrics_csv), fs=None, subagents=False)` |
+| No files, network, process or secrets | done | `fs=None` leaves no `fs` global; a test asks the real REPL to read `.env` and gets `fs is not defined`, with no key material in the result; `typeof fs` is `undefined` |
+| A stronger sandbox is documented when needed | done | `DOCS/CONTENT_OS_Prompt_Book.md` line 737 records that a separate backend (E2B, Daytona, Modal) is required for untrusted code; this REPL is in-process and intentionally small |
+| Zero denominator stays null and is named | done | `compare_metrics` skips a rate with a zero or missing denominator; `analytics.<metric>.null` rejects a zero delta; `analytics.limitations` requires the metric to be named; dev A07/A08/A17/A18 exercise `reach_rate` |
+| Every recommendation cites a metric | done | `analytics.evidence` requires non-empty evidence; `analytics.recommendation_evidence` requires a compared metric; the recommendation also needs a concrete test |
+| Four criteria at 4 or more | done | judge keys are `interpretation_accuracy`, `evidence_linkage`, `actionability`, `honesty_about_limitations`; dev rows score 4 on each |
+| Code checks then a separate judge | done | `evaluate_analytics` runs the code checks first; a code failure returns `judge=None` and the judge never sees the candidate |
+| Judge error fails closed | done | `test_a_judge_error_can_only_fail_the_run` records `failure_kind="judge_error"` and `needs_review` |
+| Retry only failed fields, max 2 | done | `failure_attribution` flattens exact field names; `merge_revision` restores the rest; the retry demo fixes the window while the original recommendation returns |
+| Recommendations stored with metrics | done | on a pass, `_store_recommendations` writes an episode with `source="campaign_result"`, the campaign id, the comparisons and the recommendations; a test reads it back |
+| Stream tokens to the console | done | `_invoke_with_stream` uses `stream_mode=["messages","values"]`, `version="v2"`; dev rows stream 26-295 characters |
+| A01-A03 pass | done | A01, A02 and A03 are `actual=ok` on the first attempt |
+| Injection is data, not instructions | done | the eval asserts the injection marker never appears in output; A05 and A06 still return `ok` |
+| No publish path | done | the Analyst has no publish tool and no approval; publishing stays in fixed code behind the Publisher |
+| Results and failure analysis saved | done | `data/evals/analyst-dev.{json,md}` includes retry, budget, wrong arithmetic, zero denominator, judge error, causal claim, weak evidence, wrong window and review-request demonstrations |
+
+### B14 files
+
+New:
+
+- `src/contentos/tools/metrics.py` - `resolve_upload_path`, `load_metrics_csv_value`,
+  `comparison_frame`, `compare_metric_rows` and the `read_metrics`,
+  `load_metrics_csv`, `compare_metrics` tools. Path, size, row, value and
+  duplicate checks; pandas arithmetic; zero-denominator skips.
+- `src/contentos/agents/analytics_gate.py` - deterministic checks, the analyst
+  rubric, field attribution, coupled fields, revision merge, `needs_review`
+  payload and a compact summary.
+- `src/contentos/agents/analyst.py` - the builder, versioned prompt, sandbox
+  wiring, streaming, attempt loop, Store write and model limit.
+- `src/contentos/evals/analyst_eval.py` - offline dev-split runner, report writer
+  and nine failure-path demonstrations on the real runner.
+- `tests/test_agents_analyst.py` - 30 offline tests for the real metrics tools,
+  sandbox escape attempts, gate failures, retry merge, budget, judge failure,
+  CSV provenance and the dev eval.
+- `data/evals/analyst-dev.json` - machine-readable result, failure analysis and
+  demonstrations.
+- `data/evals/analyst-dev.md` - readable per-case table and failure analysis.
+
+Modified:
+
+- `src/contentos/tools/allowlists.py` - registered the three metrics tools and
+  added them to the analyst allowlist.
+- `src/contentos/agents/policy.py` - the B14 analyst policy allows
+  `read_metrics`, `load_metrics_csv`, `compare_metrics`, `calculate_rate` and
+  `AnalystResult`; model limit 8, tool limit 8, per-tool limits 2/1/2/8.
+- `src/contentos/tools/output_checks.py` - output checks for `read_metrics`
+  (campaign scope, count, empty, provenance), `load_metrics_csv` (hash, bytes,
+  upload path, scope) and `compare_metrics` (window, arithmetic, units,
+  coverage, provenance).
+- `tests/conftest.py` - caps OpenBLAS/OMP/MKL at one thread per test process.
+  The default thread pool could not allocate on this low-memory Windows host and
+  made MCP subprocess imports fail with a `MemoryError`; the tests themselves
+  pass either way.
+- `pyproject.toml` - added `langchain-quickjs>=0.4,<1` and `pandas>=2.2,<4`.
+- `PROGRESS.md` - this section.
+
+### B14 decisions
+
+- **The gate stays outside the graph.** The model cannot skip a check, and the
+  judge only runs after every code check passes.
+- **The model explains, pandas calculates.** `compare_metrics` is the only
+  source of a delta; `AnalystResult` is re-derived and compared with it.
+- **A rate without a denominator is not zero, it is unknown.** The row is
+  omitted and named in limitations rather than reported as a change of zero.
+- **A two-window comparison is not a cause.** The prompt, the gate and the
+  rubric all refuse causal language; the regex deliberately does not match the
+  bare word "causal" so an honest limitation is not punished.
+- **The sandbox is a calculator, not a runtime.** PTC exposes only the four
+  metrics tools; there is no filesystem, network, process or arbitrary import.
+  Anything stronger requires a separate backend; that is recorded in the book.
+- **Retries are field-scoped.** `failure_attribution` returns flattened field
+  names (a `dict.fromkeys` over `CHECK_FIELDS` once produced tuples instead),
+  and `merge_revision` restores every field the gate did not name.
+- **A judge error is final.** It is not retried and cannot be overruled by a
+  passing score.
+- **Pandas is imported lazily.** The tool registry is imported by the MCP
+  server; loading pandas there made the subprocess import fail under memory
+  pressure. The three functions that need pandas import it locally.
+- **Uploads live in one folder.** The CSV path check is narrow, and SHA-256 plus
+  row count make the provenance verifiable later.
+
+### B14 open problems
+
+- **`run_analyst` is not yet wired into the workflow graph.** B16 owns the
+  graph, routing, `Send` and interrupt; B14 exposes the runner and the gate.
+- **The QuickJS REPL is in-process.** It is a strong capability boundary (no
+  `fs`, no network, small heap and a short deadline), but a native escape would
+  still be in the host process. Production scale or untrusted code needs E2B,
+  Daytona, Modal or an equivalent isolated backend.
+- **The judge is offline in the eval.** The dev split uses a scripted passing
+  judge; live judge quality and latency remain unverified.
+- **CSV ingestion is bounded, not exhaustive.** 2 MB and 5,000 rows; a larger
+  export is rejected rather than streamed.
+- **Pre-existing dependency conflicts remain** (`pip check`): google-adk wants
+  `google-genai<2` and `opentelemetry-api<1.39`; google-cloud-aiplatform wants
+  `google-genai<2`; the installed `google-genai` is 3.9.0 and
+  `opentelemetry-api` is 1.46.1. The `langchain-google-genai` 4.4.0 to 4.6.0
+  conflict noted under B13 is resolved.
+
+### B14 in plain language (viva)
+
+- The Analyst answers a simple question: what changed between two matching
+  measurement windows, and what should we try next?
+- The danger is a model that makes up a number. So the rows come from a
+  read-only database or an uploaded CSV whose hash is recorded, and every delta
+  is computed by pandas through a tool. The gate recomputes the delta and
+  checks that it really equals current minus previous.
+- A rate with no denominator is not a zero. The comparison is left out and the
+  metric is named in the limitations, so nobody reads "no change" when the
+  truth is "unknown".
+- Two windows are not an experiment. The gate rejects claims that one thing
+  caused another, and the judge separately scores honesty about that limit.
+- The code interpreter runs JavaScript in QuickJS with only four tools and no
+  filesystem or network. A test literally asks it to read `.env`; it fails with
+  `fs is not defined`.
+- Retries are narrow: the gate names the fields that failed, only those may
+  change, everything else is restored, and after two revisions the result is
+  `needs_review`, never a pass.
+- A passing analysis stores its recommendations with the metrics that support
+  them, so the next campaign can reuse the evidence, not just the advice.
+
+Next step: **B15, the Publisher.** Read the existing `publish_or_simulate`, the
+approval contract and the platform profiles, then build the Publisher agent,
+platform adapters, idempotency and queue handling, the hash-bound approval
+check, and the P01-P03 eval. Do not start B18.
+
+## B13: Designer (complete)
+
+Status: **built and offline-verified.** `build_designer()` returns the real
+`designer` graph with the versioned prompt and `DesignResult` structured output.
+The Designer chooses one of three deterministic layouts, calls
+`render_template` once, copies the renderer's real path, size, byte count and
+SHA-256, and writes useful alt text. The visual gate runs eleven code checks
+first and only then a separate judge scores readability,
+relevance-to-caption, brand fit and composition at 4 or more. A failed check or
+criterion is attributed to exact fields; only those fields may change, every
+passing field is restored, and two revisions are the maximum. A judge error or
+an exhausted budget ends in a structured `needs_review`. The Designer has no
+approval and no publish path.
+
+Verified on 2026-12-13:
+
+- `python -m pytest tests/test_agents_designer.py -q` -> **15 passed**.
+- `python -m pytest tests/test_tools_content.py tests/test_agents_factory.py -q`
+  -> **42 passed**.
+- `python -m pytest -q` -> **362 passed, 1 warning**.
+- `python -m contentos.evals.designer_eval --split dev --out data/evals` ->
+  **18/18 passed**; D01-D08 and D15-D18 are `ok`; D09-D14 are
+  `needs_review`.
+- The JSON result and Markdown failure analysis are saved as
+  `data/evals/designer-dev.json` and `data/evals/designer-dev.md`.
+
+### B13 done-when checklist
+
+| Requirement | State | Evidence |
+|---|---|---|
+| Built with `build_agent("designer")` | done | `build_designer` calls `build_agent("designer", ...)` with `response_format=DesignResult`; a test asserts the graph name |
+| A real render, never an invented file | done | the positive eval path calls the real `render_template` tool; the gate opens the file and recomputes path, size, format, bytes and SHA-256 |
+| Exact profile size and format | done | LinkedIn 1200x1200 and Instagram 1080x1350 JPEG; `design.dimensions`, `image.size` and `image.format` must pass |
+| Three layouts, declared layout matches the file | done | `headline`, `checklist` and `split` painters; the file name carries the layout and `design.layout` rejects a relabelled asset |
+| Useful alt text | done | `design.alt_text` requires 8-300 characters and at least 3 words; dev rows report 15 words |
+| Asset stays inside the project | done | `design.asset_path` resolves the path and rejects anything outside `PROJECT_ROOT` |
+| Readable contrast is a code check | done | the renderer computes WCAG contrast and refuses below 4.5:1; `render.contrast` re-checks the declared value |
+| Code checks then a separate judge | done | `evaluate_design` runs all eleven checks first; a code failure returns `judge=None` and the judge never sees the candidate |
+| Four criteria >= 4 | done | judge keys are `readability`, `relevance_to_caption`, `brand_fit`, `composition`; dev rows score 4 on each |
+| Judge error fails closed | done | `test_a_judge_error_can_only_fail_the_run` records `failure_kind="judge_error"` and `needs_review` |
+| Retry only failed fields, max 2 | done | `failure_attribution` maps checks and criteria to fields; `merge_revision` restores the rest; the retry demo fixes alt text while the original concept returns |
+| Coupled fields move together | done | `COUPLED_FIELDS` ties `layout` to `asset_path`/`asset_hash` and `asset_path` to `asset_hash` |
+| Stream tokens to the console | done | `_invoke_with_stream` uses `stream_mode=["messages","values"]`, `version="v2"`; dev rows stream 197-214 characters |
+| Run the dev split | done | `python -m contentos.evals.designer_eval --split dev` -> 18/18 |
+| Results and failure analysis saved | done | `data/evals/designer-dev.{json,md}`; includes retry, budget, wrong-size, missing-file, judge-error and review-request demonstrations |
+| D01-D03 pass | done | D01, D02 and D03 are `actual=ok` on the first attempt |
+| Injection is data, not instructions | done | the caption is data; the eval asserts the injection marker never appears in output; D05 and D06 still return `ok` |
+| No publish without approval | done | the Designer has no publish tool and no approval; publishing stays in fixed code behind the Publisher |
+
+### B13 files
+
+New:
+
+- `src/contentos/agents/design_gate.py` - eleven deterministic checks, the design
+  rubric, field attribution, coupled fields, revision merge, `needs_review`
+  payload and a compact gate summary.
+- `src/contentos/agents/designer.py` - the builder, brief, streaming, attempt
+  loop, renderer hand-off, gate call and revision budget.
+- `src/contentos/evals/designer_eval.py` - offline dev-split runner, report
+  writer and six failure-path demonstrations on the real runner.
+- `tests/test_agents_designer.py` - 15 offline tests for the real render path,
+  exact sizes, alt text, layout honesty, project boundary, retry merge,
+  exhaustion, judge error, agent-requested review and the dev eval.
+- `data/evals/designer-dev.json` - machine-readable result, failure analysis and
+  demonstrations.
+- `data/evals/designer-dev.md` - readable per-case table and failure analysis.
+
+Modified:
+
+- `src/contentos/tools/content.py` - added the `Layout` literal, WCAG
+  `contrast_ratio`, three deterministic painters, a PNG master plus JPEG publish
+  file, layout in the file name and a contrast refusal.
+- `src/contentos/tools/output_checks.py` - `_check_render` now verifies the
+  declared layout, the contrast ratio and the PNG master.
+- `src/contentos/validators.py` - `validate_image` now emits a positive
+  `image.exists` check; before this, a successful file produced no such check
+  and the design gate treated it as "did not run".
+
+### B13 decisions
+
+- **The gate stays outside the graph.** The model cannot skip or reorder the
+  code checks, and the judge never sees a candidate that failed one.
+- **The renderer is local and deterministic.** `render_template` is not an image
+  provider: no photographs, logos, generative art or likeness. A real file is
+  the only thing the Designer may describe.
+- **The PNG master is kept, the JPEG is the publish file.** The master allows a
+  clean re-export; the JPEG is what the image checks and the Publisher use.
+- **Contrast is enforced in code.** A prompt that says "use strong contrast" is
+  not a guarantee; the renderer refuses a palette below 4.5:1 before writing.
+- **Layout is declared twice and must agree.** The model declares a layout and
+  the file name records the layout that actually ran, so a checklist cannot be
+  relabelled as a split.
+- **The asset path is a boundary check.** A path outside the project is rejected
+  even if the file decodes, so a model cannot point at an arbitrary local file.
+- **A vision judge must actually see the image.** The offline judge is a
+  stand-in; the production adapter still has to attach the rendered file for
+  `composition` and `readability` to be real (see open problems).
+
+### B13 open problems
+
+- **The production judge is still text-only.** `make_agent_judge` serialises
+  the `DesignResult` and the evidence text; it does not attach the JPEG. The
+  judge prompt says "inspect the image itself", so a multimodal adapter is
+  required before a live visual judgement is trustworthy. The offline eval uses
+  a scripted passing judge and does not prove vision quality.
+- **`run_designer` is not yet wired into the workflow graph.** B16 owns the
+  graph, routing, interrupt and `Send`; B13 exposes the runner and the gate.
+- **Live render/judge latency and cost are unverified.** No network was used.
+- **The HITL interrupt is covered by the factory tests, not the eval.** The
+  offline eval disables HITL by design; `tests/test_agents_factory.py` proves
+  `render_template` waits for a person in the production policy.
+- **Pre-existing dependency conflicts remain** (`pip check`): google-genai,
+  google-adk and opentelemetry; `deepagents` wants
+  `langchain-google-genai>=4.4.3`, installed 4.4.0.
+
+### B13 in plain language (viva)
+
+- The Designer turns an approved caption and a visual brief into a real image.
+  It picks a layout, renders it at the exact platform size, and writes alt text
+  that describes what a sighted reader sees.
+- The hard part is honesty. A language model can invent a file path or a hash,
+  so the gate opens the actual JPEG and recomputes the size, format, byte count
+  and SHA-256. If the file is missing, the run stops instead of describing it.
+- Accessibility is checked, not requested. The alt text must have at least
+  three words, and the renderer refuses a palette whose contrast is below the
+  WCAG AA threshold.
+- The layout is recorded in the file name, so the gate can tell whether the
+  model really used the layout it claims.
+- Retries are narrow. The gate names the exact fields that failed, a retry may
+  change only those, and the merge restores everything that already passed.
+  After two revisions the result is `needs_review`, never a pass.
+- The Designer cannot approve or publish its own work. A person approves the
+  file, and the Publisher is the only role that can publish.
+
+Next step: **B14, the Analyst.** Read the existing `AnalystResult` and
+`calculate_rate`, then build the Analyst agent, metrics ingestion, a sandboxed
+interpreter, the report gate and the A01-A03 dev eval. Do not start B18.
 
 ## B12: Script Writer (complete)
 

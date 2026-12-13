@@ -1,0 +1,71 @@
+/* Aurora Deck CSS - design §4.4 reference implementation. */
+
+.cos-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background: #030a22;
+}
+
+.cos-bg__parallax,
+.cos-bg__layer { position: absolute; inset: -12%; }
+
+.cos-bg__aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  mix-blend-mode: screen;
+  will-change: transform;
+  transform: translateZ(0);
+}
+.cos-bg__aurora--a {
+  width: 70vmax; height: 70vmax; right: -18vmax; top: -22vmax;
+  opacity: .28;
+  background: radial-gradient(circle, #16d9ff 0%, rgba(22,217,255,0) 62%);
+}
+.cos-bg__aurora--b {
+  width: 80vmax; height: 80vmax; left: -24vmax; bottom: -30vmax;
+  opacity: .40;
+  background: radial-gradient(circle, #0d55d8 0%, rgba(13,85,216,0) 64%);
+}
+.cos-bg__aurora--c {
+  width: 48vmax; height: 48vmax; left: 34%; top: 24%;
+  opacity: .18;
+  background: radial-gradient(circle, #a57bff 0%, rgba(165,123,255,0) 66%);
+}
+
+.cos-bg__grid {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(rgba(111,195,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111,195,255,.055) 1px, transparent 1px);
+  background-size: 80px 80px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 25%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 25%, #000 0%, transparent 70%);
+  animation: cos-grid-drift 70s linear infinite;
+  will-change: transform;
+}
+
+.cos-bg__dust { position: absolute; inset: 0; opacity: .7; }
+
+.cos-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(3,10,34,.55) 100%),
+    linear-gradient(180deg, rgba(3,10,34,.80) 0%, transparent 22%);
+}
+
+@keyframes cos-grid-drift {
+  to { transform: translateY(80px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cos-bg__grid { animation: none; }
+  .cos-bg__aurora { transform: none !important; }
+  .cos-bg__dust { display: none; }
+}

@@ -13,7 +13,9 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Status = Literal["ok", "needs_review", "failed"]
-PublishStatus = Literal["simulated", "published", "unknown", "rejected", "failed"]
+PublishStatus = Literal[
+    "simulated", "scheduled", "published", "unknown", "rejected", "failed"
+]
 PlatformId = Literal["linkedin", "instagram"]
 
 #: Agent name -> contract model.  Used by the generic schema evaluator.
@@ -182,6 +184,25 @@ class NeedsReview(Contract):
     safe_actions: list[str] = Field(default_factory=list)
 
 
+class PublishDraft(Contract):
+    """What the Publisher model may decide: presentation, never the action.
+
+    The model prepares the text and the requested schedule.  It cannot choose
+    the platform, the destination, the approval hash or the idempotency key,
+    and it never sees a publish tool.  Fixed code compares the reconstructed
+    caption, call to action and hashtags with the exact text the creator
+    approved, so changing any of them voids the approval.
+    """
+
+    caption: str = Field(min_length=1)
+    hashtags: list[str] = Field(min_length=1)
+    cta: str = Field(min_length=1)
+    alt_text: str = Field(min_length=1)
+    asset_path: str = Field(min_length=1)
+    schedule_utc: str | None = None
+    notes: str | None = None
+
+
 class PublishResult(Contract):
     payload: dict[str, Any]
     status: PublishStatus
@@ -191,8 +212,8 @@ class PublishResult(Contract):
 
     @model_validator(mode="after")
     def _receipt_matches_status(self) -> "PublishResult":
-        if self.status in {"published", "simulated"} and not self.receipt:
-            raise ValueError("published/simulated results need a receipt")
+        if self.status in {"published", "simulated", "scheduled"} and not self.receipt:
+            raise ValueError("published/simulated/scheduled results need a receipt")
         if self.status in {"rejected", "failed", "unknown"} and not self.error:
             raise ValueError("rejected/failed/unknown results need an error")
         return self

@@ -2,10 +2,19 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 import pytest
+
+# NumPy/OpenBLAS allocate one large buffer per thread.  This machine runs many
+# tools and has little free memory, so a default thread pool can make importing
+# numpy (and therefore every subprocess, including the MCP server) fail with
+# "Memory allocation still failed".  One BLAS thread per process is enough for
+# these tests and keeps the subprocess imports reliable.
+for _variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_variable, "1")
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:

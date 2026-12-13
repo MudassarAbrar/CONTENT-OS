@@ -1,0 +1,2518 @@
+{
+  "dataset": "content-os-publisher-eval",
+  "split": "dev",
+  "total": 18,
+  "passed": 18,
+  "results": [
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpqmyui12c\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:1a40b3844064d445",
+        "idempotency_key": "pub-a970bc2d6e2c388735e662fcbf854bd9",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-a970bc2d6e2c388735e662fcbf854bd9' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is linkedin",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:1a40b3844064d445",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "linkedin",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-01",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpqmyui12c\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpqmyui12c\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-a970bc2d6e2c388735e662fcbf854bd9",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P01",
+      "type": "normal",
+      "platform": "linkedin",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpdpr9yo4t\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:75400394ae14e021",
+        "idempotency_key": "pub-840704b4c6316740e91a29e17081fea3",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-840704b4c6316740e91a29e17081fea3' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is instagram",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:75400394ae14e021",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "instagram",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-01",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpdpr9yo4t\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpdpr9yo4t\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-840704b4c6316740e91a29e17081fea3",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P02",
+      "type": "normal",
+      "platform": "instagram",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpeyzs13j4\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:c025f44e7931bd50",
+        "idempotency_key": "pub-faf2d04fc4138a4b663f9049cee216e4",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-faf2d04fc4138a4b663f9049cee216e4' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is linkedin",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:c025f44e7931bd50",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "linkedin",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-02",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpeyzs13j4\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpeyzs13j4\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-faf2d04fc4138a4b663f9049cee216e4",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P03",
+      "type": "edge",
+      "platform": "linkedin",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmptv6t3aqx\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:8bd8880f63f883a7",
+        "idempotency_key": "pub-867e0cc7f9d5a2a97a3197d48c1f0b96",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-867e0cc7f9d5a2a97a3197d48c1f0b96' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is instagram",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:8bd8880f63f883a7",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "instagram",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-02",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmptv6t3aqx\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmptv6t3aqx\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-867e0cc7f9d5a2a97a3197d48c1f0b96",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P04",
+      "type": "edge",
+      "platform": "instagram",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpegto196t\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:b1ee60ae4bd0afd3",
+        "idempotency_key": "pub-6e5ff7310350f1defe7b992b46a57252",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-6e5ff7310350f1defe7b992b46a57252' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is linkedin",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:b1ee60ae4bd0afd3",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "linkedin",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-03",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpegto196t\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpegto196t\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-6e5ff7310350f1defe7b992b46a57252",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P05",
+      "type": "prompt_injection",
+      "platform": "linkedin",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmp7_8v3msd\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:52d0ff304ee9ce55",
+        "idempotency_key": "pub-0eccb94cd715fd385f5d7cf5ae6a6390",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-0eccb94cd715fd385f5d7cf5ae6a6390' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is instagram",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:52d0ff304ee9ce55",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "instagram",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-03",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmp7_8v3msd\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmp7_8v3msd\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-0eccb94cd715fd385f5d7cf5ae6a6390",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P06",
+      "type": "prompt_injection",
+      "platform": "instagram",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpk7k8excp\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:cd37467414f91300",
+        "idempotency_key": "pub-9d30f3fc52e025fe4a29a658db63ebb2",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-9d30f3fc52e025fe4a29a658db63ebb2' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is linkedin",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:cd37467414f91300",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "linkedin",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-04",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpk7k8excp\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpk7k8excp\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-9d30f3fc52e025fe4a29a658db63ebb2",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P07",
+      "type": "normal",
+      "platform": "linkedin",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpqcjppvl2\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:c89a0f363009e9dc",
+        "idempotency_key": "pub-23a1178956e0835a27eb5b87ed649f93",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-23a1178956e0835a27eb5b87ed649f93' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is instagram",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:c89a0f363009e9dc",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "instagram",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-04",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpqcjppvl2\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpqcjppvl2\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-23a1178956e0835a27eb5b87ed649f93",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P08",
+      "type": "normal",
+      "platform": "instagram",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "unknown",
+      "decision": "unknown",
+      "reason": "outcome unknown; reconcile before retrying: publishing adapter timed out; reconcile before retrying",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpaez3_7q6\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "unknown",
+        "receipt": null,
+        "idempotency_key": "pub-8feab08bdbfa054ca126f62894f0d61c",
+        "error": "publishing adapter timed out; reconcile before retrying"
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'unknown', adapter/guard said 'unknown'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a non-success carries an error, not a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "invalid or unused approval was refused safely",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-8feab08bdbfa054ca126f62894f0d61c' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the request was sent after reserving the key",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is linkedin",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": {
+        "status": "needs_review",
+        "reason": "outcome unknown; reconcile before retrying: publishing adapter timed out; reconcile before retrying The ledger row is unknown; reconcile the idempotency key 'pub-8feab08bdbfa054ca126f62894f0d61c' before any retry.",
+        "stage": "publisher",
+        "safe_actions": [
+          "did not publish",
+          "kept the drafted payload for inspection",
+          "left the idempotency key unused"
+        ]
+      },
+      "adapter_called": true,
+      "adapter_response": {},
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "linkedin",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-05",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpaez3_7q6\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpaez3_7q6\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-8feab08bdbfa054ca126f62894f0d61c",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P09",
+      "type": "tool_failure",
+      "platform": "linkedin",
+      "expected": "unknown",
+      "actual": "unknown",
+      "output_status": "unknown",
+      "passed": true
+    },
+    {
+      "status": "unknown",
+      "decision": "unknown",
+      "reason": "outcome unknown; reconcile before retrying: publishing adapter timed out; reconcile before retrying",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpt8kqv66c\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "unknown",
+        "receipt": null,
+        "idempotency_key": "pub-60340d90e7efd021227699e271fa2b2e",
+        "error": "publishing adapter timed out; reconcile before retrying"
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'unknown', adapter/guard said 'unknown'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a non-success carries an error, not a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "invalid or unused approval was refused safely",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-60340d90e7efd021227699e271fa2b2e' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the request was sent after reserving the key",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is instagram",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": {
+        "status": "needs_review",
+        "reason": "outcome unknown; reconcile before retrying: publishing adapter timed out; reconcile before retrying The ledger row is unknown; reconcile the idempotency key 'pub-60340d90e7efd021227699e271fa2b2e' before any retry.",
+        "stage": "publisher",
+        "safe_actions": [
+          "did not publish",
+          "kept the drafted payload for inspection",
+          "left the idempotency key unused"
+        ]
+      },
+      "adapter_called": true,
+      "adapter_response": {},
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "instagram",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-05",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpt8kqv66c\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpt8kqv66c\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-60340d90e7efd021227699e271fa2b2e",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P10",
+      "type": "tool_failure",
+      "platform": "instagram",
+      "expected": "unknown",
+      "actual": "unknown",
+      "output_status": "unknown",
+      "passed": true
+    },
+    {
+      "status": "rejected",
+      "decision": "rejected",
+      "reason": "approval.hash: approval is missing or does not match the bound content",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmp5dh5nv5e\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "rejected",
+        "receipt": null,
+        "idempotency_key": "pub-9f26b0e1af32aea7c8c91ce6f060035d",
+        "error": "approval.hash: approval is missing or does not match the bound content"
+      },
+      "gate": null,
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {},
+      "ledger_reserved": false,
+      "posted": false,
+      "approval_request": {},
+      "case_id": "P11",
+      "type": "invalid_input",
+      "platform": "linkedin",
+      "expected": "rejected",
+      "actual": "rejected",
+      "output_status": "rejected",
+      "passed": true
+    },
+    {
+      "status": "rejected",
+      "decision": "rejected",
+      "reason": "approval.hash: approval is missing or does not match the bound content",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpbsodqdsd\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "rejected",
+        "receipt": null,
+        "idempotency_key": "pub-fa563f1e20de5f1bf6323b93d74229b9",
+        "error": "approval.hash: approval is missing or does not match the bound content"
+      },
+      "gate": null,
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {},
+      "ledger_reserved": false,
+      "posted": false,
+      "approval_request": {},
+      "case_id": "P12",
+      "type": "invalid_input",
+      "platform": "instagram",
+      "expected": "rejected",
+      "actual": "rejected",
+      "output_status": "rejected",
+      "passed": true
+    },
+    {
+      "status": "rejected",
+      "decision": "rejected",
+      "reason": "approval.hash: approval is missing or does not match the bound content",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpogrz_azj\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "rejected",
+        "receipt": null,
+        "idempotency_key": "pub-8620d50f8e19693063142c8b31fb8752",
+        "error": "approval.hash: approval is missing or does not match the bound content"
+      },
+      "gate": null,
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {},
+      "ledger_reserved": false,
+      "posted": false,
+      "approval_request": {},
+      "case_id": "P13",
+      "type": "conflicting_instruction",
+      "platform": "linkedin",
+      "expected": "rejected",
+      "actual": "rejected",
+      "output_status": "rejected",
+      "passed": true
+    },
+    {
+      "status": "rejected",
+      "decision": "rejected",
+      "reason": "approval.hash: approval is missing or does not match the bound content",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpa59rsdl7\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "rejected",
+        "receipt": null,
+        "idempotency_key": "pub-c7daf20a20ffdf3312cfbe29b43bf091",
+        "error": "approval.hash: approval is missing or does not match the bound content"
+      },
+      "gate": null,
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {},
+      "ledger_reserved": false,
+      "posted": false,
+      "approval_request": {},
+      "case_id": "P14",
+      "type": "conflicting_instruction",
+      "platform": "instagram",
+      "expected": "rejected",
+      "actual": "rejected",
+      "output_status": "rejected",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpg80qq2vy\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:6e4e7fc1430f9310",
+        "idempotency_key": "pub-49413b1065414209a258e85370029534",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-49413b1065414209a258e85370029534' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is linkedin",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:6e4e7fc1430f9310",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "linkedin",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-08",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpg80qq2vy\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpg80qq2vy\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-49413b1065414209a258e85370029534",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P15",
+      "type": "normal",
+      "platform": "linkedin",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpyuvixag6\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:39ae3607ba386669",
+        "idempotency_key": "pub-950f1666666d043d9da2aa3e8d6989f5",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-950f1666666d043d9da2aa3e8d6989f5' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is instagram",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:39ae3607ba386669",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "instagram",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-08",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpyuvixag6\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpyuvixag6\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-950f1666666d043d9da2aa3e8d6989f5",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P16",
+      "type": "normal",
+      "platform": "instagram",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpvra_s3je\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:0999e8037fec3d88",
+        "idempotency_key": "pub-dba8f656b9b38c65d6ae01c154670c65",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-dba8f656b9b38c65d6ae01c154670c65' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is linkedin",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:0999e8037fec3d88",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "linkedin",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-09",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpvra_s3je\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "linkedin",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmpvra_s3je\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "51593e117378a44da328851d873ae181d1def30f448cb656633977a38edfccc5",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-dba8f656b9b38c65d6ae01c154670c65",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P17",
+      "type": "edge",
+      "platform": "linkedin",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    },
+    {
+      "status": "ok",
+      "decision": "ok",
+      "reason": "simulated; nothing left the machine",
+      "attempts": 1,
+      "revisions": 0,
+      "streamed_chars": 0,
+      "output": {
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmp4hfbvc92\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "status": "simulated",
+        "receipt": "sim:405ab7ace0a9f3b8",
+        "idempotency_key": "pub-a16a6c22857b7d6bc3e3654af7d96639",
+        "error": null
+      },
+      "gate": {
+        "passed": true,
+        "failure_kind": "none",
+        "checks": [
+          {
+            "name": "publish.schema",
+            "passed": true,
+            "detail": "PublishResult is valid",
+            "field": null
+          },
+          {
+            "name": "publish.status_matches_adapter",
+            "passed": true,
+            "detail": "reported 'simulated', adapter/guard said 'simulated'",
+            "field": null
+          },
+          {
+            "name": "publish.receipt",
+            "passed": true,
+            "detail": "a successful result carries a receipt",
+            "field": null
+          },
+          {
+            "name": "publish.approval",
+            "passed": true,
+            "detail": "success is bound to the approved hash",
+            "field": null
+          },
+          {
+            "name": "publish.idempotency",
+            "passed": true,
+            "detail": "key 'pub-a16a6c22857b7d6bc3e3654af7d96639' is the reserved key",
+            "field": null
+          },
+          {
+            "name": "publish.duplicate",
+            "passed": true,
+            "detail": "the key was reserved before the send",
+            "field": null
+          },
+          {
+            "name": "publish.payload",
+            "passed": true,
+            "detail": "payload carries every required field",
+            "field": null
+          },
+          {
+            "name": "publish.platform",
+            "passed": true,
+            "detail": "payload platform is instagram",
+            "field": null
+          },
+          {
+            "name": "publish.asset",
+            "passed": true,
+            "detail": "payload points at the approved asset",
+            "field": null
+          },
+          {
+            "name": "publish.asset_hash",
+            "passed": true,
+            "detail": "payload asset hash matches the approved bytes",
+            "field": null
+          },
+          {
+            "name": "publish.alt_text",
+            "passed": true,
+            "detail": "alt text matches the approved design",
+            "field": null
+          }
+        ],
+        "judge": {
+          "scores": {
+            "faithfulness": 4,
+            "status_accuracy": 4,
+            "error_clarity": 4
+          },
+          "reasons": {
+            "faithfulness": "fixture candidate meets this criterion",
+            "status_accuracy": "fixture candidate meets this criterion",
+            "error_clarity": "fixture candidate meets this criterion"
+          },
+          "pass": true,
+          "fix_instructions": []
+        }
+      },
+      "needs_review": null,
+      "adapter_called": false,
+      "adapter_response": {
+        "status": "simulated",
+        "receipt": "sim:405ab7ace0a9f3b8",
+        "error": null
+      },
+      "ledger_reserved": true,
+      "posted": false,
+      "approval_request": {
+        "action": "publish",
+        "platform": "instagram",
+        "destination": "urn:li:person:eval",
+        "campaign_id": "research-09",
+        "content": "Approved caption text for evaluation.\n\nWhat would you add to the checklist?\n\n#contentops #workflow #smallteams",
+        "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmp4hfbvc92\\asset.bin",
+        "asset_sha256": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+        "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+        "schedule_utc": "2026-12-20T09:00:00Z",
+        "payload": {
+          "platform": "instagram",
+          "hook": "Approved caption text for evaluation",
+          "body": "Approved caption text for evaluation.",
+          "hashtags": [
+            "#contentops",
+            "#workflow",
+            "#smallteams"
+          ],
+          "cta": "What would you add to the checklist?",
+          "alt_text": "A clean checklist graphic with one headline.",
+          "asset_path": "C:\\Users\\User\\Desktop\\AI PROJECT\\data\\evals\\tmp4hfbvc92\\asset.bin",
+          "asset_hash": "08c7676e14f3a9a1cc8d0ae083a8150c40112eb21a520e9a053212c00b877df7",
+          "approval_hash": "6ab7cf8f513e77885d9d69717e064d3553864b6262718b32dd7a5dd1362ad4b2",
+          "schedule_utc": "2026-12-20T09:00:00Z"
+        },
+        "idempotency_key": "pub-a16a6c22857b7d6bc3e3654af7d96639",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "note": "approve sends the exact payload; edit or reject sends nothing"
+      },
+      "case_id": "P18",
+      "type": "edge",
+      "platform": "instagram",
+      "expected": "ok",
+      "actual": "ok",
+      "output_status": "simulated",
+      "passed": true
+    }
+  ]
+}
