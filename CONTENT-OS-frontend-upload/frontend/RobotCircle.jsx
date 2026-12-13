@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { BrandLogo } from "./Brand.jsx";
 import "./RobotCircle.css";
 import manager from "./robots/manager.webp";
 import managerBody from "./robots/manager-body.webp";
@@ -276,7 +277,7 @@ export default function RobotCircle({ onDone }) {
   return (
     <main className="page">
       <header>
-        <b>CONTENT OS</b>
+        <BrandLogo tone="light" compact />
         <h1>Your ideas. <span>Our AI crew.</span></h1>
       </header>
 

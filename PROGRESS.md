@@ -1,5 +1,68 @@
 # PROGRESS
 
+## Main Workspace frontend (2026-12-13): implemented
+
+Status: **frontend implementation complete; production build passes.**
+
+Refinement verification:
+
+- Added a reusable Option F infinity brand system (`Brand.jsx` / `Brand.css`):
+  cyan-to-blue-to-violet SVG mark, bold CONTENT + regular OS wordmark, light and
+  dark variants, and a matching SVG favicon. Landing, intro, and workspace now
+  render the same component.
+- Added reusable, recognizable SVG LinkedIn and Instagram marks to the platform
+  selector and platform Quick Starts. Sidebar and notification symbols now use
+  one consistent outline SVG icon set.
+- Refined the platform selector to one aligned icon/label/chevron row with one
+  keyboard focus indicator. Platform changes retain the controlled prompt.
+- Platform-specific Quick Starts refuse a conflicting selection when a prompt
+  exists and explain how to proceed; all non-empty prompt replacements require
+  confirmation. No user text is silently overwritten.
+- Verification: Vite production build passes with 44 modules transformed; the
+  existing dev server returns HTTP 200; static checks confirm all three screens
+  use `BrandLogo`, the intro platform override remains transparent, and the
+  original standalone HTML remains unmodified. The browser automation host was
+  unavailable, so screenshot and live pointer/keyboard QA remain a manual local
+  preview step.
+
+- Removed the light rectangle behind the intro platform by isolating the
+  workspace platform control styles from the intro's `.platform` stage. The
+  original `RobotCircle.jsx`, `RobotCircle.css`, robot assets, GSAP behavior,
+  spotlights, controls, and `content-os-stage5.html` remain unchanged.
+- Reused the landing page's exported logo component in the workspace.
+- Replaced the ambiguous multi-toggle controls with an accessible single-select
+  LinkedIn/Instagram dropdown and visible selected-platform styling.
+- Added prompt-retaining controlled input, platform-aware quick starts, and a
+  destructive-reset confirmation for New Project.
+- Kept Workspace as the only active sidebar destination. Unimplemented items
+  remain visibly marked Preview and provide in-page feedback without pretending
+  navigation succeeded.
+- Replaced fabricated live/active/check status indicators with an explicit
+  frontend-preview roster and backend-offline disclosure.
+- `npm run build` passes again (42 modules transformed); the reused Vite server
+  returns HTTP 200. Browser interaction automation was attempted, but its host
+  was unavailable, so final manual pointer/keyboard QA remains a local-browser
+  limitation.
+
+- Added `Workspace.jsx` and `Workspace.css` in the existing frontend directory.
+- Preserved the animated intro, landing page, GSAP transition targets, and all
+  seven original robot assets. The Manager is visually central in the crew.
+- Connected the landing page's Get Started and Start Creating buttons to the
+  workspace without adding a router dependency.
+- Added the missing Vite scaffold (`package.json`, lockfile, `index.html`, and
+  `vite.config.js`) and installed the declared dependencies.
+- Implemented the responsive Electric Azure workspace, platform selection,
+  prompt entry, quick-start templates, preview navigation, crew display, and
+  right-side status panel.
+- UI actions that have no backend connection explicitly report preview mode.
+  No backend, agent, OmniRoute, `.env`, or API-key file was changed.
+- Verification: `npm run build` passes with Vite 8.4.2 (42 modules transformed,
+  zero npm audit vulnerabilities). The in-environment browser access host was
+  unavailable, so screenshot-based visual inspection remains to be performed
+  in the user's local browser at the Vite preview URL.
+
+---
+
 ## Interface hand-off (2026-12-13): custom UI, replacing Streamlit
 
 Status: **design deliverable, not a build step.** The Streamlit interface in the

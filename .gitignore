@@ -33,6 +33,7 @@ data/*.db-shm
 !data/.gitkeep
 
 # OS and editor noise
+node_modules/
 .DS_Store
 Thumbs.db
 .vscode/

@@ -2,6 +2,7 @@ import { useState, useRef, useLayoutEffect } from "react";
 import { gsap } from "gsap";
 import RobotCircle, { agents } from "./RobotCircle.jsx";
 import Landing from "./Landing.jsx";
+import Workspace from "./Workspace.jsx";
 
 // the full intro only plays on the first visit of a browser session
 function alreadySeen() {
@@ -32,6 +33,16 @@ export default function App() {
     window.scrollTo(0, 0);
     setRun(run + 1);
     setView("intro");
+  }
+
+  function openWorkspace() {
+    window.scrollTo(0, 0);
+    setView("workspace");
+  }
+
+  function openLanding() {
+    window.scrollTo(0, 0);
+    setView("landing");
   }
 
   // fly each robot from its spot on the circle into its card
@@ -66,12 +77,15 @@ export default function App() {
 
   return (
     <div ref={root} className="app">
-      {view !== "landing" && (
+      {view !== "landing" && view !== "workspace" && (
         <div className={"intro" + (view === "moving" ? " leaving" : "")}>
           <RobotCircle key={run} onDone={finish} />
         </div>
       )}
-      {view !== "intro" && <Landing onReplay={replayIntro} />}
+      {view !== "intro" && view !== "workspace" && (
+        <Landing onReplay={replayIntro} onStart={openWorkspace} />
+      )}
+      {view === "workspace" && <Workspace onBack={openLanding} />}
     </div>
   );
 }
