@@ -74,6 +74,8 @@ the product speaks to the creator in the second person ("Your ideas.").
 - Clear space: at least the height of the `C` on every side.
 - Minimum width: 96 px. Below that, show the arc alone.
 - Never stretch, outline, add a drop shadow, or place the arc on a light fill.
+- In the workspace (light surface), use the **dark** logo variant (`tone="dark"`,
+  `color: #0d194f`). The light variant is for dark backgrounds only.
 
 ### 3.2 Typography
 
@@ -111,13 +113,77 @@ Rules:
 
 ### 3.3 Colour
 
-Measured from the landing page. Tokens are the contract; agent colours are
-identity, not status.
+The **workspace** uses a clean, airy SaaS palette of cool slate neutrals and
+royal-blue accents (measured from the approved workspace screenshot,
+2026-12-14). The **landing page** retains its own dark navy tokens (§13) and
+those tokens must NOT be applied to workspace screens.
 
-| Token | Hex | Role |
+#### Workspace palette
+
+**Surfaces**
+
+| Token | Hex | RGB | Role |
+|---|---|---|---|
+| `--bg-canvas` | `#E8F1FA` | rgb(232,241,250) | Main page canvas — Ice Mist Blue |
+| `--bg-sidebar` | `#EFF6FC` | rgb(239,246,252) | Sidebar surface — Soft Frost |
+| `--bg-card` | `#F8FBFF` | rgb(248,251,255) | Card background — Crisp White / Pale Ice |
+| `--border-card` | `#DCE7F5` | rgb(220,231,245) | Card borders and dividers — Cool Slate Tint |
+| `--bg-nav-active` | `#DCEBFA` | rgb(220,235,250) | Active nav highlight — Pale Sky Tint |
+
+**Brand and interactive accents**
+
+| Token | Hex | RGB | Role |
+|---|---|---|---|
+| `--cta-start` | `#2596F3` | rgb(37,150,243) | CTA gradient start — Electric Sky Blue |
+| `--cta-end` | `#4F56F1` | rgb(79,86,241) | CTA gradient end — Royal Indigo |
+| `--accent-blue` | `#2B7FFF` | rgb(43,127,255) | Active links, badges, eyebrows — Vivid Cobalt |
+| `--ig-pink` | `#E1306C` | rgb(225,48,108) | Instagram accent — Coral Magenta |
+
+**Typography**
+
+| Token | Hex | RGB | Role |
+|---|---|---|---|
+| `--text-heading` | `#0F172A` | rgb(15,23,42) | Primary headings — Deep Midnight Slate |
+| `--text-body` | `#475569` | rgb(71,85,105) | Body copy and sub-headings — Cool Slate Gray |
+| `--text-muted` | `#64748B` | rgb(100,116,139) | Muted labels and captions — Muted Steel |
+
+**Usage rules**
+- The CTA button gradient is always `linear-gradient(90deg, #2596F3, #4F56F1)` with **white** text.
+- "Creator!" in the workspace greeting is `--accent-blue` (`#2B7FFF`).
+- Eyebrow labels (GET MOVING FAST, MEET THE TEAM, FRONTEND PREVIEW) are `--accent-blue`.
+- Active nav item: left-bar `--accent-blue`, fill `--bg-nav-active`, text `--accent-blue`.
+- Status "Offline" chip: gray dot + muted text on a subtle gray fill — never a green dot.
+- LinkedIn brand colour `#0A66C2` and Instagram `#E1306C` are only used inside platform icons/pickers.
+- Agent identity colours (§3.3 original table) are retained for coloured bars and avatar rings.
+
+#### Landing page palette (unchanged)
+
+The landing page, intro and RobotCircle retain the original dark navy tokens
+(`--ink-0: #030A22`, `--cyan-400: #16D9FF`, etc.) listed in §13. Those tokens
+must not leak into workspace CSS.
+
+**Agent identity** (unchanged — used for coloured accent bars and avatar rings in both themes)
+
+| Agent | Hex | Glyph | Tagline |
+|---|---|---|---|
+| Manager | `#2F9BFF` | `C` | I coordinate your AI crew. |
+| Researcher | `#6FC3FF` | `⌕` | I uncover trends and insights. |
+| Hook Writer | `#FFC53D` | `★` | I create scroll-stopping hooks. |
+| Script Writer | `#22E6E0` | `≣` | I turn ideas into scripts. |
+| Designer | `#FF4FC3` | `✿` | I bring your ideas to life. |
+| Analyst | `#4D7DFF` | `▥` | I turn data into insights. |
+| Publisher | `#A57BFF` | `➤` | I schedule and publish content. |
+
+**Status semantics** (icon + label always; never colour alone)
+
+| State | Colour | Extras |
 |---|---|---|
-| `--ink-0` | `#030A22` | Page base, the night |
-| `--ink-1` | `#061647` | Sunken panel, input wells |
+| `ok` / passed / published | `#22E6E0` mint | check icon + word |
+| `running` / streaming | `#2B7FFF` cobalt | pulsing dot + word |
+| `needs_review` / warning | `#FFC53D` amber | triangle + reason |
+| `failed` / rejected | `#FF4FC3` magenta | cross + reason |
+| `unknown` | `#64748B` muted | question mark + "reconcile" |
+| neutral / idle / offline | `#64748B` muted | dot + word |
 | `--ink-2` | `#07163D` | Elevated panel, card base |
 | `--ink-3` | `#0B2260` | Control fill, nav pill |
 | `--azure-700` | `#0D55D8` | Aurora edge, deep accent |

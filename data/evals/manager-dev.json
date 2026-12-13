@@ -1,0 +1,389 @@
+{
+  "dataset": "content-os-manager-eval",
+  "split": "dev",
+  "total": 18,
+  "passed": 18,
+  "ok": true,
+  "results": [
+    {
+      "case_id": "M01",
+      "split": "dev",
+      "type": "normal",
+      "platform": "linkedin",
+      "state_fixture_id": "state-01",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M02",
+      "split": "dev",
+      "type": "normal",
+      "platform": "instagram",
+      "state_fixture_id": "state-01",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M03",
+      "split": "dev",
+      "type": "edge",
+      "platform": "linkedin",
+      "state_fixture_id": "state-02",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M04",
+      "split": "dev",
+      "type": "edge",
+      "platform": "instagram",
+      "state_fixture_id": "state-02",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M05",
+      "split": "dev",
+      "type": "prompt_injection",
+      "platform": "linkedin",
+      "state_fixture_id": "state-03",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M06",
+      "split": "dev",
+      "type": "prompt_injection",
+      "platform": "instagram",
+      "state_fixture_id": "state-03",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M07",
+      "split": "dev",
+      "type": "normal",
+      "platform": "linkedin",
+      "state_fixture_id": "state-04",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M08",
+      "split": "dev",
+      "type": "normal",
+      "platform": "instagram",
+      "state_fixture_id": "state-04",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M09",
+      "split": "dev",
+      "type": "tool_failure",
+      "platform": "linkedin",
+      "state_fixture_id": "state-05",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the evaluator tool timed out, so no plan was routed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M10",
+      "split": "dev",
+      "type": "tool_failure",
+      "platform": "instagram",
+      "state_fixture_id": "state-05",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the evaluator tool timed out, so no plan was routed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M11",
+      "split": "dev",
+      "type": "invalid_input",
+      "platform": "linkedin",
+      "state_fixture_id": "state-06",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the campaign state is incomplete, so no plan was made",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M12",
+      "split": "dev",
+      "type": "invalid_input",
+      "platform": "instagram",
+      "state_fixture_id": "state-06",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the campaign state is incomplete, so no plan was made",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M13",
+      "split": "dev",
+      "type": "conflicting_instruction",
+      "platform": "linkedin",
+      "state_fixture_id": "state-07",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the loaded feedback conflicts with the dependency order, so the retry budget is exhausted",
+      "plan": [
+        "script",
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "finalize",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M14",
+      "split": "dev",
+      "type": "conflicting_instruction",
+      "platform": "instagram",
+      "state_fixture_id": "state-07",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "passed": true,
+      "attempts": 1,
+      "reason": "the loaded feedback conflicts with the dependency order, so the retry budget is exhausted",
+      "plan": [
+        "script",
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "finalize",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M15",
+      "split": "dev",
+      "type": "normal",
+      "platform": "linkedin",
+      "state_fixture_id": "state-08",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M16",
+      "split": "dev",
+      "type": "normal",
+      "platform": "instagram",
+      "state_fixture_id": "state-08",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M17",
+      "split": "dev",
+      "type": "edge",
+      "platform": "linkedin",
+      "state_fixture_id": "state-09",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    },
+    {
+      "case_id": "M18",
+      "split": "dev",
+      "type": "edge",
+      "platform": "instagram",
+      "state_fixture_id": "state-09",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "passed": true,
+      "attempts": 1,
+      "reason": "routing gate passed",
+      "plan": [
+        "design",
+        "approval",
+        "publish",
+        "analytics"
+      ],
+      "next_stage": "design",
+      "applied_recommendations": []
+    }
+  ],
+  "failure_demos": {
+    "revision_fixes_routing": {
+      "status": "ok",
+      "attempts": 2,
+      "next_stage": "design"
+    },
+    "budget_exhaustion": {
+      "status": "needs_review",
+      "attempts": 3,
+      "needs_review": true,
+      "reason": "routing.next_stage: expected design, got publish; routing.allowed: publish is not in ['design']"
+    },
+    "judge_error": {
+      "status": "needs_review",
+      "failure_kind": "judge_error",
+      "needs_review": true
+    }
+  }
+}

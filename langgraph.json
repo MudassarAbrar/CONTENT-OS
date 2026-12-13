@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./src/contentos/graph/campaign.py:build_campaign_graph"
+  },
+  "env": ".env"
+}

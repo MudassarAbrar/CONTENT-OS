@@ -1,2 +1,5 @@
 .brand-logo{display:inline-flex;align-items:center;gap:9px;font:400 19px/1 "Plus Jakarta Sans",system-ui,sans-serif;white-space:nowrap}.brand-logo>svg{width:50px;height:auto;display:block}.brand-wordmark strong{font-weight:800}.brand-wordmark>span{font-weight:400}.brand-logo--light{color:#fff}.brand-logo--dark{color:#0d194f}.brand-logo--compact{gap:7px;font-size:14px}.brand-logo--compact>svg{width:38px}.page header .brand-logo{justify-content:center;margin:0 auto 2px}.page header .brand-logo strong{color:inherit}
 @media(max-width:520px){.brand-logo{font-size:16px;gap:7px}.brand-logo>svg{width:43px}}
+.brand-logo--light { color: #f2f7ff; }
+.brand-logo--light .brand-wordmark strong { color: #f2f7ff; }
+.brand-logo--light .brand-wordmark span { color: var(--text-3, #9fc4ff); }

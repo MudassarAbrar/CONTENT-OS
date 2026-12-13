@@ -1,4 +1,226 @@
 # PROGRESS
+## B17 backend complete + B20/B21 deliverables (2026-12-14)
+Status: **FastAPI + SSE bridge live; full multi-page React workspace connected;
+DOCS/RESULTS.md written; langgraph.json added; README rewritten; 463 tests pass;
+npm run build passes.**
+
+### Files added/changed
+**Server (new):**
+- `server/__init__.py`, `server/api/__init__.py`, `server/api/routes/__init__.py`
+- `server/api/main.py` — FastAPI app, CORS, all routers, global error handler
+- `server/api/health.py` — `GET /api/health`
+- `server/api/state.py` — lazy `get_graph()` and `get_ledger()` singletons
+- `server/api/routes/campaigns.py` — `POST`, `GET` list, `GET /:id/state`, `GET /:id/events` (SSE), `POST /:id/resume`
+- `server/api/routes/approvals.py` — `POST /:id/decision` (approve/edit/reject)
+- `server/api/routes/memory.py` — `GET /api/memory`, `DELETE /api/memory/:key`
+- `server/run.py` — uvicorn launcher (port 8000, reload)
+
+**Frontend (changed):**
+- `CONTENT-OS-frontend-upload/frontend/Workspace.jsx` — full multi-page workspace: Workspace (home), AI Crew (progress/SSE), Content Studio (gates+approval), Publishing (export+queue), Analytics (metrics+reports), Settings (memory). `useSSE` hook with reconnect, sequence tracking, approval handling.
+- `CONTENT-OS-frontend-upload/frontend/Workspace.css` — all original styles kept; appended pipeline rail, stream console, approval banner, gate rows, score bars, queue table, KPI cards, memory list.
+
+**Docs/config (new/changed):**
+- `DOCS/RESULTS.md` — B20 results: fixture dev-split table, honest held-out statement, B18 before/after table, trajectory eval results, OWASP security review, limitations
+- `langgraph.json` — B21 Studio config pointing at `build_campaign_graph`
+- `README.md` — full setup, run, test, architecture, API table, 5 viva Q&As
+
+### Real command output
+- API smoke test: `GET /api/health` → 200; `POST /api/campaigns` → 200 (campaign_id returned); `GET /api/campaigns` → 200 (1 item); `GET /api/campaigns/:id/state` → 200 (5 safe keys); `GET /api/memory` → 200 (`{"items": []}`)
+- `python -m pytest -q` → **463 passed, 2 warnings in 80.49s**
+- `npm run build` → **46 modules, built in 310ms, 0 errors** (CSS 34KB, JS 257KB)
+
+### How it works (viva)
+The FastAPI server (`server/api/main.py`) is a thin bridge: it never touches model keys, never relays prompts, and never puts raw traces in HTTP responses. It has a lazy `get_graph()` singleton that builds the LangGraph campaign graph on first request. When the creator clicks "Generate Content", the browser POSTs the brief to `POST /api/campaigns`, then opens an `EventSource` to `GET /api/campaigns/:id/events`. The server streams chunks from `graph.astream(...)` and maps them to labelled SSE events (stage/gate/interrupt/done/error). When the graph hits the approval `interrupt()`, the server emits an `interrupt` event carrying only the caption, hashtags, CTA, asset path, and the first 12 chars of the hash — never the full approval secret. The React frontend shows Approve/Edit/Reject buttons; the creator's choice is sent to `POST /:id/decision`, which calls `resume_campaign_approval` server-side. The approval hash is recomputed inside the Python graph, never trusted from the client.
+
+### Open problems / next step
+- The `get_graph()` singleton builds without a persistent checkpointer. For a live approval+resume across process restarts, wire `sqlite_checkpointer` from `contentos.memory.checkpoints` into `build_campaign_graph(checkpointer=...)` in `server/api/state.py`.
+- The held-out eval in RESULTS.md requires a live `OPENROUTER_API_KEY`; it has not been run to avoid data leakage.
+- `server/run.py` starts with `reload=True` which is dev-only; production would use `reload=False` and multiple workers.
+
+Next step: **B22 optional extensions** (Instagram carousel, video, or live publishing) if the creator chooses one; otherwise the project is feature-complete at B21.
+
+## B17: Custom interface — dark navy workspace + Aurora Deck background (complete)
+Status: **workspace rebuilt in dark navy theme; Aurora Deck animated background added;
+Vite production build passes (46 modules, 538ms); `npm run build` exit 0;
+all 422 backend tests still pass.**
+
+### Files changed
+All under `CONTENT-OS-frontend-upload/frontend/`:
+- `AuroraDeck.jsx` (new) — animated background component: canvas dust with
+  seeded RNG, capped at DPR 2, ResizeObserver, visibilitychange pause/resume;
+  GSAP aurora blob drift (`xPercent/yPercent/scale` yoyo repeats) and pointer
+  parallax via `gsap.quickTo`; full `prefers-reduced-motion` guard in both
+  effects.
+- `AuroraDeck.css` (new) — fixed `#030a22` base, three blurred aurora blobs
+  (cyan, azure, violet), drifting 80px grid with radial mask, dust canvas,
+  vignette, reduced-motion fallback (static gradient, no loops).
+- `Workspace.jsx` (full rewrite) — dark sidebar: `BrandLogo tone="light"`,
+  cyan-gradient `+ New Project`, active Workspace nav item with 3px cyan left
+  bar, five PREVIEW items, "Meet your AI Crew" bottom link. Main: "Hey,
+  Creator! 👋" header in white/cyan, frosted glass prompt card, Quick Starts
+  grid, AI Crew showcase with Manager CREW LEAD. Right panel: AI Crew Roster
+  with gray-dot Offline chip, agent list, "Backend not connected" footer.
+- `Workspace.css` (full rewrite) — complete dark token set
+  (`--ink-0: #030a22` through `--line-hot`, radii, durations, glows);
+  glass panels `linear-gradient(160deg, rgba(255,255,255,.06),
+  rgba(7,22,61,.88))`, 24px radius, 18px blur; cyan→blue CTA gradients with
+  dark text; responsive breakpoints at 1200/1000/700px; reduced-motion
+  overrides.
+- `Brand.css` (append) — `.brand-logo--light` rules: white wordmark,
+  `#9fc4ff` for the "OS" word.
+
+Unchanged (as required): `App.jsx`, `Landing.jsx`, `Landing.css`,
+`RobotCircle.jsx`, `RobotCircle.css`, `main.jsx`, `index.html`, `vite.config.js`.
+No new npm dependencies added.
+
+### Real command output
+- `npm run build` (exit 0):
+  `vite v8.4.2 — 46 modules transformed, dist/assets/index-DRayAoEB.css
+  24.27 kB, dist/assets/index-qlFn7V6R.js 238.75 kB, built in 538ms`
+- `python -m pytest -q`: **422 passed, 2 warnings in 99.75s**
+
+### Decisions
+- The existing light-blue workspace CSS was replaced wholesale; the design
+  tokens and all workspace logic were kept. No new router dependency was added
+  (the existing App.jsx view-state machine already handles navigation).
+- `AuroraDeck` is mounted as the first child of `.ws-shell`, `position:fixed`,
+  `pointer-events:none`, `z-index:0`; content sits on `z-index:1`+ so the
+  background never intercepts clicks or steals focus.
+- Aurora blobs animate `transform` and `opacity` only (never `filter` or
+  `background-position`), matching the design book's performance rule.
+- The dust canvas uses `cancelAnimationFrame` on `document.hidden` and resumes
+  on `visibilitychange`, matching the tab-pause rule.
+- Low-power device detection (`hardwareConcurrency ≤ 4`) halves the particle
+  count to 30.
+
+### Open problems / limitations
+- The FastAPI + SSE backend bridge from INTERFACE_PROMPT.md §4 (start, state,
+  events, resume, approve/edit/reject, report, metrics, memory, history
+  endpoints) is NOT yet built. All workspace actions still report "frontend
+  preview only". This is the remaining B17 deliverable before the
+  "DONE WHEN" checklist can be ticked.
+- The `prefers-reduced-motion` CSS guard is in place; the GSAP guard fires
+  at runtime. Browser-automation screenshot QA was not available; manual
+  local-browser verification is required.
+- Routing (Brief, Brand, Progress, Gates, Approval, Export, Metrics, Reports,
+  Memory, History) is blocked behind "PREVIEW" labels; it requires the
+  FastAPI bridge to be meaningful.
+
+### Next step
+Complete the FastAPI + SSE bridge (B17 backend half), then verify P01-P03,
+P-refresh/resume, edit-revokes-approval, and the §12 design QA checklist.
+Do not start B18 until both halves of B17 are verified.
+## B16: Manager and the LangGraph campaign orchestration (complete)
+Status: **workflow graph implemented; M01-M03 and E01-E04 pass with mock adapters;
+the Publisher is never reached after exhaustion or denial.**
+### What this step added
+- `src/contentos/graph/routing.py` — deterministic routing shared by the Manager
+  gate and the graph: stage order `research -> hook -> script -> design ->
+  approval -> publish -> analytics`, `normalize_intent` (new_campaign, revise,
+  analytics, brand_question), `route_task`, `allowed_stages`, retry budget (2),
+  `publisher_reachable` (every blocker passed plus an approved approval stage).
+- `src/contentos/agents/manager.py` — the Manager agent and `run_manager`:
+  the Manager *proposes* `next_stage`; its gate audits the proposal with code
+  checks (ManagerPlan schema, routing allowlist/dependencies/retries, plan
+  completeness) and a separate judge, with one attempt plus at most two
+  revisions and a fail-closed judge-error path that does not retry.
+- `src/contentos/graph/campaign.py` — the compiled campaign `StateGraph`:
+  entry router (`classify`), Manager node, `Send` fan-out to parallel
+  `research_shard` nodes with a `join_research` merge, gate-backed hook/script/
+  design nodes, an `approval` node that calls `interrupt()` with a bound
+  SHA-256 approval hash and idempotency key (read-only before the interrupt),
+  a `publisher` node that runs only after an approved resume, an `analyst`
+  node that stores recommendations, a `brand_answer` branch and `finalize`,
+  which emits the end-to-end trace the evaluator gate expects.
+  `recursion_limit` is 80 via `with_config`.  Runner injection
+  (`CampaignRunners`, `production_runners`) keeps production agents live while
+  tests and evals pass scripted models and mock adapters.
+- `src/contentos/graph/scripted_campaign.py` — offline runner bundle built
+  from the frozen fixtures: the Researcher still runs its real deep-agent graph
+  with scripted subagents; hook/script/designer/analyst/publisher run their real
+  runners with scripted structured replies; publisher adapters are mocks,
+  including a timeout adapter and a rejecting adapter.
+- `src/contentos/evals/manager_eval.py` — dataset-driven Manager eval over
+  `content-os-manager-eval` plus revision/exhaustion/judge-error demos; writes
+  `data/evals/manager-dev.{json,md}`.
+- `src/contentos/evals/end_to_end_eval.py` — dataset-driven end-to-end eval that
+  drives the real graph (interrupt + checkpointer resume), gates the trace with
+  the end-to-end code checks plus judge, and provides denial, exhaustion,
+  unknown-adapter-outcome and next-campaign demos; writes
+  `data/evals/end-to-end-dev.{json,md}`.
+- `src/contentos/state.py` — campaign state extended with the routing fields
+  the graph owns (intent, plan, stage_status, gates_passed, tool_events,
+  approval_request, terminal_state, routing_corrections, plan_changes, ...).
+- `scripts/export_graph_mermaid.py` and `DOCS/graph.md` — the compiled graph's
+  own `draw_mermaid()` output plus a table locating all five multi-agent
+  patterns (subagents, skills, handoffs, router, custom workflow).
+- `tests/test_graph_campaign.py` — 17 offline tests: routing unit rules,
+  Manager eval M01-M03, Manager failure demos, E01-E04 end-to-end, denial and
+  exhaustion leaving the Publisher unreached, the unknown-timeout outcome, the
+  approval interrupt payload (64-hex hash, `pub-` idempotency key, allowed
+  actions), next-campaign recommendation loading with recorded rationale,
+  Mermaid node coverage and the explicit recursion limit.
+### Real command output
+- `python -m contentos.evals.manager_eval --case M01 --case M02 --case M03`:
+  `cases: 3/3 passed` (M01-M03 PASS, expected=ok, actual=ok, next=design).
+- `python -m contentos.evals.manager_eval --out`: `cases: 18/18 passed`
+  (positive cases `ok`; tool_failure/invalid_input/conflicting_instruction
+  cases `needs_review`), reports saved under `data/evals/manager-dev.*`.
+- `python -m contentos.evals.end_to_end_eval --case E01 --case E02 --case E03
+  --case E04`: `cases: 4/4 passed`, terminal `published`, publisher
+  `simulated`.
+- `python -m contentos.evals.end_to_end_eval --out`: `cases: 14/14 passed`
+  (E01-E06, E13-E14 published/simulated; E07-E12 tool_failure, invalid_input,
+  conflicting_instruction all terminal `needs_review` with the Publisher
+  unreached), reports saved under `data/evals/end-to-end-dev.*`.
+- Denial demo: terminal `rejected`, `publisher_reached=false`,
+  `adapter_calls=0`, reason recorded; gates stop at `approval`.
+- Exhaustion demo: terminal `needs_review`, `publisher_reached=false`,
+  `adapter_calls=0`, gate feedback names the exact failed caption checks and
+  the exhausted revision budget.
+- Unknown-outcome demo: publisher reached once, adapter called once, status
+  `unknown`, terminal `needs_review`, ledger row left for reconciliation.
+- Next-campaign demo: first run terminal `published`, one analyst episode
+  stored; second run loads it, the Manager applies it
+  (`applied_recommendations` non-empty) and a `plan_changes` rationale is
+  recorded; second run still terminal `published`.
+- `python scripts/export_graph_mermaid.py`: wrote `DOCS/graph.md` with 89
+  mermaid lines listing every node above.
+- `python -m pytest -q`: **422 passed, 2 warnings in 130.07s** (405 previous
+  + 17 new B16 tests; warnings are the known Pydantic-v1 shim notice and the
+  `CodeInterpreterMiddleware` beta notice).
+### Decisions
+- The router is code, not a model: the Manager's `next_stage` is only a
+  proposal, and any proposal the deterministic router overrides is recorded in
+  `routing_corrections` with a rationale, so the audit trail shows both.
+- Research fan-out uses `Send` with deterministic shard questions derived from
+  the brief (a third shard is added when the platform is "both"), because the
+  shards write disjoint state; the join merges sources/claims and treats any
+  shard refusal as a blocking `needs_review`.
+- The approval node recomputes caption/asset/hash from state on every
+  execution and performs no writes before `interrupt()`, so resumed code cannot
+  double-apply a side effect; the only irreversible work is in the publisher
+  node behind an approved resume.
+- The end-to-end gate records only gates for stages that actually executed,
+  plus `routing` (deterministic router) and `review` on a safe stop, so gate
+  counts stay honest for negative cases.
+- Judge errors in the Manager return `needs_review` immediately instead of
+  burning a revision, matching "judge failure = fail".
+### Honest limitations / open problems
+- `adapter_calls` counts real adapter invocations, so a `simulated` publish via
+  the mock path reports 0; the trace's `publisher_reached` (runner call count)
+  is the reliable publisher-executed flag.
+- The next-campaign loop passes the analyst episode's summary text to the
+  Manager; the full recommendation objects stay inside the episode's result
+  metadata. Surfacing them as first-class rows is B18 context-engineering work.
+- The analytics stage consumes metric rows supplied by the runtime
+  (`analytics_data`); when they are absent the Analyst refuses safely
+  (`needs_review`) rather than inventing numbers.
+- Production runners build real OpenRouter agents and only use the live judge
+  when a key is present; without a key every gate fails closed by design.
+Next step: **B17, the custom interface over this graph** (FastAPI + SSE bridge
+per `DOCS/INTERFACE_PROMPT.md`); B16's graph, routing and evals above are the
+backend it should drive. Do not start B18.
 
 ## Main Workspace frontend (2026-12-13): implemented
 
