@@ -13,6 +13,7 @@ from contentos.graph.routing import STAGE_SEQUENCE
 from contentos.settings import PROJECT_ROOT
 
 OUTPUT = PROJECT_ROOT / "DOCS" / "graph.md"
+APPENDIX_MARKER = "<!-- BEGIN: agent-level and system-wide diagrams -->"
 
 PATTERNS = """## Where each multi-agent pattern lives
 
@@ -26,7 +27,7 @@ PATTERNS = """## Where each multi-agent pattern lives
 """
 
 
-def build_document(mermaid: str) -> str:
+def build_document(mermaid: str, appendix: str = "") -> str:
     lines = [
         "# CONTENT OS campaign graph",
         "",
@@ -52,8 +53,11 @@ def build_document(mermaid: str) -> str:
         "the run with the publisher unreached.",
         "",
         PATTERNS.strip(),
-        "",
     ]
+    if appendix.strip():
+        lines.extend(["", APPENDIX_MARKER, "", appendix.strip(), ""])
+    else:
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -63,7 +67,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     mermaid = campaign_mermaid()
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(build_document(mermaid), encoding="utf-8")
+    appendix = ""
+    if args.out.is_file():
+        existing = args.out.read_text(encoding="utf-8")
+        if APPENDIX_MARKER in existing:
+            appendix = existing.split(APPENDIX_MARKER, 1)[1]
+    args.out.write_text(build_document(mermaid, appendix), encoding="utf-8")
     print(f"wrote {args.out} ({len(mermaid.splitlines())} mermaid lines)")
     print(mermaid)
     return 0

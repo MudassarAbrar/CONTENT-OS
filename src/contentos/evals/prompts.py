@@ -37,14 +37,101 @@ _AGENT_BLOCK_RE = re.compile(
     re.MULTILINE | re.DOTALL,
 )
 
+_HELPER_BLOCK_RE = re.compile(
+    r"^## helper:([a-z0-9-]+)\s*\n+```text\n(.*?)\n```",
+    re.MULTILINE | re.DOTALL,
+)
+
 _EXPECTED_AGENT_KEYS = {
+    "manager",
     "researcher",
     "hook-writer",
     "script-writer",
+    "designer",
+    "analyst",
+    "publisher",
     "script-critic",
     "subagent-web-searcher",
     "subagent-source-verifier",
     "subagent-brand-site-browser",
+}
+
+_EXPECTED_HELPER_KEYS = {
+    "entry-router",
+    "memory-extractor",
+    "conversation-summarizer",
+    "input-guardrail",
+    "output-guardrail",
+}
+
+_AGENT_CONTEXT = {
+    "manager": {
+        "brief": "the current campaign brief supplied in the task message",
+        "profile_registry": "the available platform profiles supplied by the host",
+        "state_summary": "the current campaign state supplied by the host",
+        "gate_feedback": "the most recent gate feedback, if any",
+        "memories": "the creator preferences supplied by the host",
+        "recommendations": "the recommendations supplied by the host",
+        "evaluator_feedback": "none on the first attempt",
+        "attempt": "the attempt number supplied by the host",
+    },
+    "researcher": {
+        "topic": "the topic supplied in the task message",
+        "audience": "the audience supplied in the task message",
+        "objective": "the objective supplied in the task message",
+        "platform_profile": "the active platform profile supplied by the host",
+        "memories": "the creator preferences supplied by the host",
+        "evaluator_feedback": "none on the first attempt",
+        "attempt": "the attempt number supplied by the host",
+    },
+    "hook-writer": {
+        "research_results": "the validated research supplied in the task message",
+        "audience": "the audience supplied in the task message",
+        "objective": "the objective supplied in the task message",
+        "platform_profile": "the active platform profile supplied by the host",
+        "memories": "the creator preferences supplied by the host",
+        "skill": "the platform rules supplied by the host",
+        "evaluator_feedback": "none on the first attempt",
+        "attempt": "the attempt number supplied by the host",
+    },
+    "script-writer": {
+        "research_results": "the validated research supplied in the task message",
+        "selected_hook": "the approved hook supplied in the task message",
+        "platform_profile": "the active platform profile supplied by the host",
+        "brand_guidelines": "the brand guidance supplied by the host",
+        "memories": "the creator preferences supplied by the host",
+        "skill": "the platform rules supplied by the host",
+        "evaluator_feedback": "none on the first attempt",
+        "attempt": "the attempt number supplied by the host",
+    },
+    "designer": {
+        "generated_content": "the approved caption supplied in the task message",
+        "visual_brief": "the visual brief supplied by the host",
+        "brand_palette": "the brand palette supplied by the host",
+        "platform_profile": "the active platform profile supplied by the host",
+        "brand_context": "the brand notes supplied by the host",
+        "evaluator_feedback": "none on the first attempt",
+        "attempt": "the attempt number supplied by the host",
+    },
+    "analyst": {
+        "metrics": "the supplied metrics rows",
+        "provenance": "the metrics provenance supplied by the host",
+        "objective": "the campaign objective supplied by the host",
+        "memories": "relevant campaign history supplied by the host",
+        "evaluator_feedback": "none on the first attempt",
+        "attempt": "the attempt number supplied by the host",
+    },
+    "publisher": {
+        "approved_content": "the approved content supplied by the host",
+        "asset": "the approved asset supplied by the host",
+        "platform_profile": "the active platform profile supplied by the host",
+        "destination": "the destination supplied by the host",
+        "schedule": "the requested schedule supplied by the host",
+        "approval_record": "the approval record supplied by the host",
+        "adapter_result": "the publishing adapter result supplied by the host",
+        "evaluator_feedback": "none on the first attempt",
+        "attempt": "the attempt number supplied by the host",
+    },
 }
 
 
@@ -97,3 +184,42 @@ def agent_prompt(key: str) -> str:
         return prompts[key]
     except KeyError as exc:
         raise PromptError(f"unknown agent prompt {key!r}") from exc
+
+
+def render_agent_prompt(key: str) -> str:
+    """Render a role prompt with neutral descriptions for runtime context slots."""
+    try:
+        values = _AGENT_CONTEXT[key]
+    except KeyError as exc:
+        raise PromptError(f"no runtime context mapping for agent prompt {key!r}") from exc
+    rendered = agent_prompt(key)
+    for name, value in values.items():
+        rendered = rendered.replace("{" + name + "}", value)
+    missing = sorted(set(re.findall(r"\{([a-z_][a-z0-9_]*)\}", rendered)))
+    if missing:
+        raise PromptError(f"unresolved placeholder(s) in agent prompt {key!r}: {missing}")
+    return rendered
+
+
+@lru_cache(maxsize=1)
+def load_helper_prompts(path: Path = PROMPT_PATH) -> dict[str, str]:
+    """Load helper prompt references, refusing a partial or duplicated registry."""
+    if not path.is_file():
+        raise PromptError(f"helper prompt file not found: {path}")
+    text = path.read_text(encoding="utf-8")
+    prompts = {key: body.strip() for key, body in _HELPER_BLOCK_RE.findall(text)}
+    missing = _EXPECTED_HELPER_KEYS - set(prompts)
+    if missing:
+        raise PromptError(f"missing helper prompt(s): {sorted(missing)}")
+    duplicates = [key for key in prompts if text.count(f"## helper:{key}") > 1]
+    if duplicates:
+        raise PromptError(f"duplicate helper prompt(s): {duplicates}")
+    return prompts
+
+
+def helper_prompt(key: str) -> str:
+    prompts = load_helper_prompts()
+    try:
+        return prompts[key]
+    except KeyError as exc:
+        raise PromptError(f"unknown helper prompt {key!r}") from exc

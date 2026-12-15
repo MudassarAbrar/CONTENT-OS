@@ -42,7 +42,7 @@ from contentos.agents.script_gate import (
 from contentos.context import AgentContext
 from contentos.contracts import CaptionResult
 from contentos.evals.gate import GateResult
-from contentos.evals.prompts import agent_prompt
+from contentos.evals.prompts import agent_prompt, render_agent_prompt
 from contentos.profiles import PlatformProfile, load_profile
 
 #: Initial attempt plus two revisions.
@@ -59,28 +59,9 @@ CriticLike = Any
 # ---------------------------------------------------------------------------
 
 
-def _render_placeholders(template: str, values: Mapping[str, str]) -> str:
-    rendered = template
-    for key, value in values.items():
-        rendered = rendered.replace("{" + key + "}", value)
-    return rendered
-
-
 def script_writer_system_prompt() -> str:
-    """The versioned Script Writer prompt without unresolved placeholders."""
-    return _render_placeholders(
-        agent_prompt("script-writer"),
-        {
-            "research_results": "the research supplied in the brief below",
-            "selected_hook": "the approved hook supplied in the brief below",
-            "platform_profile": "the active platform profile supplied below",
-            "brand_guidelines": "the brand guidance supplied in the brief below",
-            "memories": "the creator preferences supplied below",
-            "skill": "the platform rules supplied below",
-            "evaluator_feedback": "none on the first attempt",
-            "attempt": "the attempt number supplied below",
-        },
-    )
+    """Return the versioned Script Writer prompt without runtime placeholders."""
+    return render_agent_prompt("script-writer")
 
 
 def script_critic_system_prompt() -> str:

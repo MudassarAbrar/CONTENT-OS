@@ -47,6 +47,7 @@ from contentos.agents.guardrails import (
 )
 from contentos.agents.policy import RolePolicy, canonical_role, policy_for
 from contentos.contracts import AGENT_CONTRACTS
+from contentos.evals.prompts import render_agent_prompt
 from contentos.llm import get_model
 from contentos.memory.tools import tools_for_memory
 from contentos.settings import env_bool
@@ -249,7 +250,7 @@ def build_agent(
     """
     role = canonical_role(role)
     policy = policy_for(role)
-    active_prompt = system_prompt or policy.prompt
+    active_prompt = system_prompt or render_agent_prompt(role)
     selected_model = model or get_model(
         policy.model_role,
         reasoning=_reasoning(policy, reasoning_enabled),

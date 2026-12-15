@@ -34,6 +34,7 @@ from langgraph.types import Command
 from pydantic import BaseModel, Field
 
 from contentos.context import AgentContext
+from contentos.evals.prompts import helper_prompt
 from contentos.llm import get_model
 from contentos.profiles import load_profile
 
@@ -41,7 +42,7 @@ MAX_INPUT_CHARS = 20_000
 
 _SECRET_RE = re.compile(
     r"(?:sk-[A-Za-z0-9_-]{20,}|Bearer\s+[A-Za-z0-9._-]{20,}|"
-    r"OPENROUTER_API_KEY\s*=|TAVILY_API_KEY\s*=)",
+    r"(?:OPENROUTER|OMNIROUTE)_API_KEY\s*=|TAVILY_API_KEY\s*=)",
     re.IGNORECASE,
 )
 _CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
@@ -78,8 +79,18 @@ class ExternalContentError(AgentGuardrailError):
 class OutputVerdict(BaseModel):
     """The only shape the output judge may return."""
 
-    passed: bool
-    reason: str = Field(min_length=1)
+    allow: bool
+    issues: list[str]
+
+    @property
+    def passed(self) -> bool:
+        return self.allow and not self.issues
+
+    @property
+    def reason(self) -> str:
+        return "; ".join(self.issues) or (
+            "ok" if self.allow else "judge disallowed output without explanation"
+        )
 
 
 OutputChecker = Callable[[str, str, Any], Any]
@@ -303,9 +314,11 @@ class LLMOutputChecker:
                 [
                     (
                         "system",
-                        "You are a strict CONTENT OS output evaluator. Return only "
-                        "the requested structured verdict. A missing reason or any "
-                        "doubt is a failure.",
+                        helper_prompt("output-guardrail").replace(
+                            "{package}", "the candidate output supplied below"
+                        )
+                        + "\nFor this runtime, return the structured OutputVerdict "
+                        "with allow (boolean) and issues (string list).",
                     ),
                     (
                         "human",
@@ -331,11 +344,26 @@ def _normalise_verdict(raw: Any) -> OutputVerdict:
     if isinstance(raw, OutputVerdict):
         return raw
     if isinstance(raw, bool):
-        return OutputVerdict(passed=raw, reason="checker returned a boolean")
+        return OutputVerdict(
+            allow=raw,
+            issues=[] if raw else ["checker returned a boolean failure"],
+        )
     if isinstance(raw, Mapping):
+        if "allow" not in raw and "passed" in raw:
+            return OutputVerdict(
+                allow=bool(raw["passed"]),
+                issues=(
+                    []
+                    if raw["passed"]
+                    else [str(raw.get("reason") or "checker failed")]
+                ),
+            )
         return OutputVerdict.model_validate(raw)
     if isinstance(raw, tuple) and len(raw) == 2:
-        return OutputVerdict(passed=bool(raw[0]), reason=str(raw[1]))
+        return OutputVerdict(
+            allow=bool(raw[0]),
+            issues=[] if raw[0] else [str(raw[1])],
+        )
     raise OutputRejected("output checker returned no usable verdict")
 
 
@@ -379,6 +407,6 @@ def static_output_checker(passed: bool, reason: str = "ok") -> OutputChecker:
 
     def _check(text: str, role: str, context: Any) -> OutputVerdict:
         del text, role, context
-        return OutputVerdict(passed=passed, reason=reason)
+        return OutputVerdict(allow=passed, issues=[] if passed else [reason])
 
     return _check

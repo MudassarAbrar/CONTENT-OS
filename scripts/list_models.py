@@ -1,12 +1,11 @@
 #!/usr/bin/env python
-"""List free OpenRouter models that support tools and structured output.
+"""List models exposed by the configured OmniRoute gateway.
 
 Usage:
     python scripts/list_models.py
     python scripts/list_models.py --json
 
-The OpenRouter models endpoint is public, so this script works before the API
-key is filled in.  It only reads the catalogue; it never calls a model.
+This only reads OmniRoute's model catalogue; it never calls a model.
 """
 
 from __future__ import annotations
@@ -24,28 +23,32 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
+from dotenv import load_dotenv  # noqa: E402
+
+load_dotenv(dotenv_path=PROJECT_ROOT / ".env", override=False)
+
 from contentos.model_catalog import (  # noqa: E402
     MODELS_URL,
     CatalogModel,
-    select_free_models,
-    select_vision_models,
+    available_model_ids,
 )
 
 
 def fetch_catalogue(
     url: str = MODELS_URL, *, timeout: float = 30.0, api_key: str | None = None
 ) -> list[dict[str, Any]]:
-    """Fetch the raw model records from OpenRouter."""
+    """Fetch the raw model records from OmniRoute."""
     headers = {"Accept": "application/json", "User-Agent": "contentos-model-list/0.1"}
-    key = api_key or os.getenv("OPENROUTER_API_KEY")
-    if key:
-        headers["Authorization"] = f"Bearer {key}"
+    key = api_key or os.getenv("OMNIROUTE_API_KEY")
+    if not key:
+        raise ValueError("OMNIROUTE_API_KEY is empty")
+    headers["Authorization"] = f"Bearer {key}"
     request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=timeout) as response:
         payload = json.loads(response.read().decode("utf-8"))
     data = payload.get("data")
     if not isinstance(data, list):
-        msg = "Unexpected response from OpenRouter: missing a 'data' list"
+        msg = "Unexpected response from OmniRoute: missing a 'data' list"
         raise ValueError(msg)
     return data
 
@@ -100,51 +103,26 @@ def main(argv: list[str] | None = None) -> int:
     try:
         records = fetch_catalogue(args.url, timeout=args.timeout)
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
-        print(f"Could not read the OpenRouter catalogue: {exc}", file=sys.stderr)
+        print(f"Could not read the OmniRoute catalogue: {exc}", file=sys.stderr)
         return 1
 
-    free = [record for record in records if str(record.get("id", "")).endswith(":free")]
-    selected = select_free_models(records)
-    vision = select_vision_models(records)
+    models = available_model_ids(records)
 
     if args.json:
         print(
             json.dumps(
                 {
                     "total_models": len(records),
-                    "free_models": len(free),
-                    "selected": [model.to_dict() for model in selected],
-                    "vision": [model.to_dict() for model in vision],
+                    "models": models,
                 },
                 indent=2,
             )
         )
         return 0
 
-    print(
-        f"OpenRouter catalogue: {len(records)} models, {len(free)} free, "
-        f"{len(selected)} free with tools + structured output"
-    )
-    print()
-    if selected:
-        print(_format_table(selected))
-        print()
-        print("Free vision-capable models among them:")
-        if vision:
-            for model in vision:
-                print(f"  {model.id}")
-        else:
-            print("  none")
-        print()
-        print(_env_example(selected, vision))
-    else:
-        print("No free model matched all three requirements right now.")
-    print()
-    print(
-        "Before relying on a free model, check its current limits on OpenRouter. "
-        "Free models are commonly around 20 requests/minute and 50 requests/day."
-    )
-    print("Routers (openrouter/*) and floating aliases (~*) are excluded so runs are reproducible.")
+    print(f"OmniRoute catalogue: {len(models)} models available")
+    for model_id in models:
+        print(f"  {model_id}")
     return 0
 
 

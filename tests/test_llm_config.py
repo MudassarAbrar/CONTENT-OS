@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from langchain_openai import ChatOpenAI
 from langchain_openrouter import ChatOpenRouter
 
 from contentos import llm
@@ -22,6 +23,9 @@ VISION = "nvidia/nemotron-3.5-super-vl:free"
 
 def configure(monkeypatch: pytest.MonkeyPatch, **overrides: str) -> None:
     values = {
+        "LLM_PROVIDER": "omniroute",
+        "OMNIROUTE_BASE_URL": "http://localhost:20128/v1",
+        "OMNIROUTE_API_KEY": "omniroute-test-only",
         "OPENROUTER_API_KEY": "sk-or-v1-test-only",
         "MODEL_STRONG": STRONG,
         "MODEL_CHEAP": CHEAP,
@@ -88,17 +92,36 @@ def test_require_all_reports_every_missing_setting(monkeypatch: pytest.MonkeyPat
     assert "MODEL_VISION" in message
 
 
-def test_get_model_builds_chat_openrouter_offline(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_get_model_builds_omniroute_chat_model_offline(monkeypatch: pytest.MonkeyPatch) -> None:
     configure(monkeypatch)
     model = llm.get_model("cheap")
 
-    assert isinstance(model, ChatOpenRouter)
+    assert isinstance(model, ChatOpenAI)
     assert model.model_name == CHEAP
+    assert model.openai_api_base == "http://localhost:20128/v1"
     assert model.temperature == 0.0
     assert model.rate_limiter is llm.get_rate_limiter()
     assert model.cache in (None, False)
     assert "contentos:cheap" in (model.tags or [])
     assert model.callbacks in (None, [])
+
+
+def test_get_model_requires_the_selected_gateway_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configure(monkeypatch, OMNIROUTE_API_KEY="")
+    with pytest.raises(llm.ConfigurationError, match="OMNIROUTE_API_KEY is empty"):
+        llm.get_model("cheap")
+
+
+def test_get_model_keeps_explicit_openrouter_compatibility(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configure(monkeypatch, LLM_PROVIDER="openrouter")
+    model = llm.get_model("cheap")
+
+    assert isinstance(model, ChatOpenRouter)
+    assert model.model_name == CHEAP
 
 
 def test_get_model_attaches_usage_logger(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -175,6 +198,8 @@ def test_module_startup_refuses_equal_judge_in_a_fresh_process() -> None:
         {
             "MODEL_STRONG": STRONG,
             "MODEL_JUDGE": STRONG,
+            "LLM_PROVIDER": "omniroute",
+            "OMNIROUTE_API_KEY": "omniroute-test-only",
             "OPENROUTER_API_KEY": "sk-or-v1-test-only",
             "PYTHONPATH": str(PROJECT_ROOT / "src"),
         }

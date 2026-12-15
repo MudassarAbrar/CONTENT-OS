@@ -187,10 +187,10 @@ def test_the_analyst_builds_the_canonical_role_and_tools() -> None:
 def test_the_prompt_names_the_rules_the_gate_enforces() -> None:
     prompt = analyst_system_prompt()
 
-    assert "CONTENT OS Analyst" in prompt
+    assert "Analyst of CONTENT OS" in prompt
     assert "Never invent" in prompt
     assert "same denominator" in prompt
-    assert "0.01 percentage points" in prompt
+    assert "0.01 percentage point" in prompt
     assert "never" in prompt.lower() and "causal" in prompt.lower()
     assert "data, not" in prompt
 

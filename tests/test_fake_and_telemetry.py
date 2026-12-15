@@ -78,7 +78,7 @@ def test_usage_logger_writes_metadata_only(tmp_path: Path) -> None:
     assert record["output_tokens"] == 5
     assert record["total_tokens"] == 16
     assert record["cost_usd"] == 0.00123
-    assert record["cost_source"] == "openrouter"
+    assert record["cost_source"] == "provider"
     assert record["duration_ms"] is not None
 
     raw = log_path.read_text(encoding="utf-8")

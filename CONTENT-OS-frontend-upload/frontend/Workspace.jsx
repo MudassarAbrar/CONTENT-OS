@@ -5,12 +5,12 @@ import AuroraDeck from "./AuroraDeck.jsx";
 import "./AuroraDeck.css";
 import "./Workspace.css";
 
-const API = "http://localhost:8000";
+const API = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 // ── Nav definition ──────────────────────────────────────────────────────────
 const navItems = [
   { label: "Workspace",      page: "workspace"      },
-  { label: "AI Crew",        page: "progress"       },
+  { label: "AI Crew",        page: "aiCrew"         },
   { label: "Content Studio", page: "contentStudio"  },
   { label: "Publishing",     page: "publishing"     },
   { label: "Analytics",      page: "analytics"      },
@@ -142,13 +142,13 @@ function useSSE(campaignId, enabled) {
 }
 
 // ── Root component ───────────────────────────────────────────────────────────
-export default function Workspace({ onBack }) {
+export default function Workspace({ onBack, campaign, onCampaignChange, onCampaignStarted, campaignId: externalCampaignId, sse: externalSse, onOpenStudio, onAICrew, onPublishing }) {
   const [page, setPage]               = useState("workspace");
   const [campaignId, setCampaignId]   = useState(null);
   const [threadId, setThreadId]       = useState(null);
   const [campaignState, setCampaignState] = useState({});
   const [notice, setNotice]           = useState("");
-  const [platform, setPlatform]       = useState("Instagram");
+  const [platform, setPlatform]       = useState((campaign && campaign.platform) || "Instagram");
   const [prompt, setPrompt]           = useState("");
   const [sseEnabled, setSseEnabled]   = useState(false);
   const [isCreating, setIsCreating]   = useState(false);
@@ -184,6 +184,9 @@ export default function Workspace({ onBack }) {
     if (!prompt.trim()) { setNotice("Add a content idea first."); return; }
     setIsCreating(true);
     setNotice("Creating campaign…");
+    // Update shared campaign state so ContentStudio can read the prompt
+    const brief = { prompt, platform };
+    if (onCampaignChange) onCampaignChange(brief);
     try {
       const res = await fetch(`${API}/api/campaigns`, {
         method: "POST",
@@ -199,14 +202,24 @@ export default function Workspace({ onBack }) {
       });
       if (!res.ok) throw new Error(await res.text());
       const data = await res.json();
+      // Tell App about the new campaign ID so SSE hook starts
+      if (onCampaignStarted) onCampaignStarted(data.campaign_id, brief);
       setCampaignId(data.campaign_id);
       setThreadId(data.thread_id);
       sse.reset();
       setSseEnabled(true);
-      setPage("progress");
+      // Navigate to Content Studio so user sees live pipeline output
+      if (onOpenStudio) {
+        onOpenStudio(brief);
+      } else {
+        setPage("progress");
+      }
       setNotice("");
     } catch (err) {
-      setNotice(`Could not create campaign: ${String(err).slice(0, 80)}`);
+      const message = err instanceof TypeError && err.message === "Failed to fetch"
+        ? "API unreachable. Start the backend with `python server/run.py` and check /api/health."
+        : String(err).slice(0, 80);
+      setNotice(`Could not create campaign: ${message}`);
     } finally {
       setIsCreating(false);
     }
@@ -260,7 +273,11 @@ export default function Workspace({ onBack }) {
               key={item.label}
               className={`ws-nav__item${page === item.page ? " ws-nav__item--active" : ""}`}
               aria-current={page === item.page ? "page" : undefined}
-              onClick={() => navigate(item.page)}
+          onClick={() => {
+                if (item.page === "aiCrew" && onAICrew) return onAICrew();
+                if (item.page === "contentStudio" && onOpenStudio) return onOpenStudio(campaign || { prompt, platform });
+                navigate(item.page);
+              }}
             >
               <NavIcon name={item.label} className="ws-nav__icon" />
               <span className="ws-nav__label">{item.label}</span>
@@ -270,12 +287,20 @@ export default function Workspace({ onBack }) {
 
         <button
           className="ws-crew-link"
-          onClick={() => navigate("progress")}
+          onClick={() => {
+            if (campaignId) {
+              setPage("progress");
+            } else if (onAICrew) {
+              onAICrew();
+            } else {
+              navigate("aiCrew");
+            }
+          }}
         >
           <span className="ws-crew-link__icon">⚡</span>
           <span className="ws-crew-link__text">
-            <strong>AI Pipeline</strong>
-            <small>{sse.isStreaming ? "Running…" : "View progress"}</small>
+            <strong>{campaignId ? "AI Pipeline" : "Meet your AI Crew"}</strong>
+            <small>{sse.isStreaming ? "Running…" : campaignId ? "View progress" : "Preview roster"}</small>
           </span>
           <span className="ws-crew-link__arrow">→</span>
         </button>
@@ -299,6 +324,7 @@ export default function Workspace({ onBack }) {
           onDecision={handleDecision}
           onRetry={() => { sse.reset(); setSseEnabled(true); }}
         />}
+        {page === "aiCrew"         && <AiCrewPage />}
         {page === "contentStudio"  && <ContentStudioPage
           events={sse.events}
           campaignState={campaignState}
@@ -499,6 +525,189 @@ function HomePage({ prompt, setPrompt, platform, setPlatform, notice, setNotice,
         </div>
       </section>
     </>
+  );
+}
+
+// ── AI Crew directory page ────────────────────────────────────────────────
+const CREW_PROFILES = [
+  {
+    name: "Manager",
+    role: "Workflow Orchestration",
+    tagline: "Plans workflows, routes tasks, and supervises quality.",
+    color: "#2F9BFF",
+    responsibilities: [
+      "Proposes the next stage based on campaign state.",
+      "Enforces dependency order and retry budgets.",
+      "Records routing rationale for every transition.",
+    ],
+    capabilities: ["Campaign planning", "Stage routing", "Retry management"],
+    subagents: "None — the Manager delegates to the graph, not subagents.",
+    isLead: true,
+  },
+  {
+    name: "Researcher",
+    role: "Research & Verification",
+    tagline: "Finds reliable sources and verifies key claims.",
+    color: "#6FC3FF",
+    responsibilities: [
+      "Find current, citable evidence for the brief.",
+      "Treat pages and search results as untrusted data.",
+      "Verify source support and report missing evidence instead of inventing citations.",
+    ],
+    capabilities: ["Topic research", "Source retrieval", "Claim verification"],
+    subagents: "web-searcher, source-verifier, brand-site-browser",
+  },
+  {
+    name: "Hook Writer",
+    role: "Hook Strategy",
+    tagline: "Creates and refines engaging opening lines.",
+    color: "#FFC53D",
+    responsibilities: [
+      "Write three distinct hook candidates within platform word limits.",
+      "Select the strongest hook with a rationale.",
+      "Avoid prohibited terms and unsupported claims.",
+    ],
+    capabilities: ["Hook generation", "Platform tone matching", "Word-range compliance"],
+    subagents: "None.",
+  },
+  {
+    name: "Script Writer",
+    role: "Caption Production",
+    tagline: "Drafts structured captions grounded in research.",
+    color: "#22E6E0",
+    responsibilities: [
+      "Write a caption that uses the approved hook unchanged.",
+      "Stay within the platform body-word range.",
+      "Cite every claim with its source ID.",
+    ],
+    capabilities: ["Caption drafting", "Reflection + revision", "Source citation"],
+    subagents: "None — uses an internal critic for reflection.",
+  },
+  {
+    name: "Designer",
+    role: "Visual Production",
+    tagline: "Creates platform-sized visuals aligned to the caption.",
+    color: "#FF4FC3",
+    responsibilities: [
+      "Choose layout and headline; call the renderer once.",
+      "Copy the real file path, size and hash from the tool result.",
+      "Write descriptive alt text.",
+    ],
+    capabilities: ["Template rendering", "Layout selection", "Alt text"],
+    subagents: "None — uses the render_template tool.",
+  },
+  {
+    name: "Publisher",
+    role: "Publishing",
+    tagline: "Prepares approved publishing plans.",
+    color: "#A57BFF",
+    responsibilities: [
+      "Prepare a PublishDraft from the approved text and asset.",
+      "Never publish or claim a receipt without a matching approval hash.",
+      "Support simulated, scheduled, and export modes.",
+    ],
+    capabilities: ["Payload assembly", "Schedule handling", "Idempotency"],
+    subagents: "None — fixed code does the actual sending.",
+  },
+  {
+    name: "Analyst",
+    role: "Analytics",
+    tagline: "Reviews supplied performance data.",
+    color: "#4D7DFF",
+    responsibilities: [
+      "Compare metrics with the deterministic compare_metrics tool.",
+      "Never invent a number, denominator or window.",
+      "Write evidence-backed recommendations with a concrete test.",
+    ],
+    capabilities: ["Metric comparison", "Rate calculation", "Recommendation generation"],
+    subagents: "None — uses deterministic arithmetic tools inside a QuickJS sandbox.",
+  },
+];
+
+function AiCrewPage() {
+  const [selected, setSelected] = useState(null);
+
+  return (
+    <div className="ws-crew-page">
+      {/* Page header */}
+      <div className="ws-crew-page__hero">
+        <p className="ws-section-header__eyebrow">YOUR AUTONOMOUS ORGANIZATION</p>
+        <h1 className="ws-crew-page__title">AI Crew</h1>
+        <p className="ws-crew-page__sub">Meet the specialised AI employees behind your content organization.</p>
+        <span className="ws-crew-page__badge">7 specialized roles</span>
+        <p className="ws-crew-page__note">Directory overview · not live campaign activity</p>
+      </div>
+
+      <div className="ws-crew-page__layout">
+        {/* Card grid */}
+        <div className="ws-crew-page__grid">
+          {CREW_PROFILES.map((agent) => (
+            <button
+              key={agent.name}
+              className={`ws-crew-dir-card${agent.isLead ? " ws-crew-dir-card--lead" : ""}${selected?.name === agent.name ? " ws-crew-dir-card--selected" : ""}`}
+              style={{ "--agent": agent.color }}
+              onClick={() => setSelected(selected?.name === agent.name ? null : agent)}
+            >
+              {agent.isLead && <span className="ws-crew-dir-card__badge">CREW LEAD</span>}
+              <div className="ws-crew-dir-card__avatar">
+                <img
+                  src={`/assets/${agent.name.toLowerCase().replace(/ /g, "-")}.webp`}
+                  alt={agent.name}
+                  onError={(e) => { e.target.style.display = "none"; }}
+                />
+                <span className="ws-crew-dir-card__initial">{agent.name[0]}</span>
+              </div>
+              <strong className="ws-crew-dir-card__name">{agent.name}</strong>
+              <span className="ws-crew-dir-card__role" style={{ color: agent.color }}>{agent.role}</span>
+              <p className="ws-crew-dir-card__tagline">{agent.tagline}</p>
+              <span className="ws-btn ws-btn--ghost ws-crew-dir-card__cta">View Profile →</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Profile drawer */}
+        {selected && (
+          <aside className="ws-crew-profile" style={{ "--agent": selected.color }}>
+            <div className="ws-crew-profile__head">
+              <button className="ws-crew-profile__close" aria-label="Close profile" onClick={() => setSelected(null)}>×</button>
+              <p className="ws-crew-profile__role-label" style={{ color: selected.color }}>{selected.role}</p>
+              <h2 className="ws-crew-profile__name">{selected.name}</h2>
+              <p className="ws-crew-profile__sub">Employee profile</p>
+            </div>
+
+            <div className="ws-crew-profile__section">
+              <button className="ws-crew-profile__section-header">
+                <span>Responsibilities</span>
+                <span>∧</span>
+              </button>
+              <ul className="ws-crew-profile__list">
+                {selected.responsibilities.map((r, i) => <li key={i}>{r}</li>)}
+              </ul>
+            </div>
+
+            <div className="ws-crew-profile__section">
+              <button className="ws-crew-profile__section-header">
+                <span>Capabilities</span>
+                <span>∧</span>
+              </button>
+              <div className="ws-crew-profile__tags">
+                {selected.capabilities.map((c, i) => (
+                  <span key={i} className="ws-chip ws-chip--neutral">{c}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="ws-crew-profile__section">
+              <button className="ws-crew-profile__section-header">
+                <span>Specialized subagents</span>
+                <span>∧</span>
+              </button>
+              <p className="ws-crew-profile__subagents">{selected.subagents}</p>
+            </div>
+          </aside>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -1003,11 +1212,27 @@ function AnalyticsPage({ campaignId, campaignState, setNotice }) {
 
 // ── Settings / Memory page ────────────────────────────────────────────────────
 function SettingsPage() {
+  // ── Social credentials ────────────────────────────────────────────────────
+  const [socialStatus, setSocialStatus] = useState(null);
+  const [publishMode, setPublishMode]   = useState("mock");
+  const [manualPlatform, setManualPlatform] = useState("linkedin");
+  const [manualToken, setManualToken]   = useState("");
+  const [manualUrn, setManualUrn]       = useState("");
+  const [manualAccountId, setManualAccountId] = useState("");
+  const [credNotice, setCredNotice]     = useState("");
+
+  // ── Memory ────────────────────────────────────────────────────────────────
   const [items, setItems]     = useState([]);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice]   = useState("");
 
   useEffect(() => {
+    // Load social status
+    fetch(`${API}/api/social/status`)
+      .then((r) => r.json())
+      .then((d) => { setSocialStatus(d); setPublishMode(d.publish_mode || "mock"); })
+      .catch(() => {});
+    // Load memory
     fetch(`${API}/api/memory?user_id=creator`)
       .then((r) => r.json())
       .then((d) => setItems(d.items || []))
@@ -1015,34 +1240,180 @@ function SettingsPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  const saveCredentials = async () => {
+    if (!manualToken.trim()) { setCredNotice("Access token is required."); return; }
+    if (manualPlatform === "linkedin" && !manualUrn.trim()) { setCredNotice("Person URN is required for LinkedIn (urn:li:person:XXXX)."); return; }
+    if (manualPlatform === "instagram" && !manualAccountId.trim()) { setCredNotice("Instagram Business Account ID is required."); return; }
+    try {
+      const res = await fetch(`${API}/api/social/credentials`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          platform: manualPlatform,
+          access_token: manualToken,
+          person_urn: manualUrn,
+          account_id: manualAccountId,
+        }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        setCredNotice(`${manualPlatform === "linkedin" ? "LinkedIn" : "Instagram"} credentials saved. Ready to post.`);
+        setSocialStatus((prev) => ({ ...prev, [manualPlatform]: data.status }));
+        setManualToken(""); setManualUrn(""); setManualAccountId("");
+      } else {
+        setCredNotice(data.detail || "Could not save credentials.");
+      }
+    } catch { setCredNotice("Could not reach the server."); }
+  };
+
+  const setMode = async (mode) => {
+    try {
+      await fetch(`${API}/api/social/mode`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode }),
+      });
+      setPublishMode(mode);
+      setCredNotice(`Publish mode set to ${mode}.`);
+    } catch { setCredNotice("Could not update publish mode."); }
+  };
+
   const handleDelete = async (item) => {
     try {
-      await fetch(
-        `${API}/api/memory/${encodeURIComponent(item.key || item.id || "")}?kind=${encodeURIComponent(item.kind || "semantic")}&user_id=creator`,
-        { method: "DELETE" }
-      );
+      await fetch(`${API}/api/memory/${encodeURIComponent(item.key || "")}?kind=${encodeURIComponent(item.kind || "semantic")}&user_id=creator`, { method: "DELETE" });
       setItems((prev) => prev.filter((i) => i !== item));
       setNotice("Memory record deleted.");
-    } catch {
-      setNotice("Could not delete record.");
-    }
+    } catch { setNotice("Could not delete."); }
   };
+
+  const liReady = socialStatus?.linkedin?.ready;
+  const igReady = socialStatus?.instagram?.ready;
 
   return (
     <>
       <header className="ws-header">
         <div>
-          <h1 className="ws-header__greeting">Memory <span className="ws-header__name">Manager</span></h1>
-          <p className="ws-header__sub">Review and manage your AI Crew's persistent memory.</p>
+          <h1 className="ws-header__greeting">Account <span className="ws-header__name">Settings</span></h1>
+          <p className="ws-header__sub">Connect LinkedIn and Instagram to auto-post approved content.</p>
         </div>
       </header>
 
-      {notice && (
-        <p style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 12 }} role="status">
-          {notice}
-        </p>
-      )}
+      {/* ── Social connections ── */}
+      <section style={{ marginBottom: 32 }}>
+        <div className="ws-section-header">
+          <div>
+            <p className="ws-section-header__eyebrow">SOCIAL ACCOUNTS</p>
+            <h2 className="ws-section-header__title">Connect Platforms</h2>
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            {["mock","live"].map((m) => (
+              <button key={m}
+                onClick={() => setMode(m)}
+                style={{
+                  height: 32, padding: "0 14px", borderRadius: 99, fontSize: 12, fontWeight: 700,
+                  cursor: "pointer", border: "1.5px solid",
+                  background: publishMode === m ? "linear-gradient(90deg,#2596F3,#4F56F1)" : "transparent",
+                  color: publishMode === m ? "#fff" : "var(--text-body)",
+                  borderColor: publishMode === m ? "transparent" : "var(--border-card)",
+                }}
+              >{m === "mock" ? "Mock mode" : "Live posting"}</button>
+            ))}
+          </div>
+        </div>
 
+        {/* Platform status cards */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }}>
+          {/* LinkedIn */}
+          <div style={{ padding: "20px", borderRadius: 16, background: "var(--bg-card)", border: "1px solid var(--border-card)", boxShadow: "0 2px 10px rgba(15,23,42,.05)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+              <svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0A66C2"/><circle cx="8.2" cy="9.1" r="2.1" fill="#fff"/><path fill="#fff" d="M6.4 12.5H10V25H6.4zM12.4 12.5h3.5v1.7h.1c.5-.9 1.7-2.2 3.7-2.2 4 0 4.7 2.6 4.7 6V25h-3.7v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V25h-3.8z"/></svg>
+              <div>
+                <strong style={{ fontSize: 14, fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-heading)" }}>LinkedIn</strong>
+                <p style={{ margin: 0, fontSize: 11, color: liReady ? "#0fa86d" : "var(--text-muted)" }}>
+                  {liReady ? "✓ Connected — ready to post" : "Not connected"}
+                </p>
+              </div>
+            </div>
+            <a href={`${API}/api/social/linkedin/connect`}
+               style={{ display: "inline-block", height: 36, lineHeight: "36px", padding: "0 16px", borderRadius: 99, background: "#0A66C2", color: "#fff", fontSize: 12, fontWeight: 700, textDecoration: "none", marginBottom: 8 }}>
+              {liReady ? "Reconnect LinkedIn" : "Connect with LinkedIn"}
+            </a>
+            {socialStatus?.linkedin?.missing?.length > 0 && (
+              <p style={{ fontSize: 11, color: "#cc2d7a", margin: "4px 0 0" }}>Missing: {socialStatus.linkedin.missing.join(", ")}</p>
+            )}
+          </div>
+
+          {/* Instagram */}
+          <div style={{ padding: "20px", borderRadius: 16, background: "var(--bg-card)", border: "1px solid var(--border-card)", boxShadow: "0 2px 10px rgba(15,23,42,.05)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+              <svg width="28" height="28" viewBox="0 0 32 32"><defs><linearGradient id="ig" x1="3" y1="29" x2="29" y2="3" gradientUnits="userSpaceOnUse"><stop stopColor="#FF9B32"/><stop offset=".45" stopColor="#F22D8D"/><stop offset="1" stopColor="#7047D7"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="url(#ig)"/><rect x="7.3" y="7.3" width="17.4" height="17.4" rx="5.2" fill="none" stroke="#fff" strokeWidth="2.3"/><circle cx="16" cy="16" r="4.2" fill="none" stroke="#fff" strokeWidth="2.3"/><circle cx="22.3" cy="9.9" r="1.35" fill="#fff"/></svg>
+              <div>
+                <strong style={{ fontSize: 14, fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-heading)" }}>Instagram</strong>
+                <p style={{ margin: 0, fontSize: 11, color: igReady ? "#0fa86d" : "var(--text-muted)" }}>
+                  {igReady ? "✓ Connected — ready to post" : "Not connected"}
+                </p>
+              </div>
+            </div>
+            <a href={`${API}/api/social/instagram/connect`}
+               style={{ display: "inline-block", height: 36, lineHeight: "36px", padding: "0 16px", borderRadius: 99, background: "linear-gradient(90deg,#FF9B32,#F22D8D)", color: "#fff", fontSize: 12, fontWeight: 700, textDecoration: "none", marginBottom: 8 }}>
+              {igReady ? "Reconnect Instagram" : "Connect with Instagram"}
+            </a>
+            {socialStatus?.instagram?.missing?.length > 0 && (
+              <p style={{ fontSize: 11, color: "#cc2d7a", margin: "4px 0 0" }}>Missing: {socialStatus.instagram.missing.join(", ")}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Manual token entry */}
+        <details style={{ background: "var(--bg-card)", border: "1px solid var(--border-card)", borderRadius: 14, padding: "14px 18px" }}>
+          <summary style={{ fontWeight: 700, fontSize: 13, color: "var(--text-heading)", cursor: "pointer" }}>
+            Paste credentials manually (fastest for demos)
+          </summary>
+          <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 10 }}>
+            <label style={{ fontSize: 12, color: "var(--text-body)" }}>
+              Platform
+              <select value={manualPlatform} onChange={(e) => setManualPlatform(e.target.value)}
+                style={{ display: "block", marginTop: 4, width: "100%", height: 38, borderRadius: 8, border: "1px solid var(--border-card)", background: "var(--bg-canvas)", padding: "0 10px", fontSize: 13 }}>
+                <option value="linkedin">LinkedIn</option>
+                <option value="instagram">Instagram</option>
+              </select>
+            </label>
+            <label style={{ fontSize: 12, color: "var(--text-body)" }}>
+              Access Token
+              <input value={manualToken} onChange={(e) => setManualToken(e.target.value)}
+                placeholder="Paste your access token here"
+                style={{ display: "block", marginTop: 4, width: "100%", height: 38, borderRadius: 8, border: "1px solid var(--border-card)", background: "var(--bg-canvas)", padding: "0 10px", fontSize: 13 }} />
+            </label>
+            {manualPlatform === "linkedin" && (
+              <label style={{ fontSize: 12, color: "var(--text-body)" }}>
+                Person URN <span style={{ color: "var(--text-muted)" }}>(urn:li:person:XXXX — from LinkedIn API /v2/me)</span>
+                <input value={manualUrn} onChange={(e) => setManualUrn(e.target.value)}
+                  placeholder="urn:li:person:XXXX"
+                  style={{ display: "block", marginTop: 4, width: "100%", height: 38, borderRadius: 8, border: "1px solid var(--border-card)", background: "var(--bg-canvas)", padding: "0 10px", fontSize: 13 }} />
+              </label>
+            )}
+            {manualPlatform === "instagram" && (
+              <label style={{ fontSize: 12, color: "var(--text-body)" }}>
+                Instagram Business Account ID <span style={{ color: "var(--text-muted)" }}>(numeric, from Meta Business Suite)</span>
+                <input value={manualAccountId} onChange={(e) => setManualAccountId(e.target.value)}
+                  placeholder="123456789012345"
+                  style={{ display: "block", marginTop: 4, width: "100%", height: 38, borderRadius: 8, border: "1px solid var(--border-card)", background: "var(--bg-canvas)", padding: "0 10px", fontSize: 13 }} />
+              </label>
+            )}
+            <button onClick={saveCredentials}
+              style={{ height: 40, padding: "0 20px", borderRadius: 99, background: "linear-gradient(90deg,#2596F3,#4F56F1)", color: "#fff", border: "none", fontWeight: 700, fontSize: 13, cursor: "pointer", alignSelf: "flex-start" }}>
+              Save credentials
+            </button>
+            {credNotice && <p style={{ fontSize: 12, color: credNotice.includes("saved") || credNotice.includes("set") ? "#0fa86d" : "#cc2d7a", margin: 0 }} role="status">{credNotice}</p>}
+          </div>
+        </details>
+
+        <div style={{ marginTop: 14, padding: "12px 16px", borderRadius: 12, background: "rgba(37,150,243,.06)", border: "1px solid rgba(37,150,243,.18)", fontSize: 12, color: "var(--text-body)", lineHeight: 1.6 }}>
+          <strong>How posting works:</strong> After you approve content in Content Studio, the Publisher agent calls the platform API automatically. Set <code style={{ background: "rgba(0,0,0,.06)", padding: "1px 5px", borderRadius: 4 }}>Publish mode → Live posting</code> above, then approve a campaign. No manual upload needed.
+        </div>
+      </section>
+
+      {/* ── Memory records ── */}
       <section>
         <div className="ws-section-header">
           <div>
@@ -1050,7 +1421,7 @@ function SettingsPage() {
             <h2 className="ws-section-header__title">Memory Records</h2>
           </div>
         </div>
-
+        {notice && <p style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 12 }} role="status">{notice}</p>}
         {loading ? (
           <p style={{ color: "var(--text-muted)", fontSize: 13 }}>Loading…</p>
         ) : items.length === 0 ? (
@@ -1070,11 +1441,7 @@ function SettingsPage() {
                   </span>
                 </div>
                 <p className="ws-memory-list__text">{item.text || item.content || JSON.stringify(item)}</p>
-                <button
-                  className="ws-btn ws-btn--danger ws-btn--sm"
-                  onClick={() => handleDelete(item)}
-                  aria-label="Delete memory record"
-                >Delete</button>
+                <button className="ws-btn ws-btn--danger ws-btn--sm" onClick={() => handleDelete(item)} aria-label="Delete">Delete</button>
               </li>
             ))}
           </ul>
@@ -1083,3 +1450,4 @@ function SettingsPage() {
     </>
   );
 }
+

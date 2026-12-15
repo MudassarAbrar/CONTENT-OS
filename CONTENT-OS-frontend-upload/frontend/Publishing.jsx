@@ -3,6 +3,8 @@ import { BrandLogo, NavIcon, PlatformIcon } from "./Brand.jsx";
 import { agents } from "./RobotCircle.jsx";
 import "./Publishing.css";
 
+const API = "";
+
 const navItems = ["Workspace", "AI Crew", "Content Studio", "Publishing", "Analytics", "Settings"];
 const publisher = agents.find((agent) => agent.name === "Publisher");
 const fallbackCaption = "Preview caption: final approved content will appear here after Content Studio is connected to the publishing API.";
@@ -13,15 +15,32 @@ const samples = [
   { id: "attention", title: "Update the campaign brief and regenerate", platform: "Instagram", status: "Needs Attention", thumb: "alert" },
 ];
 
-export default function Publishing({ campaign, studioSession, onBack, onWorkspace, onAICrew, onContentStudio }) {
+export default function Publishing({ campaign, campaignId, sse, studioSession, onBack, onWorkspace, onAICrew, onContentStudio }) {
+  const liveEvents = sse?.events || [];
+  const isStreaming = sse?.isStreaming || false;
+
+  // Pull live publishing state from SSE snapshot events
+  const liveState = useMemo(() => {
+    const snap = liveEvents.findLast(e => e.type === "snapshot" || (e.type === "status" && e.data?.updates?.publishing_status));
+    return snap?.data?.updates || snap?.data || {};
+  }, [liveEvents]);
+
+  const livePublishStatus = liveState.publishing_status || liveState.terminal_state || null;
+  const liveReceipt       = liveState.receipt || null;
+  const liveKey           = liveState.idempotency_key || null;
+
+  // Build real items — active campaign first, then sample previews
   const activeTitle = campaign.prompt?.trim() || "Plan content faster with an autonomous AI team";
-  const activeItem = { id: "active", title: activeTitle, platform: campaign.platform, status: "Ready to Publish", thumb: "publisher" };
-  const items = useMemo(() => [activeItem, ...samples], [activeTitle, campaign.platform]);
+  const activeStatus = livePublishStatus
+    ? (livePublishStatus === "simulated" ? "Mock Published" : livePublishStatus === "published" ? "Published" : livePublishStatus === "rejected" ? "Rejected" : livePublishStatus === "needs_review" ? "Needs Attention" : "Ready to Publish")
+    : (campaignId ? "Ready to Publish" : "No Campaign");
+  const activeItem = { id: "active", title: activeTitle, platform: campaign.platform, status: activeStatus, thumb: "publisher" };
+  const items = useMemo(() => [activeItem, ...samples], [activeTitle, campaign.platform, activeStatus]);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
   const [selectedId, setSelectedId] = useState("active");
   const [mode, setMode] = useState("mock");
-  const [notice, setNotice] = useState("Preview data — no publishing operation has been performed.");
+  const [notice, setNotice] = useState(campaignId ? "Live campaign connected." : "No campaign running — use Workspace → Generate Content first.");
   const filtered = items.filter((item) => (filter === "All" || item.status === filter) && item.title.toLowerCase().includes(query.trim().toLowerCase()));
   const selected = items.find((item) => item.id === selectedId) || activeItem;
   useEffect(() => { if (filtered.length && !filtered.some((item) => item.id === selectedId)) setSelectedId(filtered[0].id); }, [filter, query]);

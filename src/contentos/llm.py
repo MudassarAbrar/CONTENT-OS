@@ -1,8 +1,8 @@
 """The single place where CONTENT OS creates chat models.
 
-Every model is an OpenRouter model configured through ``.env``.  The rest of the
-codebase asks for a *role* (strong, cheap, judge, fallback, vision) and never
-hard-codes a provider or a model ID.
+OmniRoute is the default OpenAI-compatible gateway; direct OpenRouter remains
+available when explicitly selected. The rest of the codebase asks for a *role*
+(strong, cheap, judge, fallback, vision) and never hard-codes a provider/model.
 
 Safety rule enforced here: the judge model must differ from the strong model.
 An evaluator that shares the generator's blind spots is not an evaluator.
@@ -52,6 +52,9 @@ _configure_tracing()
 
 ModelRole = Literal["strong", "cheap", "judge", "fallback", "vision"]
 MODEL_ROLES: tuple[ModelRole, ...] = get_args(ModelRole)
+DEFAULT_PROVIDER = "omniroute"
+SUPPORTED_PROVIDERS = ("omniroute", "openrouter")
+DEFAULT_OMNIROUTE_BASE_URL = "http://localhost:20128/v1"
 
 ROLE_ENV_VARS: dict[ModelRole, str] = {
     "strong": "MODEL_STRONG",
@@ -81,6 +84,26 @@ def configured_models() -> dict[ModelRole, str | None]:
     return {role: env_str(env_name) for role, env_name in ROLE_ENV_VARS.items()}
 
 
+def model_provider() -> str:
+    """Return the configured model gateway, rejecting unsupported values."""
+    provider = (env_str("LLM_PROVIDER", DEFAULT_PROVIDER) or DEFAULT_PROVIDER).casefold()
+    if provider not in SUPPORTED_PROVIDERS:
+        raise ConfigurationError(
+            f"LLM_PROVIDER must be one of {', '.join(SUPPORTED_PROVIDERS)}, got {provider!r}"
+        )
+    return provider
+
+
+def provider_api_key_env(provider: str | None = None) -> str:
+    """Return the credential variable for the selected gateway."""
+    return "OPENROUTER_API_KEY" if (provider or model_provider()) == "openrouter" else "OMNIROUTE_API_KEY"
+
+
+def provider_credentials_available() -> bool:
+    """Whether the configured gateway has a non-empty API key."""
+    return bool(env_str(provider_api_key_env()))
+
+
 def model_id_for(role: ModelRole) -> str:
     """Return the model ID for ``role`` or raise a clear configuration error."""
     if role not in ROLE_ENV_VARS:
@@ -91,7 +114,7 @@ def model_id_for(role: ModelRole) -> str:
     if not model_id:
         msg = (
             f"{env_name} is not set. Copy .env.example to .env and run "
-            "`python scripts/list_models.py` to choose a free OpenRouter model."
+            "`python scripts/list_models.py` to choose an available OmniRoute model."
         )
         raise ConfigurationError(msg)
     return model_id
@@ -133,9 +156,9 @@ def validate_model_config(*, require_all: bool = False) -> dict[ModelRole, str |
 def get_rate_limiter() -> InMemoryRateLimiter:
     """Return one process-wide token-bucket rate limiter.
 
-    The default (0.3 requests/second, burst 1) matches OpenRouter's free tier of
-    roughly 20 requests/minute.  Paid users can raise ``LLM_REQUESTS_PER_SECOND``.
-    A single shared limiter also covers several models and agents at once.
+    The default is a conservative shared limit (0.3 requests/second, burst 1).
+    Raise ``LLM_REQUESTS_PER_SECOND`` only when the gateway and upstream quotas
+    permit it. A single limiter covers all models and agents in this process.
     """
     requests_per_second = env_float("LLM_REQUESTS_PER_SECOND", 0.3)
     if requests_per_second <= 0:
@@ -213,9 +236,6 @@ def get_model(
         kwargs["temperature"] = selected_temperature
     if max_tokens is not None:
         kwargs["max_tokens"] = max_tokens
-    if reasoning is not None:
-        # ChatOpenRouter forwards this as OpenRouter's ``reasoning`` field.
-        kwargs["reasoning"] = reasoning
 
     cache = get_dev_cache()
     if cache is not None:
@@ -226,7 +246,27 @@ def get_model(
             JsonlUsageLogger(role=role, model_id=model_id)
         ]
 
-    # LangChain v1 accepts "provider:model" and passes the rest to the provider.
+    provider = model_provider()
+    api_key_env = provider_api_key_env(provider)
+    api_key = env_str(api_key_env)
+    if not api_key:
+        raise ConfigurationError(f"{api_key_env} is empty; configure the selected model gateway.")
+
+    if provider == "omniroute":
+        base_url = env_str("OMNIROUTE_BASE_URL", DEFAULT_OMNIROUTE_BASE_URL)
+        if not base_url:
+            raise ConfigurationError("OMNIROUTE_BASE_URL must not be empty.")
+        if reasoning is not None:
+            kwargs["extra_body"] = {"reasoning": reasoning}
+        return init_chat_model(
+            f"openai:{model_id}",
+            base_url=base_url.rstrip("/"),
+            api_key=api_key,
+            **kwargs,
+        )
+
+    if reasoning is not None:
+        kwargs["reasoning"] = reasoning
     return init_chat_model(f"openrouter:{model_id}", **kwargs)
 
 

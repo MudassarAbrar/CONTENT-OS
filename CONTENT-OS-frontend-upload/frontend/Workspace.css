@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* ── Design tokens — light SaaS palette ────────────────────────────── */
 :root {
@@ -504,13 +504,16 @@ button, textarea, select { font: inherit; }
 /* ── Right: AI Crew Roster ─────────────────────────────────────────── */
 .ws-roster {
   align-self: start;
-  margin: 32px 20px 24px 0;
-  padding: 20px 16px 14px;
+  margin: 36px 16px 24px 0;
+  padding: 18px 14px 14px;
   border-radius: var(--r-lg);
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   box-shadow: 0 4px 18px rgba(15,23,42,.07);
   z-index: 1;
+  /* Fix height so it doesn't overflow viewport */
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
 }
 
 .ws-roster__header {
@@ -552,7 +555,6 @@ button, textarea, select { font: inherit; }
 /* Two-column grid for agents */
 .ws-roster__list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 0;
 }
 .ws-roster__agent {
@@ -563,10 +565,7 @@ button, textarea, select { font: inherit; }
   padding: 8px 4px;
   border-bottom: 1px solid var(--border-card);
 }
-/* Last two agents share the bottom row — remove their border */
-.ws-roster__agent:nth-last-child(-n+2) { border-bottom: 0; }
-/* Make a 7-agent list work in 2-col grid: last row has only one agent */
-.ws-roster__agent:last-child { grid-column: 1 / -1; }
+.ws-roster__agent:last-child { border-bottom: 0; }
 
 .ws-roster__agent-avatar {
   width: 38px;
@@ -644,14 +643,18 @@ button, textarea, select { font: inherit; }
 }
 
 /* ── Responsive ────────────────────────────────────────────────────── */
-@media (max-width: 1280px) {
-  .ws-shell { grid-template-columns: 150px minmax(0,1fr) 290px; }
+@media (max-width: 1400px) {
+  .ws-shell { grid-template-columns: 220px minmax(0,1fr) 260px; }
 }
-@media (max-width: 1050px) {
-  .ws-shell { grid-template-columns: 68px minmax(0,1fr); }
+@media (max-width: 1150px) {
+  .ws-shell { grid-template-columns: 220px minmax(0,1fr); }
   .ws-roster { display: none; }
+}
+@media (max-width: 900px) {
+  .ws-shell { grid-template-columns: 68px minmax(0,1fr); }
   .ws-nav__label, .ws-nav__preview { display: none; }
   .ws-crew-link__text, .ws-crew-link__arrow { display: none; }
+  .ws-main { max-width: 100%; }
 }
 @media (max-width: 700px) {
   .ws-shell { grid-template-columns: 1fr; }
@@ -1228,3 +1231,631 @@ button, textarea, select { font: inherit; }
 .ws-memory-empty p { margin: 0; font-size: 14px; color: var(--text-heading); }
 .ws-memory-empty small { font-size: 12px; }
 
+
+/* ----------------------------------------------------------------------
+   AI Crew directory page  (matches screenshot 3)
+---------------------------------------------------------------------- */
+
+.ws-crew-page {
+  width: 100%;
+}
+
+.ws-crew-page__hero {
+  margin-bottom: 28px;
+  text-align: center;
+}
+.ws-crew-page__title {
+  font: 800 clamp(32px,4vw,48px) "Plus Jakarta Sans";
+  letter-spacing: -.03em;
+  color: var(--text-heading);
+  margin: 4px 0 6px;
+}
+.ws-crew-page__sub {
+  font-size: 15px;
+  color: var(--text-body);
+  margin: 0 0 14px;
+}
+.ws-crew-page__badge {
+  display: inline-block;
+  font: 600 12px "Plus Jakarta Sans";
+  color: var(--accent-blue);
+  border: 1px solid rgba(43,127,255,.35);
+  background: rgba(43,127,255,.06);
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  margin-bottom: 6px;
+}
+.ws-crew-page__note {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+
+/* Two-column layout: cards + profile drawer */
+.ws-crew-page__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.ws-crew-page__layout:has(.ws-crew-profile) {
+  grid-template-columns: 1fr 320px;
+}
+
+/* Card grid */
+.ws-crew-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.ws-crew-dir-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px 18px 16px;
+  border-radius: var(--r-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 2px 12px rgba(15,23,42,.06);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur-2), border-color var(--dur-2), box-shadow var(--dur-2);
+}
+.ws-crew-dir-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--agent) 40%, var(--border-card));
+  box-shadow: 0 8px 24px rgba(15,23,42,.10);
+}
+.ws-crew-dir-card--lead {
+  border-width: 2px;
+  border-color: var(--accent-blue);
+}
+.ws-crew-dir-card--selected {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(43,127,255,.18), 0 8px 24px rgba(15,23,42,.10);
+}
+.ws-crew-dir-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  font: 700 8px "Plus Jakarta Sans";
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  border: 1px solid rgba(43,127,255,.35);
+  background: rgba(220,235,250,.9);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.ws-crew-dir-card--lead .ws-crew-dir-card__badge { top: 10px; }
+
+/* Avatar area */
+.ws-crew-dir-card__avatar {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ws-crew-dir-card--lead .ws-crew-dir-card__avatar {
+  width: 110px;
+  height: 110px;
+  margin-top: 16px;
+}
+.ws-crew-dir-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(15,23,42,.14));
+}
+.ws-crew-dir-card__initial {
+  /* shown when image fails to load */
+  display: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--agent) 15%, var(--bg-canvas));
+  font: 700 28px "Plus Jakarta Sans";
+  color: var(--agent);
+  place-items: center;
+}
+.ws-crew-dir-card__avatar img[style*="display: none"] + .ws-crew-dir-card__initial {
+  display: grid;
+}
+
+.ws-crew-dir-card__name {
+  font: 700 16px "Plus Jakarta Sans";
+  color: var(--text-heading);
+  width: 100%;
+}
+.ws-crew-dir-card__role {
+  font: 600 11px "Plus Jakarta Sans";
+  /* color set inline via agent color */
+}
+.ws-crew-dir-card__tagline {
+  font-size: 12px;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin: 2px 0 8px;
+  flex: 1;
+}
+.ws-crew-dir-card__cta {
+  font-size: 12px !important;
+  height: 30px !important;
+  padding: 0 12px !important;
+  margin-top: auto;
+}
+
+/* Profile drawer */
+.ws-crew-profile {
+  position: sticky;
+  top: 36px;
+  align-self: start;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--r-lg);
+  box-shadow: 0 4px 20px rgba(15,23,42,.08);
+  overflow-y: auto;
+  max-height: calc(100vh - 100px);
+}
+.ws-crew-profile__head {
+  padding: 20px 20px 14px;
+  border-bottom: 1px solid var(--border-card);
+  position: relative;
+}
+.ws-crew-profile__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  background: rgba(100,116,139,.12);
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  transition: background var(--dur-2);
+}
+.ws-crew-profile__close:hover { background: rgba(100,116,139,.22); }
+.ws-crew-profile__role-label {
+  font: 600 11px "Plus Jakarta Sans";
+  letter-spacing: .06em;
+  margin: 0 0 2px;
+}
+.ws-crew-profile__name {
+  font: 800 24px "Plus Jakarta Sans";
+  letter-spacing: -.025em;
+  color: var(--text-heading);
+  margin: 0 0 2px;
+}
+.ws-crew-profile__sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0;
+}
+.ws-crew-profile__section {
+  border-bottom: 1px solid var(--border-card);
+}
+.ws-crew-profile__section:last-child { border-bottom: 0; }
+.ws-crew-profile__section-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  font: 700 13px "Plus Jakarta Sans";
+  color: var(--text-heading);
+  background: transparent;
+  cursor: pointer;
+}
+.ws-crew-profile__section-header:hover { background: rgba(43,127,255,.03); }
+.ws-crew-profile__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ws-crew-profile__list li {
+  font-size: 12px;
+  color: var(--text-body);
+  line-height: 1.5;
+  padding-left: 14px;
+  position: relative;
+}
+.ws-crew-profile__list li::before {
+  content: "�";
+  position: absolute;
+  left: 0;
+  color: var(--accent-blue);
+}
+.ws-crew-profile__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 20px 16px;
+}
+.ws-crew-profile__subagents {
+  font-size: 12px;
+  color: var(--text-body);
+  line-height: 1.5;
+  padding: 0 20px 16px;
+  margin: 0;
+}
+
+/* ----------------------------------------------------------------------
+   Content Studio page  (matches screenshot 4)
+---------------------------------------------------------------------- */
+
+.ws-studio {
+  display: grid;
+  grid-template-columns: 220px 1fr 230px;
+  gap: 0;
+  min-height: calc(100vh - 72px);
+  margin: -36px -48px -56px;    /* bleed out of .ws-main padding */
+}
+
+/* Left column � creator conversation */
+.ws-studio__convo {
+  border-right: 1px solid var(--border-card);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  overflow-y: auto;
+}
+.ws-studio__convo-title {
+  font: 700 13px "Plus Jakarta Sans";
+  color: var(--text-heading);
+  padding: 0 16px 4px;
+  margin: 0 0 2px;
+}
+.ws-studio__convo-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 0 16px;
+  margin: 0 0 16px;
+}
+.ws-studio__convo-toggle {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 50%;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.ws-studio__convo-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+.ws-studio__msg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.ws-studio__msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cta-start), var(--cta-end));
+  color: #fff;
+  font: 700 11px "Plus Jakarta Sans";
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.ws-studio__msg-avatar--crew {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-card);
+}
+.ws-studio__msg-avatar--crew img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.ws-studio__msg-body { flex: 1; }
+.ws-studio__msg-name {
+  font: 700 11px "Plus Jakarta Sans";
+  color: var(--text-heading);
+  margin: 0 0 3px;
+}
+.ws-studio__msg-text {
+  font-size: 12px;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin: 0;
+}
+.ws-studio__msg-tag {
+  font: 600 10px "Plus Jakarta Sans";
+  color: var(--text-muted);
+  margin: 3px 0 0;
+}
+
+/* Middle column � content production */
+.ws-studio__content {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-card);
+  min-width: 0;
+}
+.ws-studio__content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border-card);
+}
+.ws-studio__content-title { font: 700 15px "Plus Jakarta Sans"; color: var(--text-heading); margin: 0; }
+.ws-studio__content-sub { font-size: 11px; color: var(--text-muted); margin: 2px 0 0; }
+.ws-studio__preview-badge {
+  font: 700 10px "Plus Jakarta Sans";
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  border: 1px solid rgba(43,127,255,.35);
+  background: rgba(43,127,255,.06);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* Stage tabs */
+.ws-studio__tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border-card);
+  padding: 0 20px;
+  overflow-x: auto;
+}
+.ws-studio__tab {
+  padding: 10px 14px;
+  font: 600 13px "Plus Jakarta Sans";
+  color: var(--text-muted);
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color var(--dur-2), border-color var(--dur-2);
+}
+.ws-studio__tab:hover { color: var(--text-heading); }
+.ws-studio__tab--active {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+  font-weight: 700;
+}
+
+/* Hook options */
+.ws-studio__stage-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+.ws-studio__stage-title { font: 700 17px "Plus Jakarta Sans"; color: var(--text-heading); margin: 0 0 4px; }
+.ws-studio__stage-hint { font-size: 12px; color: var(--text-muted); margin: 0 0 16px; }
+
+.ws-studio__hooks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ws-studio__hook-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border-card);
+  background: var(--bg-card);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-2), background var(--dur-2);
+}
+.ws-studio__hook-option:hover {
+  border-color: rgba(43,127,255,.35);
+  background: rgba(43,127,255,.03);
+}
+.ws-studio__hook-option--selected {
+  border-color: var(--accent-blue);
+  background: rgba(43,127,255,.05);
+}
+.ws-studio__hook-option input[type="radio"] {
+  margin-top: 2px;
+  accent-color: var(--accent-blue);
+  flex-shrink: 0;
+}
+.ws-studio__hook-text {
+  font: 500 13px "Plus Jakarta Sans";
+  color: var(--text-heading);
+  line-height: 1.5;
+}
+.ws-studio__hook-why {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-card);
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.ws-studio__hook-why strong {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* Right column � live AI activity */
+.ws-studio__live {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px;
+  overflow-y: auto;
+}
+.ws-studio__live-title { font: 700 13px "Plus Jakarta Sans"; color: var(--text-heading); margin: 0 0 2px; }
+.ws-studio__live-sub { font-size: 11px; color: var(--text-muted); margin: 0 0 16px; }
+
+/* Current agent card */
+.ws-studio__live-agent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-card);
+  margin-bottom: 16px;
+}
+.ws-studio__live-agent-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.ws-studio__live-agent-name {
+  font: 700 13px "Plus Jakarta Sans";
+  color: var(--text-heading);
+  margin: 0;
+}
+.ws-studio__live-agent-status {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 1px 0 0;
+}
+.ws-studio__live-status-chip {
+  margin-left: auto;
+  font: 700 10px "Plus Jakarta Sans";
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+.ws-studio__live-status-chip--review {
+  background: rgba(255,197,61,.15);
+  color: #b07a00;
+  border: 1px solid rgba(255,197,61,.4);
+}
+.ws-studio__live-status-chip--waiting {
+  background: rgba(100,116,139,.10);
+  color: var(--text-muted);
+  border: 1px solid var(--border-card);
+}
+.ws-studio__live-status-chip--approval {
+  background: rgba(255,79,195,.10);
+  color: #cc2d7a;
+  border: 1px solid rgba(255,79,195,.3);
+}
+
+/* Workflow progress list */
+.ws-studio__workflow-title {
+  font: 700 11px "Plus Jakarta Sans";
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+.ws-studio__workflow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+.ws-studio__workflow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  transition: background var(--dur-2);
+}
+.ws-studio__workflow-row:hover { background: rgba(43,127,255,.04); }
+.ws-studio__workflow-avatar {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.ws-studio__workflow-name {
+  font: 600 12px "Plus Jakarta Sans";
+  color: var(--text-heading);
+  margin: 0;
+}
+.ws-studio__workflow-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin: 1px 0 0;
+}
+.ws-studio__workflow-chip {
+  margin-left: auto;
+  font: 600 10px "Plus Jakarta Sans";
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------------
+   Shared chip styles
+---------------------------------------------------------------------- */
+.ws-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  font: 700 10px "Plus Jakarta Sans";
+  white-space: nowrap;
+}
+.ws-chip--pass    { background: rgba(34,230,160,.12); color: #0a7a50; border: 1px solid rgba(34,230,160,.3); }
+.ws-chip--fail    { background: rgba(255,79,195,.10); color: #cc2d7a; border: 1px solid rgba(255,79,195,.3); }
+.ws-chip--neutral { background: rgba(100,116,139,.10); color: var(--text-muted); border: 1px solid var(--border-card); }
+.ws-chip--run     { background: rgba(43,127,255,.10); color: var(--accent-blue); border: 1px solid rgba(43,127,255,.3); }
+
+/* ----------------------------------------------------------------------
+   ws-status-chip (pipeline header)
+---------------------------------------------------------------------- */
+.ws-status-chip {
+  font: 700 11px "Plus Jakarta Sans";
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+}
+.ws-status-chip--running {
+  background: rgba(43,127,255,.10);
+  color: var(--accent-blue);
+  border: 1px solid rgba(43,127,255,.3);
+}
+.ws-status-chip--idle {
+  background: rgba(100,116,139,.10);
+  color: var(--text-muted);
+  border: 1px solid var(--border-card);
+}
+
+/* ----------------------------------------------------------------------
+   Page placeholder (no campaign started)
+---------------------------------------------------------------------- */
+.ws-page-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60vh;
+  text-align: center;
+  color: var(--text-muted);
+}
+.ws-page-placeholder h2 {
+  font: 700 20px "Plus Jakarta Sans";
+  color: var(--text-heading);
+  margin: 0;
+}
+.ws-page-placeholder p { font-size: 14px; margin: 0; max-width: 40ch; }
+.ws-page-placeholder .ws-btn { margin-top: 8px; }

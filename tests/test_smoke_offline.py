@@ -27,7 +27,8 @@ def test_smoke_script_runs_offline() -> None:
 
 def test_smoke_script_without_key_explains_the_problem() -> None:
     env = os.environ.copy()
-    env["OPENROUTER_API_KEY"] = ""
+    env["LLM_PROVIDER"] = "omniroute"
+    env["OMNIROUTE_API_KEY"] = ""
     env["PYTHONPATH"] = str(PROJECT_ROOT / "src")
     completed = subprocess.run(
         [sys.executable, "scripts/smoke_messages.py"],
@@ -39,4 +40,4 @@ def test_smoke_script_without_key_explains_the_problem() -> None:
         env=env,
     )
     assert completed.returncode == 2
-    assert "OPENROUTER_API_KEY is empty" in completed.stderr
+    assert "OMNIROUTE_API_KEY is empty" in completed.stderr

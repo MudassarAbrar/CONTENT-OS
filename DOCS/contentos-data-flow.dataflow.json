@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "CONTENT OS Campaign Data Flow",
+    "output": "DOCS/contentos-data-flow.html",
+    "quality_profile": "showcase",
+    "animation": "trace",
+    "viewBox": [1070, 500],
+    "views": [
+      {
+        "id": "request-and-results",
+        "label": "Request and results",
+        "focus": ["workspace", "api", "results"],
+        "note": "Follow a creator brief through FastAPI and the returned SSE event stream."
+      },
+      {
+        "id": "agent-data",
+        "label": "Agent data",
+        "focus": ["runtime", "approval", "publisher"],
+        "note": "Inspect the agent suite, its generated content/asset payload, and the approval boundary."
+      },
+      {
+        "id": "storage-status",
+        "label": "Storage status",
+        "focus": ["publisher", "ledger", "stores"],
+        "note": "Separate the publish ledger from SQLite memory/checkpoint utilities not attached to the graph."
+      }
+    ]
+  },
+  "stages": [
+    { "label": "Creator input" },
+    { "label": "API" },
+    { "label": "Campaign runtime" },
+    { "label": "Approval + execution" },
+    { "label": "Storage" }
+  ],
+  "nodes": [
+    { "id": "workspace", "type": "frontend", "label": "Creator Workspace", "sublabel": "brief + review", "stage": 0, "row": 0 },
+    { "id": "api", "type": "backend", "label": "FastAPI", "sublabel": "campaign routes + SSE", "stage": 1, "row": 0 },
+    { "id": "results", "type": "frontend", "label": "Workspace Results", "sublabel": "safe event snapshots", "stage": 1, "row": 1 },
+    { "id": "runtime", "type": "backend", "label": "LangGraph + Agents", "sublabel": "7 roles + gateway", "stage": 2, "row": 0 },
+    { "id": "approval", "type": "security", "label": "Human Approval", "sublabel": "content + asset hash", "stage": 3, "row": 0 },
+    { "id": "publisher", "type": "backend", "label": "Fixed Publisher", "sublabel": "mock/export adapter", "stage": 3, "row": 1 },
+    { "id": "ledger", "type": "database", "label": "Publish Ledger", "sublabel": "SQLite idempotency", "stage": 4, "row": 0 },
+    { "id": "stores", "type": "database", "label": "Optional Stores", "sublabel": "not graph-wired", "tag": "runtime gap", "stage": 4, "row": 1 }
+  ],
+  "flows": [
+    { "id": "brief", "from": "workspace", "to": "api", "label": "brief" },
+    { "id": "state", "from": "api", "to": "runtime", "label": "CampaignState", "variant": "emphasis" },
+    { "id": "sse", "from": "api", "to": "results", "label": "SSE events", "labelDy": 24, "variant": "emphasis" },
+    { "id": "draft", "from": "runtime", "to": "approval", "label": "content + asset hash", "labelDy": 53, "variant": "security" },
+    { "id": "approved", "from": "approval", "to": "publisher", "label": "approved only", "labelDy": 24, "variant": "dashed" },
+    { "id": "idempotency", "from": "publisher", "to": "ledger", "label": "reserve key", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Agent and model flow",
+      "items": [
+        "Seven role agents use allowlisted tools; OmniRoute is the default model gateway.",
+        "Approval binds exact content to the Designer's Pillow asset hash."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Persistence and execution truth",
+      "items": [
+        "Publisher defaults to mock mode and reserves keys in a SQLite ledger.",
+        "The API graph has no checkpointer or Store; campaign recommendations are not persisted."
+      ]
+    }
+  ]
+}

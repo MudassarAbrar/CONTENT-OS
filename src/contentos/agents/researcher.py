@@ -72,7 +72,7 @@ from contentos.agents.research_gate import (
 )
 from contentos.context import AgentContext
 from contentos.contracts import ResearchResult
-from contentos.evals.prompts import agent_prompt
+from contentos.evals.prompts import agent_prompt, render_agent_prompt
 from contentos.llm import configured_models, get_model
 from contentos.profiles import load_profile
 from contentos.settings import PROJECT_ROOT, env_bool
@@ -113,6 +113,7 @@ _MEMORY_FILE = "/memories/creator.md"
 #: report their lower-case class name as the provider, so register both the
 #: production provider and the offline test doubles.
 _HARNESS_KEYS: tuple[str, ...] = (
+    "openai",
     "openrouter",
     "scriptedtoolmodel",
 )
@@ -148,24 +149,8 @@ def _render_placeholders(template: str, values: Mapping[str, str]) -> str:
 
 
 def researcher_system_prompt() -> str:
-    """The versioned Researcher prompt without unresolved runtime placeholders.
-
-    The per-run values (topic, audience, profile, memories, feedback, attempt)
-    are appended by :func:`_make_context_prompt` on every model call, so the
-    static prompt only needs neutral labels for those slots.
-    """
-    return _render_placeholders(
-        agent_prompt("researcher"),
-        {
-            "topic": "the topic in the brief below",
-            "audience": "the audience in the brief below",
-            "objective": "the objective in the brief below",
-            "platform_profile": "the active platform profile supplied below",
-            "memories": "the creator preferences supplied below",
-            "evaluator_feedback": "none on the first attempt",
-            "attempt": "the attempt number supplied below",
-        },
-    )
+    """Return the versioned Researcher prompt without runtime placeholders."""
+    return render_agent_prompt("researcher")
 
 
 def subagent_system_prompt(name: str) -> str:

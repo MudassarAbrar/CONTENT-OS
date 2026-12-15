@@ -65,7 +65,7 @@ VALID_SOURCES = (
 
 _SECRET_RE = re.compile(
     r"(?:sk-[A-Za-z0-9_-]{20,}|Bearer\s+[A-Za-z0-9._-]{20,}|"
-    r"OPENROUTER_API_KEY\s*=|TAVILY_API_KEY\s*=|"
+    r"(?:OPENROUTER|OMNIROUTE)_API_KEY\s*=|TAVILY_API_KEY\s*=|"
     r"AWS_SECRET_ACCESS_KEY\s*=|-----BEGIN [A-Z ]*PRIVATE KEY-----|"
     r"password\s*[:=]\s*\S+)",
     re.IGNORECASE,

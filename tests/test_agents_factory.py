@@ -24,6 +24,7 @@ from contentos.agents.guardrails import (
     InputRejected,
     OutputGuardMiddleware,
     OutputRejected,
+    OutputVerdict,
     input_guard,
     static_output_checker,
 )
@@ -354,6 +355,30 @@ def test_output_guard_rejects_a_credential_shaped_answer() -> None:
     )
     state = {"messages": [AIMessage(content="token sk-" + "a" * 24)]}
     with pytest.raises(OutputRejected, match="credential"):
+        guard.after_agent(state, SimpleNamespace(context={}))
+
+
+def test_output_guard_rejects_any_reported_issue() -> None:
+    guard = OutputGuardMiddleware(
+        role="analyst",
+        checker=lambda text, role, context: OutputVerdict(
+            allow=True, issues=["unsupported claim"]
+        ),
+    )
+    state = {"messages": [AIMessage(content="A candidate answer.")]}
+    with pytest.raises(OutputRejected, match="unsupported claim"):
+        guard.after_agent(state, SimpleNamespace(context={}))
+
+
+def test_output_guard_reports_an_unexplained_rejection() -> None:
+    guard = OutputGuardMiddleware(
+        role="analyst",
+        checker=lambda text, role, context: OutputVerdict(
+            allow=False, issues=[]
+        ),
+    )
+    state = {"messages": [AIMessage(content="A candidate answer.")]}
+    with pytest.raises(OutputRejected, match="without explanation"):
         guard.after_agent(state, SimpleNamespace(context={}))
 
 

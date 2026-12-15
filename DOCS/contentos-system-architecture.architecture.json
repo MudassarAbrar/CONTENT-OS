@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CONTENT OS System Architecture",
+    "output": "DOCS/contentos-system-architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [1070, 500],
+    "views": [
+      {
+        "id": "request-path",
+        "label": "Request path",
+        "focus": ["creator", "workspace", "api", "graph", "agents"],
+        "note": "Follow a creator brief through the workspace, FastAPI, and the campaign graph."
+      },
+      {
+        "id": "models-and-tools",
+        "label": "Models and tools",
+        "focus": ["agents", "omniroute", "tools", "storage"],
+        "note": "Inspect OmniRoute, role allowlists, and the current Store/checkpointer wiring."
+      },
+      {
+        "id": "approval-and-publish",
+        "label": "Approval and publish",
+        "focus": ["approval", "publisher", "ledger"],
+        "note": "Review hash-bound approval, fixed publisher code, and SQLite idempotency."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [50, 120],
+    "cols": 4,
+    "gapX": 115,
+    "gapY": 35,
+    "cellW": 165,
+    "cellH": 60
+  },
+  "components": [
+    { "id": "creator", "type": "external", "label": "Creator", "sublabel": "brief + review", "row": 0, "col": 0 },
+    { "id": "workspace", "type": "frontend", "label": "React Workspace", "sublabel": "relative /api + SSE", "row": 0, "col": 1 },
+    { "id": "api", "type": "backend", "label": "FastAPI", "sublabel": "campaign + memory routes", "tag": "port 8000", "row": 0, "col": 2 },
+    { "id": "graph", "type": "backend", "label": "LangGraph", "sublabel": "router + CampaignState", "row": 0, "col": 3 },
+    { "id": "storage", "type": "database", "label": "Optional Stores", "sublabel": "not graph-wired", "tag": "runtime gap", "row": 1, "col": 0 },
+    { "id": "omniroute", "type": "external", "label": "OmniRoute", "sublabel": "OpenAI-compatible /v1", "row": 1, "col": 1 },
+    { "id": "agents", "type": "backend", "label": "7-Agent Runtime", "sublabel": "policy + quality gates", "row": 1, "col": 2 },
+    { "id": "tools", "type": "backend", "label": "Role Tool Ports", "sublabel": "web, content, metrics, RAG", "row": 1, "col": 3 },
+    { "id": "ledger", "type": "database", "label": "Publish Ledger", "sublabel": "SQLite idempotency", "row": 2, "col": 0 },
+    { "id": "publisher", "type": "security", "label": "Fixed Publisher", "sublabel": "mock / export only", "row": 2, "col": 1 },
+    { "id": "approval", "type": "security", "label": "Human Approval", "sublabel": "content + asset hash", "row": 2, "col": 2 },
+    { "id": "assets", "type": "database", "label": "Rendered Assets", "sublabel": "local Pillow PNG + SHA-256", "row": 2, "col": 3 }
+  ],
+  "connections": [
+    { "id": "creator-workspace", "from": "creator", "to": "workspace", "label": "brief" },
+    { "id": "workspace-api", "from": "workspace", "to": "api", "label": "HTTP /api request", "variant": "emphasis" },
+    { "id": "api-graph", "from": "api", "to": "graph", "label": "initial state" },
+    { "id": "graph-agents", "from": "graph", "to": "agents" },
+    { "id": "agents-omniroute", "from": "agents", "to": "omniroute", "label": "model calls", "variant": "emphasis" },
+    { "id": "agents-tools", "from": "agents", "to": "tools" },
+    { "id": "agents-approval", "from": "agents", "to": "approval", "variant": "security" },
+    { "id": "assets-approval", "from": "assets", "to": "approval", "label": "asset bytes + hash", "variant": "security" },
+    { "id": "approval-publisher", "from": "approval", "to": "publisher", "label": "approve path; no checkpoint", "variant": "dashed" },
+    { "id": "publisher-ledger", "from": "publisher", "to": "ledger", "label": "idempotency", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Request and model gateway",
+      "items": [
+        "Vite proxies /api to FastAPI on port 8000; start with python server/run.py.",
+        "OmniRoute is default; configure OMNIROUTE_API_KEY and MODEL_* role IDs."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Guardrails and runtime gaps",
+      "items": [
+        "Roles use least-privilege tools, input/output guards, bounded calls, validators, and separate judges.",
+        "No campaign checkpointer or Store is wired; durable approval resume and memory are unavailable."
+      ]
+    }
+  ]
+}

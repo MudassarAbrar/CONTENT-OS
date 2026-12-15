@@ -1,6 +1,10 @@
 from __future__ import annotations
 
-from contentos.model_catalog import select_free_models, select_vision_models
+from contentos.model_catalog import (
+    available_model_ids,
+    select_free_models,
+    select_vision_models,
+)
 
 
 def record(
@@ -71,3 +75,17 @@ def test_malformed_records_are_ignored() -> None:
         record("ok/model"),
     ]
     assert [model.id for model in select_free_models(records)] == ["ok/model"]
+
+
+def test_available_model_ids_reads_openai_compatible_gateway_records() -> None:
+    records = [
+        {"id": "provider/model-b"},
+        {"id": "provider/model-a"},
+        {"id": "provider/model-a"},
+        {"name": "missing id"},
+        {"id": ""},
+    ]
+    assert available_model_ids(records) == [
+        "provider/model-a",
+        "provider/model-b",
+    ]

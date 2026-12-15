@@ -91,7 +91,7 @@ def _token_counts(response: LLMResult | Any, message: Any | None) -> dict[str, i
 def _reported_cost(message: Any | None) -> tuple[float | None, str]:
     """Return the provider-reported cost, or ``None`` when it was not reported.
 
-    OpenRouter exposes cost in ``response_metadata["cost"]``.  We never estimate
+    Compatible gateways may expose cost in ``response_metadata["cost"]``. We never estimate
     a price from a hard-coded table: an unknown cost stays ``None``, which is
     honest and easy to audit.
     """
@@ -110,7 +110,7 @@ def _reported_cost(message: Any | None) -> tuple[float | None, str]:
         if candidate is None:
             continue
         try:
-            return float(candidate), "openrouter"
+            return float(candidate), "provider"
         except (TypeError, ValueError):
             continue
     return None, "not_reported"

@@ -17,7 +17,7 @@ import re
 from typing import Any, Mapping
 
 from contentos.evals.prompts import judge_prompt
-from contentos.settings import env_str
+from contentos.llm import provider_credentials_available
 
 _PLACEHOLDER_RE = re.compile(r"\{([a-z_][a-z0-9_]*)\}")
 
@@ -80,7 +80,7 @@ def criteria_for(agent: str) -> tuple[str, ...]:
 
 
 def live_judge_available() -> bool:
-    return bool(env_str("OPENROUTER_API_KEY"))
+    return provider_credentials_available()
 
 
 def render_prompt(template: str, values: Mapping[str, Any]) -> str:
@@ -138,7 +138,9 @@ RAG_SCHEMA: dict[str, Any] = {
 
 def _judge_model() -> Any:
     if not live_judge_available():
-        raise JudgeError("OPENROUTER_API_KEY is empty; live judges are disabled")
+        from contentos.llm import provider_api_key_env
+
+        raise JudgeError(f"{provider_api_key_env()} is empty; live judges are disabled")
     from contentos.llm import get_model
 
     return get_model("judge")

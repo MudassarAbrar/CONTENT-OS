@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from types import SimpleNamespace
 
 import pytest
@@ -16,7 +17,16 @@ from contentos.evals.judges import (
     make_rag_judge,
     render_prompt,
 )
-from contentos.evals.prompts import PromptError, judge_prompt, load_judge_prompts
+from contentos.evals.prompts import (
+    PromptError,
+    agent_prompt,
+    helper_prompt,
+    judge_prompt,
+    load_agent_prompts,
+    load_helper_prompts,
+    load_judge_prompts,
+    render_agent_prompt,
+)
 
 
 def test_every_judge_prompt_loads() -> None:
@@ -39,6 +49,48 @@ def test_every_judge_prompt_loads() -> None:
 def test_unknown_prompt_key_raises() -> None:
     with pytest.raises(PromptError):
         judge_prompt("wizard")
+
+
+def test_all_role_prompts_load_and_render_without_placeholders() -> None:
+    prompts = load_agent_prompts()
+    roles = {
+        "manager",
+        "researcher",
+        "hook-writer",
+        "script-writer",
+        "designer",
+        "analyst",
+        "publisher",
+    }
+
+    assert roles <= set(prompts)
+    for role in roles:
+        rendered = render_agent_prompt(role)
+        assert "SHARED RULES" in rendered
+        assert re.search(r"\{[a-z_][a-z0-9_]*\}", rendered) is None
+    assert "write_todos" not in render_agent_prompt("manager")
+    assert "generate_background" not in render_agent_prompt("designer")
+    assert "PublishDraft" in render_agent_prompt("publisher")
+
+
+def test_helper_prompts_are_registered() -> None:
+    prompts = load_helper_prompts()
+    expected = {
+        "entry-router",
+        "memory-extractor",
+        "conversation-summarizer",
+        "input-guardrail",
+        "output-guardrail",
+    }
+    assert expected <= set(prompts)
+    assert helper_prompt("output-guardrail").startswith(
+        "Final check before the creator sees this package"
+    )
+
+
+def test_unknown_agent_prompt_key_raises() -> None:
+    with pytest.raises(PromptError):
+        agent_prompt("general-purpose")
 
 
 def test_unknown_agent_criteria_raises() -> None:

@@ -21,8 +21,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from contentos.fake_llm import FakeChatModel, fake_ai  # noqa: E402
-from contentos.llm import ConfigurationError, get_model, validate_model_config  # noqa: E402
-from contentos.settings import env_str  # noqa: E402
+from contentos.llm import (  # noqa: E402
+    ConfigurationError,
+    get_model,
+    provider_api_key_env,
+    provider_credentials_available,
+    validate_model_config,
+)
 from langchain_core.messages import (  # noqa: E402
     AIMessage,
     HumanMessage,
@@ -147,10 +152,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.offline:
         return run_offline()
 
-    if not env_str("OPENROUTER_API_KEY"):
+    try:
+        credentials_available = provider_credentials_available()
+        key_name = provider_api_key_env()
+    except ConfigurationError as exc:
+        print(f"CONFIG ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    if not credentials_available:
         print()
         print(
-            "Cannot run the real call: OPENROUTER_API_KEY is empty.\n"
+            f"Cannot run the real call: {key_name} is empty.\n"
             "Fill it in .env (and set the MODEL_* roles), or run with --offline.",
             file=sys.stderr,
         )

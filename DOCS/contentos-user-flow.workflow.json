@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CONTENT OS End-to-End User Flow",
+    "output": "DOCS/contentos-user-flow.html",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "campaign-path",
+        "label": "Campaign path",
+        "focus": ["creator", "api", "entry", "agents", "design_approval", "delivery"],
+        "note": "Follow Generate Content through the API, agent graph, approval boundary, and returned results."
+      },
+      {
+        "id": "safety-gates",
+        "label": "Safety gates",
+        "focus": ["agents", "design_approval", "delivery"],
+        "note": "Inspect policy gates, OmniRoute, hash-bound approval, and the current persistence gaps."
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "campaign", "label": "Creator to Campaign Result" }
+  ],
+  "phases": [
+    { "id": "intake", "label": "Request + route", "fromCol": 0, "toCol": 2 },
+    { "id": "creation", "label": "Research + create", "fromCol": 3, "toCol": 4, "variant": "emphasis" },
+    { "id": "delivery", "label": "Approve + report", "fromCol": 5, "toCol": 5, "variant": "security" }
+  ],
+  "mainPath": ["creator", "api", "entry", "agents", "design_approval", "delivery"],
+  "nodes": [
+    { "id": "creator", "lane": "campaign", "col": 0, "type": "frontend", "label": "Creator + UI", "sublabel": "Generate Content", "width": 136 },
+    { "id": "api", "lane": "campaign", "col": 1, "type": "backend", "label": "FastAPI API", "sublabel": "POST + SSE on /api", "width": 136 },
+    { "id": "entry", "lane": "campaign", "col": 2, "type": "backend", "label": "LangGraph Entry", "sublabel": "intent + route", "width": 136 },
+    { "id": "agents", "lane": "campaign", "col": 3, "type": "backend", "label": "Research + Creation", "sublabel": "research -> hooks -> caption", "width": 136 },
+    { "id": "design_approval", "lane": "campaign", "col": 4, "type": "security", "label": "Design + Approval", "sublabel": "Pillow asset + bound hash", "tag": "human gate", "width": 136 },
+    { "id": "delivery", "lane": "campaign", "col": 5, "type": "security", "label": "Publish + Results", "sublabel": "mock publish + SSE result", "width": 136 }
+  ],
+  "edges": [
+    { "id": "creator-api", "from": "creator", "to": "api", "label": "brief", "role": "main" },
+    { "id": "api-entry", "from": "api", "to": "entry", "label": "campaign id", "role": "main" },
+    { "id": "entry-agents", "from": "entry", "to": "agents", "label": "route", "role": "main" },
+    { "id": "agents-design", "from": "agents", "to": "design_approval", "label": "caption", "role": "main" },
+    { "id": "design-delivery", "from": "design_approval", "to": "delivery", "label": "approved", "variant": "security", "role": "main" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Agent Gates",
+      "items": [
+        "Researcher delegates to web-searcher/source-verifier; Hook Writer, Script Writer, Designer, and Analyst each have role-specific tools and deterministic gates.",
+        "Shared input, PII, external-content, retry/call-limit, and output middleware wrap model-driven roles; separate judges enforce quality.",
+        "Agents use OmniRoute as the default OpenAI-compatible model gateway (http://localhost:20128/v1)."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Approval + Service Requirements",
+      "items": [
+        "Creator approval binds the exact content and asset hash; only approved content reaches fixed publisher code.",
+        "The publisher uses mock mode by default and SQLite idempotency. The current FastAPI graph has no checkpointer, so durable interrupt/resume is not wired.",
+        "React calls FastAPI through relative /api URLs. Start `python server/run.py`; without it, Generate Content reports a network fetch failure.",
+        "Long-term SQLite memory is not attached to the campaign graph. The Researcher uses an ephemeral in-memory Store; default campaign analytics do not persist recommendations."
+      ]
+    }
+  ]
+}

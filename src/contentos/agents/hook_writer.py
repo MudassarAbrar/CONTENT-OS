@@ -37,7 +37,7 @@ from contentos.agents.hook_gate import (
 from contentos.context import AgentContext
 from contentos.contracts import HookResult
 from contentos.evals.gate import GateResult
-from contentos.evals.prompts import agent_prompt
+from contentos.evals.prompts import render_agent_prompt
 from contentos.profiles import PlatformProfile, load_profile
 
 #: Initial attempt plus two revisions.
@@ -47,28 +47,9 @@ MAX_REVISIONS = 2
 STREAM_PREVIEW_CHARS = 240
 
 
-def _render_placeholders(template: str, values: Mapping[str, str]) -> str:
-    rendered = template
-    for key, value in values.items():
-        rendered = rendered.replace("{" + key + "}", value)
-    return rendered
-
-
 def hook_system_prompt() -> str:
-    """The versioned Hook Writer prompt without unresolved placeholders."""
-    return _render_placeholders(
-        agent_prompt("hook-writer"),
-        {
-            "research_results": "the research supplied in the brief below",
-            "audience": "the audience in the brief below",
-            "objective": "the objective in the brief below",
-            "platform_profile": "the active platform profile supplied below",
-            "memories": "the creator preferences supplied below",
-            "skill": "the platform rules supplied below",
-            "evaluator_feedback": "none on the first attempt",
-            "attempt": "the attempt number supplied below",
-        },
-    )
+    """Return the versioned Hook Writer prompt without runtime placeholders."""
+    return render_agent_prompt("hook-writer")
 
 
 def _profile_rules(profile: PlatformProfile) -> str:

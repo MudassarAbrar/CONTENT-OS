@@ -118,3 +118,322 @@ the run with the publisher unreached.
 | Handoffs | `src/contentos/graph/campaign.py` nodes `script -> design -> approval` and `src/contentos/graph/routing.py` | Each stage hands the next stage only the artifact it needs: the Script Writer's caption (hook, body, hashtags, CTA) is handed to the Designer, whose asset and hash are handed to the approval node. The router enforces the dependency order, so a handoff cannot happen before its producer's gate passed. |
 | Router | `src/contentos/graph/campaign.py` `classify_node` + `_entry_after_classify`, backed by `src/contentos/graph/routing.py` `normalize_intent`/`route_task` | One entry point maps a request onto `new_campaign`, `revise`, `analytics` or `brand_question`; inside a campaign the deterministic `route_task` picks the next node from completed stages, retry budgets and approval state. |
 | Custom workflow (agents as a graph) | `src/contentos/graph/campaign.py` `build_campaign_graph` | The whole campaign is one compiled `StateGraph` over `CampaignState`: parallel research shards through `Send`, a gate-backed stage per agent, an `interrupt()` approval node, a guarded publisher and an analyst stage that stores recommendations for the next campaign. |
+
+<!-- BEGIN: agent-level and system-wide diagrams -->
+
+## Agent-level flow graphs
+
+These are role-level views of the implemented runners and their gates. The system-wide graph follows them below.
+
+### Manager
+
+```mermaid
+flowchart TD
+    M0["Brief + campaign snapshot"] --> M1["Manager proposes ManagerPlan"]
+    M1 --> M2{"Schema, dependency, retry and route checks"}
+    M2 -- "invalid; budget remains" --> M3["Exact feedback"]
+    M3 --> M1
+    M2 -- "invalid; exhausted" --> MR["needs_review"]
+    M2 -- "valid" --> M4{"Separate judge"}
+    M4 -- "pass" --> M5["Return plan proposal to deterministic router"]
+    M4 -- "fail; budget remains" --> M3
+    M4 -- "judge error or exhausted" --> MR
+```
+
+### Researcher
+
+```mermaid
+flowchart TD
+    R0["Topic + audience + objective"] --> R1["Plan with TodoList"]
+    R1 --> R2["web-searcher subagent"]
+    R1 --> R3["source-verifier subagent"]
+    R1 -. "brand-site question only" .-> R4{"Allowlist / domain approval"}
+    R4 -- "new domain" --> R5["Human approve or reject"]
+    R5 -- "approve" --> R6["Read-only public-page browser"]
+    R5 -- "reject" --> RR["needs_review"]
+    R2 --> R7["Merge short evidence notes"]
+    R3 --> R7
+    R6 --> R7
+    R7 --> R8{"Source IDs, excerpts, independence, relevance"}
+    R8 -- "pass" --> R9{"Separate judge"}
+    R8 -- "search failure; retry budget remains" --> R10["Narrow query"]
+    R10 --> R2
+    R8 -- "invalid or exhausted" --> RR
+    R9 -- "pass" --> R11["ResearchResult"]
+    R9 -- "judge error or fail" --> RR
+    R4 -- "blocked platform / unsafe address" --> RR
+```
+
+### Hook Writer
+
+```mermaid
+flowchart TD
+    H0["Validated research claims + platform profile"] --> H1["Generate three distinct hooks"]
+    H1 --> H2{"Word range, uniqueness, banned terms, selection"}
+    H2 -- "code pass" --> H3{"Separate hook judge"}
+    H2 -- "candidate failure; budget remains" --> H4["Revise only failed candidate(s)"]
+    H4 --> H1
+    H2 -- "failure or budget exhausted" --> HR["needs_review"]
+    H3 -- "all scores pass" --> H5["Return HookResult"]
+    H3 -- "revision allowed" --> H4
+    H3 -- "judge error or exhausted" --> HR
+```
+
+### Script Writer
+
+```mermaid
+flowchart TD
+    S0["Research + selected hook + profile + brand"] --> S1["Draft CaptionResult"]
+    S1 --> S2["Reflection: critic checks draft"]
+    S2 --> S3["Apply critique within same retry budget"]
+    S3 --> S4{"Caption, source IDs, platform checks"}
+    S4 -- "code pass" --> S5{"Separate caption judge"}
+    S4 -- "failed constraints; budget remains" --> S6["Exact field feedback"]
+    S5 -- "pass" --> S7["Return caption"]
+    S5 -- "failed constraints; budget remains" --> S6
+    S6 --> S1
+    S4 -- "invalid or exhausted" --> SR["needs_review"]
+    S5 -- "judge error or exhausted" --> SR
+```
+
+### Designer
+
+```mermaid
+flowchart TD
+    D0["Caption + visual brief + brand + profile"] --> D1["Choose layout and headline"]
+    D1 --> D2{"Human approval for file-writing tool"}
+    D2 -- "approve" --> D3["render_template (Pillow)"]
+    D2 -- "reject" --> DR["needs_review"]
+    D3 --> D4["PNG master + platform publish image"]
+    D4 --> D5{"Open file, dimensions, hash, alt text"}
+    D5 -- "checks pass" --> D6{"Separate visual judge"}
+    D5 -- "failed; budget remains" --> D7["Simplify layout / revise failed fields"]
+    D6 -- "pass" --> D8["Return DesignResult + asset"]
+    D6 -- "failed; budget remains" --> D7
+    D7 --> D1
+    D5 -- "failed or exhausted" --> DR
+    D6 -- "judge error or exhausted" --> DR
+```
+
+### Analyst
+
+```mermaid
+flowchart TD
+    A0["Metrics request + provenance"] --> A1{"Read-only MCP rows or uploaded CSV"}
+    A1 --> A2["Validate rows, windows, denominators"]
+    A2 --> A3["Deterministic pandas rate / delta tools"]
+    A3 --> A4["QuickJS sandbox (limited tools; no files or network)"]
+    A4 --> A5{"Recompute numbers and evidence-link recommendations"}
+    A5 -- "checks pass" --> A6{"Separate analyst judge"}
+    A5 -- "missing denominator" --> A7["Null rate + explicit limitation"]
+    A7 --> A6
+    A6 -- "pass" --> A8["Store recommendations with supporting metrics"]
+    A8 --> A9["Return AnalystResult"]
+    A5 -- "invalid or unusable data" --> AR["needs_review"]
+    A6 -- "judge error or exhausted" --> AR
+```
+
+### Publisher
+
+```mermaid
+flowchart TD
+    P0["Host supplies approved text, asset, platform and destination"] --> P1["Model drafts PublishDraft only"]
+    P1 --> P2{"Preflight: hash, approval, asset, schedule, payload"}
+    P2 -- "invalid" --> PR["Reject; adapter not called"]
+    P2 -- "valid" --> P3{"Creator approve / edit / reject"}
+    P3 -- "edit" --> P4["Void approval and rerun gates"]
+    P4 --> P0
+    P3 -- "reject" --> PR
+    P3 -- "approve" --> P5["Reserve unique idempotency key in SQLite"]
+    P5 --> P6["Guarded Python calls mock / export adapter"]
+    P6 --> P7{"Postflight status matches adapter"}
+    P7 -- "yes" --> P8["Return actual publish status"]
+    P6 -- "ambiguous timeout" --> P9["unknown; reconcile, never repost blindly"]
+    P7 -- "mismatch" --> PR
+```
+
+## System-wide graph
+
+The React workspace uses relative `/api` requests through the Vite proxy to FastAPI on port 8000. OmniRoute is the default OpenAI-compatible model gateway. Dashed checkpoint/store relationships below mark runtime wiring gaps, not planned endpoints.
+
+```mermaid
+flowchart LR
+    Creator["Creator"] --> UI["React workspace"]
+    UI -->|"relative /api + SSE"| API["FastAPI routes"]
+    API -->|"initial CampaignState"| Entry["LangGraph entry router"]
+
+    Entry --> Manager["Manager + deterministic router"]
+    Manager --> Research["Research shards<br/>web-searcher / source-verifier"]
+    Research --> ResearchGate{"Research gate"}
+    ResearchGate --> Hook["Hook Writer"]
+    Hook --> HookGate{"Hook gate"}
+    HookGate --> Script["Script Writer + reflection"]
+    Script --> ScriptGate{"Caption gate"}
+    ScriptGate --> Designer["Designer + Pillow renderer"]
+    Designer --> DesignGate{"Visual gate"}
+    DesignGate --> Approval["Approval interrupt<br/>hash-bound payload"]
+    Approval -- "approve" --> Publisher["Publisher guard<br/>fixed Python"]
+    Approval -- "edit / reject" --> Stop["Rerun gates / stop"]
+    Publisher --> Ledger["SQLite idempotency ledger"]
+    Ledger --> Adapter["Mock / export adapter"]
+    Adapter --> Analyst["Analyst + metrics gate"]
+    Analyst -. "recommendations only if Store supplied" .-> Memory["SQLite Store utility<br/>not attached to API graph"]
+    Memory -. "not wired to next campaign" .-> Manager
+
+    Manager -. "plan judge" .-> Judges["Separate evaluator models"]
+    ResearchGate -. "research judge" .-> Judges
+    HookGate -. "hook judge" .-> Judges
+    ScriptGate -. "caption judge" .-> Judges
+    DesignGate -. "visual judge" .-> Judges
+    Publisher -. "publish gate judge" .-> Judges
+    Analyst -. "analyst judge" .-> Judges
+    Judges -. "evaluation calls" .-> Models["OmniRoute<br/>OpenAI-compatible /v1"]
+    Manager -. "agent model call" .-> Models
+    Research -. "subagent model calls" .-> Models
+    Hook -. "agent model call" .-> Models
+    Script -. "agent model call" .-> Models
+    Designer -. "agent model call" .-> Models
+    Publisher -. "draft call only" .-> Models
+    Analyst -. "agent model call" .-> Models
+    Research -. "read-only tools" .-> MCP["MCP: search / fetch / metrics"]
+    Analyst -. "read-only tools" .-> MCP
+    Entry -. "not attached by get_graph()" .-> Checkpoints["SQLite checkpoint utility"]
+```
+
+### API runtime boundaries
+
+- `server/api/state.py:get_graph()` builds the production graph without a checkpointer or Store. The approval node's interrupt/resume and campaign memory utilities therefore are not durably wired into this API instance.
+- `production_runners()` leaves `CampaignRunners.store` unset. The Researcher creates an ephemeral `InMemoryStore` if no Store is supplied; Analyst recommendation persistence is skipped without a Store.
+- The memory HTTP routes list/delete the SQLite memory file independently; campaign records themselves are held in a process-local dictionary. The Publisher defaults to the mock adapter.
+- Set `LLM_PROVIDER=omniroute`, `OMNIROUTE_BASE_URL=http://localhost:20128/v1`, `OMNIROUTE_API_KEY`, and the selected `MODEL_*` IDs in local environment configuration. Never include API keys in diagrams or documentation.
+
+The interactive, showcase-validated diagrams are:
+
+- [Animated user flow](contentos-user-flow.html), source: `contentos-user-flow.workflow.json`.
+- [System architecture](contentos-system-architecture.html), source: `contentos-system-architecture.architecture.json`.
+- [Campaign data flow](contentos-data-flow.html), source: `contentos-data-flow.dataflow.json`.
+
+The agent-level Mermaid graphs above describe the individual role flows. For each role's tools, middleware, memory access, and constraints, see the policy matrix below.
+
+### Agent tools, guardrails, and memory matrix
+
+All model-driven roles receive shared input guarding, PII redaction (email/card/IP), dynamic prompts, model retries/fallback/call limits, tool error handling/retries/call limits where tools exist, and output guarding. The Researcher is a deep-agent variant with its own middleware; the Publisher has no model tools and its fixed publish path is outside the model.
+
+| Agent | Model tier | Model-bound tools | Additional controls | Memory access |
+|---|---|---|---|---|
+| Manager | Strong | `judge_quality`, `rag_tool` | TodoList, summarization, context editing; bounded plan and judge checks | Semantic, procedural, episodic (if Store supplied) |
+| Researcher | Strong | `search_topic`, `fetch_source`, `validate_sources`, `read_public_page` | `web-searcher` and `source-verifier` subagents; web evidence treated as untrusted; browser/domain approval; no execute tool | Semantic (ephemeral Store when the graph supplies none) |
+| Hook Writer | Strong | `validate_hook`, `rag_tool` | Deterministic hook checks and separate judge; bounded revisions | Semantic, procedural (if Store supplied) |
+| Script Writer | Strong | `validate_caption`, `validate_sources`, `rag_tool` | Reflection/critic, source and caption checks, context editing, separate judge | Semantic, procedural (if Store supplied) |
+| Designer | Strong | `render_template`, `validate_image`, `rag_tool` | Human approval for file-writing render; no tool retry; asset and hash checks; separate visual judge | Semantic (if Store supplied) |
+| Analyst | Cheap | `read_metrics`, `load_metrics_csv`, `compare_metrics`, `calculate_rate` | Read-only metrics, deterministic arithmetic, constrained QuickJS (no filesystem/network), evidence checks and judge | Episodic, semantic (if Store supplied); default graph runner has no Store |
+| Publisher | Cheap | None | Fixed Python preflight, hash-bound creator approval, SQLite idempotency, mock adapter default; model only drafts `PublishDraft` | None |
+
+Memory tools are available to non-Publisher agents only when a Store is attached. User identity comes from runtime context; preference saves require explicit creator confirmation and reject secrets, URLs, and injection-like text. Campaign-result episodes are saved only by fixed code when an agent runner has a Store.
+
+### Per-agent architecture diagrams
+
+The shared model-agent boundary is: input guard and PII redaction -> role prompt and external-content handling -> bounded model/tool loop -> output guard. Role-specific memory is optional and requires a runtime Store. These compact views show how that shared shell combines with each allowlist and role gate.
+
+#### Manager
+
+```mermaid
+flowchart LR
+    M0["Brief + runtime context"] --> M1["Input guard + PII redaction"]
+    M1 --> M2["Dynamic prompt + optional scoped memory"]
+    M2 --> M3["Strong model<br/>retry, fallback, call limit"]
+    M3 --> M4["judge_quality / rag_tool<br/>allowlist + tool limits"]
+    M4 --> M5["Plan/schema/dependency checks"]
+    M5 --> M6["Separate quality judge"]
+    M6 --> M7["Output guard -> deterministic router"]
+    M2 -. "TodoList, summarization, context editing" .-> M3
+    M2 -. "Store if attached" .-> MM["semantic / procedural / episodic"]
+```
+
+#### Researcher
+
+```mermaid
+flowchart LR
+    R0["Question + runtime context"] --> R1["Input guard + PII redaction"]
+    R1 --> R2["Dynamic prompt + untrusted-web boundary"]
+    R2 --> R3["Strong deep agent<br/>bounded model/tool calls"]
+    R3 --> R4["search_topic / fetch_source<br/>validate_sources / read_public_page"]
+    R4 --> R5["web-searcher + source-verifier"]
+    R5 --> R6["Evidence/source checks + separate judge"]
+    R6 --> R7["Output guard -> ResearchResult"]
+    R2 -. "TodoList, summarization, context editing" .-> R3
+    R2 -. "scoped memory/filesystem backend" .-> RM["InMemoryStore by default<br/>semantic memory only"]
+    R4 -. "new domain / browser" .-> RH["Human approval"]
+```
+
+#### Hook Writer
+
+```mermaid
+flowchart LR
+    H0["Evidence + profile + context"] --> H1["Input guard + PII redaction"]
+    H1 --> H2["Dynamic prompt + optional scoped memory"]
+    H2 --> H3["Strong model<br/>bounded retries and calls"]
+    H3 --> H4["validate_hook / rag_tool<br/>allowlist + tool limits"]
+    H4 --> H5["Word-range, uniqueness, banned-term checks"]
+    H5 --> H6["Separate hook judge"]
+    H6 --> H7["Output guard -> HookResult"]
+    H2 -. "Store if attached" .-> HM["semantic / procedural"]
+```
+
+#### Script Writer
+
+```mermaid
+flowchart LR
+    S0["Research + chosen hook + context"] --> S1["Input guard + PII redaction"]
+    S1 --> S2["Dynamic prompt + external-content protection"]
+    S2 --> S3["Strong model<br/>bounded retries and calls"]
+    S3 --> S4["validate_caption / validate_sources / rag_tool"]
+    S4 --> S5["Critic reflection + caption/source checks"]
+    S5 --> S6["Separate caption judge"]
+    S6 --> S7["Output guard -> CaptionResult"]
+    S2 -. "context editing; Store if attached" .-> SM["semantic / procedural memory"]
+```
+
+#### Designer
+
+```mermaid
+flowchart LR
+    D0["Caption + visual brief + context"] --> D1["Input guard + PII redaction"]
+    D1 --> D2["Dynamic prompt + optional scoped memory"]
+    D2 --> D3["Strong model<br/>bounded retries and calls"]
+    D3 --> D4{"Human approval for render"}
+    D4 --> D5["render_template<br/>HITL; one call; no retry"]
+    D5 --> D6["validate_image<br/>file, dimensions, hash, alt text"]
+    D6 --> D7["Separate visual judge"]
+    D7 --> D8["Output guard -> DesignResult + asset"]
+    D2 -. "Store if attached" .-> DM["semantic memory"]
+```
+
+#### Analyst
+
+```mermaid
+flowchart LR
+    A0["Metrics rows/CSV + provenance"] --> A1["Input guard + PII redaction"]
+    A1 --> A2["Dynamic prompt + optional scoped memory"]
+    A2 --> A3["Cheap model<br/>bounded retries and calls"]
+    A3 --> A4["Read-only metrics + CSV tools<br/>compare_metrics / calculate_rate"]
+    A4 --> A5["Deterministic recompute + constrained QuickJS"]
+    A5 --> A6["Evidence checks + separate judge"]
+    A6 --> A7["Output guard -> AnalystResult"]
+    A5 -. "fixed code; only when Store attached" .-> AM["episodic campaign recommendation"]
+```
+
+#### Publisher
+
+```mermaid
+flowchart LR
+    P0["Host supplies approved candidate"] --> P1["Input guard + PII redaction"]
+    P1 --> P2["Cheap model drafts PublishDraft<br/>no tools, no memory"]
+    P2 --> P3["Output guard"]
+    P3 --> P4["Fixed Python preflight"]
+    P4 --> P5{"Approval hash matches?"}
+    P5 -- "no" --> PR["Reject; adapter not called"]
+    P5 -- "yes" --> P6["SQLite idempotency ledger"]
+    P6 --> P7["Mock/export adapter by default"]
+    P7 --> P8["Postflight + actual status"]
+```

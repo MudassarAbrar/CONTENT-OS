@@ -1,4 +1,4 @@
-"""Read OpenRouter's public model catalogue and select usable free models.
+"""Read OmniRoute's OpenAI-compatible catalogue and inspect model metadata.
 
 The filter is kept separate from the command-line script so it can be unit
 tested offline against a small fixture instead of the live API.
@@ -9,16 +9,20 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Iterable, Mapping
 
-MODELS_URL = "https://openrouter.ai/api/v1/models"
+from contentos.settings import env_str
 
-# OpenRouter's own IDs are routers, and a leading "~" is a floating alias.
-# Neither is a pinned model, so experiments using them are not reproducible.
+# OmniRoute's model IDs are returned by its compatible /v1/models endpoint.
+MODELS_URL = (
+    (env_str("OMNIROUTE_BASE_URL", "http://localhost:20128/v1") or "")
+    .rstrip("/")
+    + "/models"
+)
 _EXCLUDED_PREFIXES = ("~", "openrouter/")
 
 
 @dataclass(frozen=True)
 class CatalogModel:
-    """The subset of an OpenRouter model record that CONTENT OS cares about."""
+    """The subset of a model catalogue record that CONTENT OS cares about."""
 
     id: str
     name: str
@@ -89,6 +93,17 @@ def _as_model(record: Mapping[str, Any]) -> CatalogModel | None:
         supported_parameters=frozenset(str(item) for item in parameters),
         input_modalities=tuple(str(item) for item in architecture.get("input_modalities") or ()),
         output_modalities=tuple(str(item) for item in architecture.get("output_modalities") or ()),
+    )
+
+
+def available_model_ids(records: Iterable[Mapping[str, Any]]) -> list[str]:
+    """Return unique, sorted model IDs from an OpenAI-compatible catalogue."""
+    return sorted(
+        {
+            model_id
+            for record in records
+            if isinstance((model_id := record.get("id")), str) and model_id
+        }
     )
 
 

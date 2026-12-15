@@ -268,7 +268,8 @@ def test_judge_candidate_rejects_an_unknown_agent() -> None:
 
 
 def test_judge_candidate_without_a_live_key_is_a_typed_error(monkeypatch) -> None:
-    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setenv("LLM_PROVIDER", "omniroute")
+    monkeypatch.delenv("OMNIROUTE_API_KEY", raising=False)
     result = judge_candidate("hook-writer", hook())
     assert result["ok"] is False
     assert result["error"]["code"] == "judge_error"

@@ -10,7 +10,7 @@ An agentic content-creation pipeline built on LangGraph. Seven specialised AI ag
 |-------------|----------------|
 | Python | 3.11 |
 | Node.js | 18 |
-| OpenRouter API key | — |
+| OmniRoute API key | — |
 
 ---
 
@@ -33,13 +33,16 @@ cp .env.example .env
 Open `.env` and fill in at minimum:
 
 ```
-OPENROUTER_API_KEY=sk-or-...
+LLM_PROVIDER=omniroute
+OMNIROUTE_BASE_URL=http://localhost:20128/v1
+OMNIROUTE_API_KEY=your-omniroute-api-key
 # Optional: set a specific model for each tier
 # STRONG_MODEL=openai/gpt-4o
 # CHEAP_MODEL=openai/gpt-4o-mini
 ```
 
-> The system works offline (scripted models) without a key — the evaluator
+> Model IDs must be enabled in your OmniRoute deployment. The system works
+> offline (scripted models) without a key — the evaluator
 > gates will fail closed and no live model calls will be made.
 
 ### 3. Install frontend dependencies
@@ -62,6 +65,7 @@ python server/run.py
 
 The API starts at `http://localhost:8000`. Documentation is at
 `http://localhost:8000/api/docs`.
+Check `http://localhost:8000/api/health` before using the workspace.
 
 ### Frontend (React + Vite)
 
@@ -71,6 +75,8 @@ npm run dev
 ```
 
 Open `http://localhost:5173` in a browser.
+Keep the backend running in its own terminal; the Vite `/api` proxy forwards
+workspace requests to port 8000.
 
 ---
 
